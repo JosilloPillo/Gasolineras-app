@@ -28,13 +28,9 @@ jobs:
       - name: Compilar la app
         run: ./gradlew assembleDebug
 
-      - name: Comprobar el servicio del Ministerio desde el servidor de GitHub
+      - name: Precios de ejemplo para las capturas
         continue-on-error: true
-        run: |
-          curl -sv --max-time 30 -o /tmp/min.json -w 'HTTP %{http_code} · %{size_download} bytes\n' -H 'Accept: application/json' \
-            https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvinciaProducto/28/1 2>&1 \
-            | grep -E 'HTTP|issuer|subject|SSL|expire|bytes|Connected|error' || true
-          head -c 300 /tmp/min.json || true
+        run: python3 tools/demo_ministerio.py demo-ministerio.json
 
       - name: Activar KVM (emulador rápido)
         run: |

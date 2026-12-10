@@ -4,6 +4,12 @@ set -x
 P=es.dashcams.gasolineras
 mkdir -p capturas
 adb install -r app/build/outputs/apk/debug/app-debug.apk
+# Precios de ejemplo (el Ministerio no responde fuera de España)
+if [ -f demo-ministerio.json ]; then
+  adb push demo-ministerio.json /data/local/tmp/demo-ministerio.json
+  adb shell run-as $P mkdir -p files
+  adb shell run-as $P cp /data/local/tmp/demo-ministerio.json files/demo-ministerio.json
+fi
 adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
 adb logcat -c
@@ -24,6 +30,9 @@ foto 02-cerca-de-mi 30
 subir; foto 03-lista 4
 adb shell input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*30/100)) 400; foto 04-lista-mas 3
 bajar; sleep 2
+# Vista satélite (botón arriba a la derecha del mapa)
+adb shell input tap $((W*954/1080)) $((H*351/2400)); foto 04b-satelite 15
+adb shell input tap $((W*786/1080)) $((H*351/2400)); sleep 2
 
 # 3. Planificar un viaje: Madrid → Valencia, diésel
 abrir 'https://dashcams.es/gasolineras-baratas?modo=viaje&c=gA&o=40.4168,-3.7038&d=39.4699,-0.3763&on=Madrid&dn=Valencia'

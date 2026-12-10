@@ -23,6 +23,9 @@ class MainActivity : ComponentActivity(), Acciones {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (es.dashcams.gasolineras.BuildConfig.DEBUG) {
+            es.dashcams.gasolineras.datos.Ministerio.demo = java.io.File(filesDir, "demo-ministerio.json")
+        }
         // Cabecera azul marino: iconos de la barra de estado siempre claros
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         setContent {

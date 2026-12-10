@@ -34,7 +34,11 @@ object Ministerio {
     private class Guardado(val t: Long, val lista: ListaPrecios)
     private val cache = ConcurrentHashMap<String, Guardado>()
 
+    /** Solo en la versión de pruebas y solo si existe: listado de ejemplo para las capturas del emulador */
+    var demo: java.io.File? = null
+
     suspend fun estaciones(provincia: String, c: Combustible): ListaPrecios {
+        demo?.takeIf { it.exists() }?.let { f -> return withContext(Dispatchers.Default) { leer(f.readText()) } }
         val k = "$provincia|${c.clave}"
         cache[k]?.let { if (System.currentTimeMillis() - it.t < CADUCA_MS) return it.lista }
         val txt = Red.get(BASE + provincia + "/" + c.idProducto)
