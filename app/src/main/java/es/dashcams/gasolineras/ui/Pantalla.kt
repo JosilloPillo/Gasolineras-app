@@ -166,7 +166,8 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
     }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val peek = maxHeight * 0.46f
+        val alto = maxHeight
+        val peek = alto * 0.46f
         BottomSheetScaffold(
             scaffoldState = hoja,
             sheetPeekHeight = peek,
@@ -199,7 +200,7 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .height(maxHeight - padding.calculateTopPadding() - peek + 20.dp)
+                        .height(alto - padding.calculateTopPadding() - peek + 20.dp)
                 ) {
                     Mapa(
                         contenido = contenido,
