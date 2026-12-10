@@ -158,14 +158,20 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
     // Al tocar una etiqueta del mapa, la lista baja hasta su tarjeta
     LaunchedEffect(vm.seleccion, vm.pestana) {
         val i = vm.seleccion ?: return@LaunchedEffect
+        // 0 = formulario, 1 = resumen; en «Cerca de mí» las restringidas van tras su título
         val idx = if (vm.pestana == Pestana.CERCA) {
             val v = vista ?: return@LaunchedEffect
-            if (i < v.lista.size) 1 + i else 2 + i
-        } else 1 + i
+            if (i < v.lista.size) 2 + i else 3 + i
+        } else 2 + i
         runCatching { lista.animateScrollToItem(idx) }
     }
 
     // La hoja desplegada del todo se queda por debajo de la barra de estado
+    val estadoActual: Estado<*> = if (vm.pestana == Pestana.CERCA) vm.estadoCerca else vm.estadoViaje
+    LaunchedEffect(estadoActual) {
+        if (estadoActual !is Estado.Inicio) runCatching { lista.animateScrollToItem(1) }
+    }
+
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
@@ -375,7 +381,10 @@ private fun LazyListScope.contenidoCerca(
                 onFoco = expandir,
             )
             Nota(stringResource(R.string.nota_cerca))
-            Spacer(Modifier.height(14.dp))
+        }
+    }
+    item(key = "estado-cerca") {
+        Column(Modifier.padding(top = 14.dp)) {
             when (val e = vm.estadoCerca) {
                 Estado.Inicio -> CajaAviso(stringResource(R.string.inicio_cerca))
                 is Estado.Cargando -> Cargando(e.texto.str())
@@ -528,7 +537,7 @@ private fun TarjetaCerca(vm: GasViewModel, r: ResultadoCerca, c: Cercana, i: Int
         }
         Spacer(Modifier.height(6.dp))
         Text(
-            Formato.km(c.km) + " · " + Formato.titulo(e.direccion) + ", " + e.municipio,
+            Formato.km(c.km) + " · " + direccion(e),
             style = MaterialTheme.typography.bodySmall, color = sup.suave,
         )
         Horario(e.abierta24h, e.horario)
@@ -539,6 +548,9 @@ private fun TarjetaCerca(vm: GasViewModel, r: ResultadoCerca, c: Cercana, i: Int
         }
     }
 }
+
+private fun direccion(e: es.dashcams.gasolineras.datos.Estacion) =
+    listOf(Formato.titulo(e.direccion), e.municipio).filter { it.isNotBlank() }.joinToString(", ")
 
 @Composable
 private fun Horario(h24: Boolean, horario: String) {
@@ -631,7 +643,10 @@ private fun LazyListScope.contenidoViaje(
                 modifier = Modifier.fillMaxWidth(),
             )
             Nota(stringResource(R.string.nota_viaje))
-            Spacer(Modifier.height(14.dp))
+        }
+    }
+    item(key = "estado-viaje") {
+        Column(Modifier.padding(top = 14.dp)) {
             when (val e = vm.estadoViaje) {
                 Estado.Inicio -> {}
                 is Estado.Cargando -> Cargando(e.texto.str())
@@ -785,7 +800,7 @@ private fun TarjetaParada(vm: GasViewModel, v: Viaje, p: Parada, i: Int, acc: Ac
         Spacer(Modifier.height(6.dp))
         val desv = if (p.j.desv >= 0.3) stringResource(R.string.te_desvias, Formato.km(p.j.desv)) else ""
         Text(
-            stringResource(R.string.km_ruta, p.j.s.roundToInt()) + desv + " · " + Formato.titulo(e.direccion) + ", " + e.municipio,
+            stringResource(R.string.km_ruta, p.j.s.roundToInt()) + desv + " · " + direccion(e),
             style = MaterialTheme.typography.bodySmall, color = sup.suave,
         )
         Horario(e.abierta24h, e.horario)
