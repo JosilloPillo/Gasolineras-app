@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idioma de la app elegible en Ajustes de Android 13 o superior -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="es" />
+    <locale android:name="ca" />
+    <locale android:name="eu" />
+    <locale android:name="gl" />
+</locale-config>

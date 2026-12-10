@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""Genera app/src/main/res/values*/strings.xml a partir de esta tabla (castellano, catalán, euskera, gallego).
+Para cambiar un texto, edítalo aquí y ejecuta: python3 tools/textos.py"""
+import os
+
+# clave: (es, ca, eu, gl)
+T = {
+    "app_name": ("Gasolineras baratas", "Benzineres barates", "Gasolindegi merkeak", "Gasolineiras baratas"),
+    "titulo_1": ("Gasolineras", "Benzineres", "Gasolindegi", "Gasolineiras"),
+    "titulo_2": ("baratas", "barates", "merkeak", "baratas"),
+    "tab_cerca": ("Cerca de mí", "A prop meu", "Nire inguruan", "Preto de min"),
+    "tab_viaje": ("Planificar un viaje", "Planificar un viatge", "Bidaia planifikatu", "Planificar unha viaxe"),
+    "combustible": ("Combustible", "Combustible", "Erregaia", "Combustible"),
+    "distancia": ("Distancia", "Distància", "Distantzia", "Distancia"),
+    "hasta_km": ("Hasta %1$d km", "Fins a %1$d km", "%1$d km arte", "Ata %1$d km"),
+    "buscar_cerca": ("Buscar cerca de mí", "Cercar a prop meu", "Bilatu nire inguruan", "Buscar preto de min"),
+    "busca_lugar": ("O busca un pueblo, ciudad o dirección", "O cerca un poble, ciutat o adreça",
+                    "Edo bilatu herri, hiri edo helbide bat", "Ou busca unha vila, cidade ou enderezo"),
+    "ejemplo_lugar": ("Por ejemplo: Aranda de Duero", "Per exemple: Aranda de Duero", "Adibidez: Aranda de Duero",
+                      "Por exemplo: Aranda de Duero"),
+    "borrar": ("Borrar", "Esborrar", "Ezabatu", "Borrar"),
+    "nota_cerca": (
+        "También puedes tocar el mapa. El Ministerio no recibe tu ubicación: solo le pedimos los precios de tu provincia y las distancias se calculan en el móvil.",
+        "També pots tocar el mapa. El Ministeri no rep la teva ubicació: només li demanem els preus de la teva província i les distàncies es calculen al mòbil.",
+        "Mapa ere uki dezakezu. Ministerioak ez du zure kokapena jasotzen: zure probintziako prezioak bakarrik eskatzen dizkiogu, eta distantziak mugikorrean kalkulatzen dira.",
+        "Tamén podes tocar o mapa. O Ministerio non recibe a túa localización: só lle pedimos os prezos da túa provincia e as distancias calcúlanse no móbil."),
+    "inicio_cerca": (
+        "Pulsa «Buscar cerca de mí», busca un lugar o toca el mapa para ver las gasolineras más baratas de la zona.",
+        "Prem «Cercar a prop meu», cerca un lloc o toca el mapa per veure les benzineres més barates de la zona.",
+        "Sakatu «Bilatu nire inguruan», bilatu leku bat edo ukitu mapa inguruko gasolindegi merkeenak ikusteko.",
+        "Preme «Buscar preto de min», busca un lugar ou toca o mapa para ver as gasolineiras máis baratas da zona."),
+
+    "c_g95": ("Gasolina 95", "Gasolina 95", "Gasolina 95", "Gasolina 95"),
+    "c_ga": ("Diésel", "Dièsel", "Diesela", "Diésel"),
+    "c_g98": ("Gasolina 98", "Gasolina 98", "Gasolina 98", "Gasolina 98"),
+    "c_gap": ("Diésel Premium", "Dièsel Premium", "Diesel Premium", "Diésel Premium"),
+    "c_g95p": ("Gasolina 95 Premium", "Gasolina 95 Premium", "Gasolina 95 Premium", "Gasolina 95 Premium"),
+    "c_glp": ("GLP (autogás)", "GLP (autogàs)", "GLP (autogasa)", "GLP (autogás)"),
+    "c_gnc": ("Gas natural (GNC)", "Gas natural (GNC)", "Gas naturala (GNC)", "Gas natural (GNC)"),
+    "c_ad": ("AdBlue", "AdBlue", "AdBlue", "AdBlue"),
+    "cf_g95": ("gasolina 95", "gasolina 95", "gasolina 95", "gasolina 95"),
+    "cf_ga": ("diésel", "dièsel", "diesel", "diésel"),
+    "cf_g98": ("gasolina 98", "gasolina 98", "gasolina 98", "gasolina 98"),
+    "cf_gap": ("diésel premium", "dièsel premium", "diesel premium", "diésel premium"),
+    "cf_g95p": ("gasolina 95 premium", "gasolina 95 premium", "gasolina 95 premium", "gasolina 95 premium"),
+    "cf_glp": ("GLP", "GLP", "GLP", "GLP"),
+    "cf_gnc": ("gas natural", "gas natural", "gas natural", "gas natural"),
+    "cf_ad": ("AdBlue", "AdBlue", "AdBlue", "AdBlue"),
+
+    "buscando": ("Buscando gasolineras…", "Cercant benzineres…", "Gasolindegiak bilatzen…", "Buscando gasolineiras…"),
+    "pidiendo_ubicacion": ("Buscando tu ubicación…", "Cercant la teva ubicació…", "Zure kokapena bilatzen…", "Buscando a túa localización…"),
+    "buscando_tu_ubicacion": ("Buscando tu ubicación…", "Cercant la teva ubicació…", "Zure kokapena bilatzen…", "Buscando a túa localización…"),
+    "mi_ubicacion": ("Mi ubicación", "La meva ubicació", "Nire kokapena", "A miña localización"),
+    "err_provincia": (
+        "No encontramos en qué provincia está ese punto. Prueba a tocar el mapa un poco más cerca de una población.",
+        "No trobem en quina província és aquest punt. Prova de tocar el mapa una mica més a prop d'una població.",
+        "Ez dugu aurkitzen puntu hori zein probintziatan dagoen. Saiatu mapa herri batetik gertuago ukitzen.",
+        "Non atopamos en que provincia está ese punto. Proba a tocar o mapa un pouco máis preto dunha poboación."),
+    "err_ministerio": (
+        "Ahora mismo no podemos leer los precios del Ministerio. Vuelve a intentarlo en un momento.",
+        "Ara mateix no podem llegir els preus del Ministeri. Torna-ho a provar d'aquí a un moment.",
+        "Une honetan ezin ditugu Ministerioaren prezioak irakurri. Saiatu berriro pixka bat barru.",
+        "Agora mesmo non podemos ler os prezos do Ministerio. Volve tentalo nun momento."),
+    "sin_resultados": (
+        "No hay gasolineras con %1$s a menos de %2$d km. Prueba con más distancia u otro combustible.",
+        "No hi ha benzineres amb %1$s a menys de %2$d km. Prova amb més distància o un altre combustible.",
+        "Ez dago %1$s duen gasolindegirik %2$d km baino gutxiagora. Saiatu distantzia handiagoarekin edo beste erregai batekin.",
+        "Non hai gasolineiras con %1$s a menos de %2$d km. Proba con máis distancia ou outro combustible."),
+    "sin_resultados_lugar": (
+        "No hay gasolineras con %1$s a menos de %2$d km de %3$s. Prueba con más distancia u otro combustible.",
+        "No hi ha benzineres amb %1$s a menys de %2$d km de %3$s. Prova amb més distància o un altre combustible.",
+        "Ez dago %1$s duen gasolindegirik %2$d km baino gutxiagora (%3$s). Saiatu distantzia handiagoarekin edo beste erregai batekin.",
+        "Non hai gasolineiras con %1$s a menos de %2$d km de %3$s. Proba con máis distancia ou outro combustible."),
+    "fuera_espana": (
+        "Parece que no estás en España, y aquí solo tenemos gasolineras españolas.",
+        "Sembla que no ets a Espanya, i aquí només tenim benzineres espanyoles.",
+        "Badirudi ez zaudela Espainian, eta hemen Espainiako gasolindegiak bakarrik ditugu.",
+        "Parece que non estás en España, e aquí só temos gasolineiras españolas."),
+    "fuera_espana_corto": ("Parece que no estás en España.", "Sembla que no ets a Espanya.", "Badirudi ez zaudela Espainian.",
+                           "Parece que non estás en España."),
+    "ubic_denegada": (
+        "No has dado permiso para usar la ubicación. Puedes buscar un lugar o tocar el mapa. Para activarlo, ve a Ajustes › Aplicaciones › Gasolineras baratas › Permisos.",
+        "No has donat permís per fer servir la ubicació. Pots cercar un lloc o tocar el mapa. Per activar-lo, ves a Configuració › Aplicacions › Benzineres barates › Permisos.",
+        "Ez duzu kokapena erabiltzeko baimenik eman. Leku bat bilatu edo mapa uki dezakezu. Aktibatzeko, joan Ezarpenak › Aplikazioak › Gasolindegi merkeak › Baimenak atalera.",
+        "Non deches permiso para usar a localización. Podes buscar un lugar ou tocar o mapa. Para activalo, vai a Axustes › Aplicacións › Gasolineiras baratas › Permisos."),
+    "ubic_apagada": (
+        "La ubicación del móvil está apagada. Enciéndela y vuelve a pulsar el botón, o busca un lugar o toca el mapa.",
+        "La ubicació del mòbil està apagada. Encén-la i torna a prémer el botó, o cerca un lloc o toca el mapa.",
+        "Mugikorraren kokapena itzalita dago. Piztu eta sakatu berriro botoia, edo bilatu leku bat edo ukitu mapa.",
+        "A localización do móbil está apagada. Acéndea e volve premer o botón, ou busca un lugar ou toca o mapa."),
+    "ubic_fallo": (
+        "No hemos podido leer tu ubicación. Comprueba que tienes la ubicación del móvil encendida, o busca un lugar o toca el mapa.",
+        "No hem pogut llegir la teva ubicació. Comprova que tens la ubicació del mòbil encesa, o cerca un lloc o toca el mapa.",
+        "Ezin izan dugu zure kokapena irakurri. Egiaztatu mugikorraren kokapena piztuta duzula, edo bilatu leku bat edo ukitu mapa.",
+        "Non puidemos ler a túa localización. Comproba que tes a localización do móbil acendida, ou busca un lugar ou toca o mapa."),
+    "no_situar": (
+        "No hemos podido situar ese lugar. Prueba con otro nombre o toca el mapa.",
+        "No hem pogut situar aquest lloc. Prova amb un altre nom o toca el mapa.",
+        "Ezin izan dugu leku hori kokatu. Saiatu beste izen batekin edo ukitu mapa.",
+        "Non puidemos situar ese lugar. Proba con outro nome ou toca o mapa."),
+
+    "resumen_media": ("%1$s: media %2$s %3$s", "%1$s: mitjana %2$s %3$s", "%1$s: batez beste %2$s %3$s", "%1$s: media %2$s %3$s"),
+    "resumen_barata": (" · la más barata %1$s %2$s", " · la més barata %1$s %2$s", " · merkeena %1$s %2$s", " · a máis barata %1$s %2$s"),
+    "resumen_ahorro": (
+        " · ahorras unos %1$s € en un depósito de 50 litros frente a la media",
+        " · estalvies uns %1$s € en un dipòsit de 50 litres respecte a la mitjana",
+        " · %1$s € inguru aurrezten dituzu 50 litroko depositu batean batez bestekoarekin alderatuta",
+        " · aforras uns %1$s € nun depósito de 50 litros fronte á media"),
+    "precios_oficiales_hora": ("Precios oficiales de las %1$s", "Preus oficials de les %1$s", "Prezio ofizialak (%1$s)", "Prezos oficiais das %1$s"),
+    "precios_oficiales": ("Precios oficiales", "Preus oficials", "Prezio ofizialak", "Prezos oficiais"),
+    "cerca_de": (" · cerca de %1$s", " · a prop de %1$s", " · %1$s inguruan", " · preto de %1$s"),
+    "ordenar_por": ("Ordenar por:", "Ordenar per:", "Ordenatu honen arabera:", "Ordenar por:"),
+    "precio": ("Precio", "Preu", "Prezioa", "Prezo"),
+    "compartir": ("Compartir", "Compartir", "Partekatu", "Compartir"),
+    "ver_mas": ("Ver más gasolineras (%1$d)", "Veure més benzineres (%1$d)", "Ikusi gasolindegi gehiago (%1$d)", "Ver máis gasolineiras (%1$d)"),
+    "solo_clientes": ("Solo para clientes o socios", "Només per a clients o socis", "Bezero edo bazkideentzat bakarrik", "Só para clientes ou socios"),
+    "en_la_media": ("en la media", "a la mitjana", "batez bestekoan", "na media"),
+    "dif_menos": ("−%1$s cts que la media", "−%1$s cts respecte a la mitjana", "−%1$s zt batez bestekoarekiko", "−%1$s cts que a media"),
+    "dif_mas": ("+%1$s cts que la media", "+%1$s cts respecte a la mitjana", "+%1$s zt batez bestekoarekiko", "+%1$s cts que a media"),
+    "abierta_24": ("Abierta 24 h", "Oberta 24 h", "24 orduz irekita", "Aberta 24 h"),
+    "como_llegar": ("Cómo llegar", "Com arribar-hi", "Nola iritsi", "Como chegar"),
+    "gasolinera": ("Gasolinera", "Benzinera", "Gasolindegia", "Gasolineira"),
+    "waze": ("Waze", "Waze", "Waze", "Waze"),
+    "apple_maps": ("Apple Maps", "Apple Maps", "Apple Maps", "Apple Maps"),
+    "apple_primera": ("Apple Maps (1.ª parada)", "Apple Maps (1a parada)", "Apple Maps (1. geldialdia)", "Apple Maps (1.ª parada)"),
+    "waze_primera": ("Waze (1.ª parada)", "Waze (1a parada)", "Waze (1. geldialdia)", "Waze (1.ª parada)"),
+    "mapa": ("Mapa", "Mapa", "Mapa", "Mapa"),
+    "satelite": ("Satélite", "Satèl·lit", "Satelitea", "Satélite"),
+
+    "salida": ("Salida", "Sortida", "Irteera", "Saída"),
+    "destino": ("Destino", "Destinació", "Helmuga", "Destino"),
+    "placeholder_lugar": ("Pueblo, ciudad o dirección", "Poble, ciutat o adreça", "Herria, hiria edo helbidea", "Vila, cidade ou enderezo"),
+    "salir_mi_ubicacion": ("Salir desde mi ubicación", "Sortir des de la meva ubicació", "Irten nire kokapenetik", "Saír desde a miña localización"),
+    "consumo_medio": ("Consumo medio", "Consum mitjà", "Batez besteko kontsumoa", "Consumo medio"),
+    "litros_100": ("Litros cada 100 km", "Litres cada 100 km", "Litro 100 km-ko", "Litros cada 100 km"),
+    "deposito": ("Depósito", "Dipòsit", "Depositua", "Depósito"),
+    "litros_caben": ("Litros que caben", "Litres que hi caben", "Sartzen diren litroak", "Litros que caben"),
+    "llevas_ahora": ("Llevas ahora", "Portes ara", "Orain daramazu", "Levas agora"),
+    "casi_reserva": ("Casi en reserva", "Gairebé en reserva", "Ia erreserban", "Case en reserva"),
+    "un_cuarto": ("Un cuarto", "Un quart", "Laurden bat", "Un cuarto"),
+    "medio_deposito": ("Medio depósito", "Mig dipòsit", "Depositu erdia", "Medio depósito"),
+    "tres_cuartos": ("Tres cuartos", "Tres quarts", "Hiru laurden", "Tres cuartos"),
+    "lleno": ("Lleno", "Ple", "Beteta", "Cheo"),
+    "llegar_con": ("Llegar con al menos", "Arribar amb almenys", "Gutxienez honekin iritsi", "Chegar con polo menos"),
+    "la_reserva": ("La reserva", "La reserva", "Erreserba", "A reserva"),
+    "desviarse": ("Desviarse como mucho", "Desviar-se com a màxim", "Gehienez desbideratu", "Desviarse como moito"),
+    "n_km": ("%1$d km", "%1$d km", "%1$d km", "%1$d km"),
+    "planificar_paradas": ("Planificar paradas", "Planificar parades", "Geldialdiak planifikatu", "Planificar paradas"),
+    "nota_viaje": (
+        "Calculamos la ruta más rápida y elegimos dónde repostar para gastar lo menos posible, sin quedarte nunca por debajo de lo que pides para llegar. Los datos de tu coche se guardan solo en este móvil.",
+        "Calculem la ruta més ràpida i triem on repostar per gastar el mínim possible, sense quedar-te mai per sota del que demanes per arribar. Les dades del teu cotxe només es desen en aquest mòbil.",
+        "Ibilbide azkarrena kalkulatzen dugu eta non erregaia hartu aukeratzen dugu ahalik eta gutxien gastatzeko, iristeko eskatzen duzunetik behera inoiz geratu gabe. Zure autoaren datuak mugikor honetan bakarrik gordetzen dira.",
+        "Calculamos a ruta máis rápida e escollemos onde repostar para gastar o menos posible, sen quedares nunca por debaixo do que pides para chegar. Os datos do teu coche gárdanse só neste móbil."),
+    "err_consumo": (
+        "Pon el consumo medio de tu coche en litros cada 100 km, por ejemplo 6,5.",
+        "Posa el consum mitjà del teu cotxe en litres cada 100 km, per exemple 6,5.",
+        "Jarri zure autoaren batez besteko kontsumoa 100 km-ko litrotan, adibidez 6,5.",
+        "Pon o consumo medio do teu coche en litros cada 100 km, por exemplo 6,5."),
+    "err_deposito": (
+        "Pon cuántos litros caben en el depósito, por ejemplo 50.",
+        "Posa quants litres caben al dipòsit, per exemple 50.",
+        "Jarri zenbat litro sartzen diren deposituan, adibidez 50.",
+        "Pon cantos litros caben no depósito, por exemplo 50."),
+    "err_salida": (
+        "No encontramos la salida. Escribe un pueblo, ciudad o dirección y elígelo de la lista.",
+        "No trobem la sortida. Escriu un poble, ciutat o adreça i tria'l de la llista.",
+        "Ez dugu irteera aurkitzen. Idatzi herri, hiri edo helbide bat eta aukeratu zerrendatik.",
+        "Non atopamos a saída. Escribe unha vila, cidade ou enderezo e escóllea da lista."),
+    "err_destino": (
+        "No encontramos el destino. Escribe un pueblo, ciudad o dirección y elígelo de la lista.",
+        "No trobem la destinació. Escriu un poble, ciutat o adreça i tria-la de la llista.",
+        "Ez dugu helmuga aurkitzen. Idatzi herri, hiri edo helbide bat eta aukeratu zerrendatik.",
+        "Non atopamos o destino. Escribe unha vila, cidade ou enderezo e escóllea da lista."),
+    "cargando_lugares": ("Buscando la salida y el destino…", "Cercant la sortida i la destinació…", "Irteera eta helmuga bilatzen…", "Buscando a saída e o destino…"),
+    "calculando_ruta": ("Calculando la ruta…", "Calculant la ruta…", "Ibilbidea kalkulatzen…", "Calculando a ruta…"),
+    "buscando_provincias": ("Buscando las provincias por las que pasas…", "Cercant les províncies per on passes…",
+                            "Igarotzen zaren probintziak bilatzen…", "Buscando as provincias polas que pasas…"),
+    "leyendo_precios": ("Leyendo los precios del Ministerio…", "Llegint els preus del Ministeri…", "Ministerioaren prezioak irakurtzen…",
+                        "Lendo os prezos do Ministerio…"),
+    "err_ruta": (
+        "No hemos podido calcular la ruta ahora mismo. Vuelve a intentarlo en un momento.",
+        "No hem pogut calcular la ruta ara mateix. Torna-ho a provar d'aquí a un moment.",
+        "Ezin izan dugu ibilbidea kalkulatu une honetan. Saiatu berriro pixka bat barru.",
+        "Non puidemos calcular a ruta agora mesmo. Volve tentalo nun momento."),
+    "ruta_fuera": (
+        "Esa ruta no pasa por España, y aquí solo tenemos gasolineras españolas.",
+        "Aquesta ruta no passa per Espanya, i aquí només tenim benzineres espanyoles.",
+        "Ibilbide hori ez da Espainiatik igarotzen, eta hemen Espainiako gasolindegiak bakarrik ditugu.",
+        "Esa ruta non pasa por España, e aquí só temos gasolineiras españolas."),
+    "sin_gasolineras_ruta": (
+        "No hay gasolineras con %1$s a menos de %2$d km de la ruta. Prueba a permitir más desvío.",
+        "No hi ha benzineres amb %1$s a menys de %2$d km de la ruta. Prova de permetre més desviament.",
+        "Ez dago %1$s duen gasolindegirik ibilbidetik %2$d km baino gutxiagora. Saiatu desbideratze handiagoa onartzen.",
+        "Non hai gasolineiras con %1$s a menos de %2$d km da ruta. Proba a permitir máis desvío."),
+    "ruta_imposible": (
+        "Con ese depósito y ese consumo no hay forma de llegar sin quedarte por debajo de lo que pides. Permite más desvío o revisa los datos.",
+        "Amb aquest dipòsit i aquest consum no hi ha manera d'arribar sense quedar-te per sota del que demanes. Permet més desviament o revisa les dades.",
+        "Depositu eta kontsumo horrekin ezin da iritsi eskatzen duzunetik behera geratu gabe. Onartu desbideratze handiagoa edo berrikusi datuak.",
+        "Con ese depósito e ese consumo non hai forma de chegar sen quedares por debaixo do que pides. Permite máis desvío ou revisa os datos."),
+    "flecha": ("%1$s → %2$s", "%1$s → %2$s", "%1$s → %2$s", "%1$s → %2$s"),
+    "plan_linea1": (
+        "%1$s · unas %2$s sin paradas · gastarás unos %3$s litros de %4$s.",
+        "%1$s · unes %2$s sense parades · gastaràs uns %3$s litres de %4$s.",
+        "%1$s · %2$s inguru geldialdirik gabe · %3$s litro %4$s inguru gastatuko dituzu.",
+        "%1$s · unhas %2$s sen paradas · gastarás uns %3$s litros de %4$s."),
+    "plan_sin_paradas": (
+        "Con lo que llevas te llega sin repostar. Si quieres echar igualmente, la más barata de la ruta es %1$s en %2$s (km %3$d), a %4$s %5$s.",
+        "Amb el que portes n'hi ha prou sense repostar. Si vols posar-ne igualment, la més barata de la ruta és %1$s a %2$s (km %3$d), a %4$s %5$s.",
+        "Daramazunarekin nahikoa duzu erregaia hartu gabe. Hala ere bota nahi baduzu, ibilbideko merkeena %1$s da, %2$s udalerrian (%3$d. km), %4$s %5$s.",
+        "Co que levas chégache sen repostar. Se queres botar igualmente, a máis barata da ruta é %1$s en %2$s (km %3$d), a %4$s %5$s."),
+    "plan_ahorro": (
+        " · ahorras unos %1$s frente al precio medio de la ruta (%2$s %3$s)",
+        " · estalvies uns %1$s respecte al preu mitjà de la ruta (%2$s %3$s)",
+        " · %1$s inguru aurrezten dituzu ibilbideko batez besteko prezioarekin alderatuta (%2$s %3$s)",
+        " · aforras uns %1$s fronte ao prezo medio da ruta (%2$s %3$s)"),
+    "plan_llegas": ("Llegas con unos %1$s litros.", "Arribes amb uns %1$s litres.", "%1$s litro inguru izango dituzu iristean.", "Chegas con uns %1$s litros."),
+    "plan_entre_hora": (
+        "Precios oficiales de las %1$s, entre %2$d gasolineras a menos de %3$d km de la ruta.",
+        "Preus oficials de les %1$s, entre %2$d benzineres a menys de %3$d km de la ruta.",
+        "Prezio ofizialak (%1$s), ibilbidetik %3$d km baino gutxiagora dauden %2$d gasolindegiren artean.",
+        "Prezos oficiais das %1$s, entre %2$d gasolineiras a menos de %3$d km da ruta."),
+    "plan_entre": (
+        "Precios oficiales, entre %1$d gasolineras a menos de %2$d km de la ruta.",
+        "Preus oficials, entre %1$d benzineres a menys de %2$d km de la ruta.",
+        "Prezio ofizialak, ibilbidetik %2$d km baino gutxiagora dauden %1$d gasolindegiren artean.",
+        "Prezos oficiais, entre %1$d gasolineiras a menos de %2$d km da ruta."),
+    "abrir_google": ("Abrir en Google Maps", "Obrir a Google Maps", "Ireki Google Mapsen", "Abrir en Google Maps"),
+    "compartir_gpx": ("Compartir GPX", "Compartir GPX", "Partekatu GPXa", "Compartir GPX"),
+    "compartir_plan": ("Compartir plan", "Compartir el pla", "Partekatu plana", "Compartir o plan"),
+    "nota_export": (
+        "Google Maps abre la ruta entera con las paradas. Apple Maps y Waze solo aceptan un destino por enlace: abre cada parada desde su tarjeta. El GPX sirve para OsmAnd, Garmin y otros navegadores.",
+        "Google Maps obre la ruta sencera amb les parades. Apple Maps i Waze només accepten una destinació per enllaç: obre cada parada des de la seva targeta. El GPX serveix per a OsmAnd, Garmin i altres navegadors.",
+        "Google Mapsek ibilbide osoa irekitzen du geldialdiekin. Apple Mapsek eta Wazek helmuga bakarra onartzen dute esteka bakoitzeko: ireki geldialdi bakoitza bere txarteletik. GPXa OsmAnd, Garmin eta beste nabigatzaile batzuetarako da.",
+        "Google Maps abre a ruta enteira coas paradas. Apple Maps e Waze só aceptan un destino por ligazón: abre cada parada desde a súa tarxeta. O GPX serve para OsmAnd, Garmin e outros navegadores."),
+    "parada_litros": ("%1$d l · %2$s", "%1$d l · %2$s", "%1$d l · %2$s", "%1$d l · %2$s"),
+    "km_ruta": ("Km %1$d de la ruta", "Km %1$d de la ruta", "Ibilbideko %1$d. km", "Km %1$d da ruta"),
+    "te_desvias": (" · te desvías %1$s", " · et desvies %1$s", " · %1$s desbideratzen zara", " · desvíaste %1$s"),
+    "h_min": ("%1$d h %2$s min", "%1$d h %2$s min", "%1$d h %2$s min", "%1$d h %2$s min"),
+    "min": ("%1$d min", "%1$d min", "%1$d min", "%1$d min"),
+    "sin_paradas": ("Sin paradas", "Sense parades", "Geldialdirik gabe", "Sen paradas"),
+    "total": ("Total: %1$s", "Total: %1$s", "Guztira: %1$s", "Total: %1$s"),
+    "planificado_con": ("Planificado con dashcams.es/gasolineras-baratas", "Planificat amb dashcams.es/gasolineras-baratas",
+                        "dashcams.es/gasolineras-baratas-ekin planifikatua", "Planificado con dashcams.es/gasolineras-baratas"),
+    "gpx_salida": ("Salida: %1$s", "Sortida: %1$s", "Irteera: %1$s", "Saída: %1$s"),
+    "gpx_destino": ("Destino: %1$s", "Destinació: %1$s", "Helmuga: %1$s", "Destino: %1$s"),
+
+    "tipo_municipio": ("Municipio", "Municipi", "Udalerria", "Concello"),
+    "tipo_poblacion": ("Población", "Població", "Herria", "Poboación"),
+    "tipo_calle": ("Calle", "Carrer", "Kalea", "Rúa"),
+    "tipo_direccion": ("Dirección", "Adreça", "Helbidea", "Enderezo"),
+    "tipo_cp": ("Código postal", "Codi postal", "Posta-kodea", "Código postal"),
+    "tipo_lugar": ("Lugar", "Lloc", "Lekua", "Lugar"),
+    "tipo_carretera": ("Carretera", "Carretera", "Errepidea", "Estrada"),
+
+    "acerca": ("Acerca de", "Quant a", "Honi buruz", "Acerca de"),
+    "acerca_texto": (
+        "Las gasolineras más baratas cerca de ti y dónde repostar en un viaje, con los precios oficiales del Ministerio para la Transición Ecológica, que se actualizan cada media hora. Mapas del IGN, buscador de CartoCiudad y rutas de OSRM (OpenStreetMap). Gratis y sin anuncios. Hecha por Dashcams España.",
+        "Les benzineres més barates a prop teu i on repostar en un viatge, amb els preus oficials del Ministeri per a la Transició Ecològica, que s'actualitzen cada mitja hora. Mapes de l'IGN, cercador de CartoCiudad i rutes d'OSRM (OpenStreetMap). Gratis i sense anuncis. Feta per Dashcams España.",
+        "Zure inguruko gasolindegi merkeenak eta bidaia batean non erregaia hartu, Trantsizio Ekologikorako Ministerioaren prezio ofizialekin, ordu erdiro eguneratzen direnak. IGNren mapak, CartoCiudad bilatzailea eta OSRMren ibilbideak (OpenStreetMap). Doan eta iragarkirik gabe. Dashcams Españak egina.",
+        "As gasolineiras máis baratas preto de ti e onde repostar nunha viaxe, cos prezos oficiais do Ministerio para a Transición Ecolóxica, que se actualizan cada media hora. Mapas do IGN, buscador de CartoCiudad e rutas de OSRM (OpenStreetMap). Gratis e sen anuncios. Feita por Dashcams España."),
+    "acerca_privacidad": (
+        "Sin cuentas ni servidor propio. Para saber la provincia, CartoCiudad (IGN) recibe el punto de búsqueda y algunos puntos alrededor; el Ministerio solo recibe la provincia y el combustible; OSRM recibe la salida y el destino al planificar un viaje. Solo se guardan en el móvil los datos de tu coche.",
+        "Sense comptes ni servidor propi. Per saber la província, CartoCiudad (IGN) rep el punt de cerca i alguns punts al voltant; el Ministeri només rep la província i el combustible; OSRM rep la sortida i la destinació quan planifiques un viatge. Només es desen al mòbil les dades del teu cotxe.",
+        "Konturik eta zerbitzari propiorik gabe. Probintzia jakiteko, CartoCiudad-ek (IGN) bilaketa-puntua eta inguruko puntu batzuk jasotzen ditu; Ministerioak probintzia eta erregaia bakarrik jasotzen ditu; OSRMk irteera eta helmuga jasotzen ditu bidaia bat planifikatzean. Zure autoaren datuak bakarrik gordetzen dira mugikorrean.",
+        "Sen contas nin servidor propio. Para saber a provincia, CartoCiudad (IGN) recibe o punto de busca e algúns puntos arredor; o Ministerio só recibe a provincia e o combustible; OSRM recibe a saída e o destino ao planificar unha viaxe. Só se gardan no móbil os datos do teu coche."),
+    "version": ("Versión %1$s", "Versió %1$s", "%1$s bertsioa", "Versión %1$s"),
+    "cerrar": ("Cerrar", "Tancar", "Itxi", "Pechar"),
+    "politica_privacidad": ("Privacidad", "Privadesa", "Pribatutasuna", "Privacidade"),
+    "error_abrir": ("No hay ninguna app para abrir esto.", "No hi ha cap app per obrir això.", "Ez dago hau irekitzeko aplikaziorik.",
+                    "Non hai ningunha app para abrir isto."),
+}
+
+# plurales: clave: {cantidad: (es, ca, eu, gl)}
+P = {
+    "resumen_n": {
+        "one": ("%1$d gasolinera a menos de %2$d km", "%1$d benzinera a menys de %2$d km", "%1$d gasolindegi %2$d km baino gutxiagora",
+                "%1$d gasolineira a menos de %2$d km"),
+        "other": ("%1$d gasolineras a menos de %2$d km", "%1$d benzineres a menys de %2$d km", "%1$d gasolindegi %2$d km baino gutxiagora",
+                  "%1$d gasolineiras a menos de %2$d km"),
+    },
+    "plan_paradas": {
+        "one": ("%1$d parada · %2$s litros · %3$s", "%1$d parada · %2$s litres · %3$s", "%1$d geldialdi · %2$s litro · %3$s",
+                "%1$d parada · %2$s litros · %3$s"),
+        "other": ("%1$d paradas · %2$s litros · %3$s", "%1$d parades · %2$s litres · %3$s", "%1$d geldialdi · %2$s litro · %3$s",
+                  "%1$d paradas · %2$s litros · %3$s"),
+    },
+}
+
+# Textos que no se traducen
+NO_TRADUCIR = {"waze", "apple_maps", "mapa", "n_km", "parada_litros", "h_min", "min", "flecha", "c_ad", "cf_ad", "c_g95", "c_g98", "c_g95p"}
+
+
+def esc(s):
+    s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    s = s.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
+    if s.startswith(" "):
+        s = "\\u0020" + s[1:]
+    if s[:1] in ("@", "?"):
+        s = "\\" + s
+    return s
+
+
+def main():
+    base = os.path.join(os.path.dirname(__file__), "..", "app", "src", "main", "res")
+    for i, carpeta in enumerate(["values", "values-ca", "values-eu", "values-gl"]):
+        os.makedirs(os.path.join(base, carpeta), exist_ok=True)
+        out = ['<?xml version="1.0" encoding="utf-8"?>',
+               "<!-- Generado con tools/textos.py: edita allí y vuelve a ejecutarlo -->", "<resources>"]
+        for k, v in T.items():
+            if i > 0 and k in NO_TRADUCIR:
+                continue
+            extra = ' translatable="false"' if i == 0 and k in NO_TRADUCIR else ""
+            out.append(f'    <string name="{k}"{extra}>{esc(v[i])}</string>')
+        for k, q in P.items():
+            out.append(f'    <plurals name="{k}">')
+            for cant, v in q.items():
+                out.append(f'        <item quantity="{cant}">{esc(v[i])}</item>')
+            out.append("    </plurals>")
+        out.append("</resources>")
+        with open(os.path.join(base, carpeta, "strings.xml"), "w", encoding="utf-8") as f:
+            f.write("\n".join(out) + "\n")
+
+
+if __name__ == "__main__":
+    main()

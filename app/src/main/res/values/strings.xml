@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado con tools/textos.py: edita allí y vuelve a ejecutarlo -->
+<resources>
+    <string name="app_name">Gasolineras baratas</string>
+    <string name="titulo_1">Gasolineras</string>
+    <string name="titulo_2">baratas</string>
+    <string name="tab_cerca">Cerca de mí</string>
+    <string name="tab_viaje">Planificar un viaje</string>
+    <string name="combustible">Combustible</string>
+    <string name="distancia">Distancia</string>
+    <string name="hasta_km">Hasta %1$d km</string>
+    <string name="buscar_cerca">Buscar cerca de mí</string>
+    <string name="busca_lugar">O busca un pueblo, ciudad o dirección</string>
+    <string name="ejemplo_lugar">Por ejemplo: Aranda de Duero</string>
+    <string name="borrar">Borrar</string>
+    <string name="nota_cerca">También puedes tocar el mapa. El Ministerio no recibe tu ubicación: solo le pedimos los precios de tu provincia y las distancias se calculan en el móvil.</string>
+    <string name="inicio_cerca">Pulsa «Buscar cerca de mí», busca un lugar o toca el mapa para ver las gasolineras más baratas de la zona.</string>
+    <string name="c_g95" translatable="false">Gasolina 95</string>
+    <string name="c_ga">Diésel</string>
+    <string name="c_g98" translatable="false">Gasolina 98</string>
+    <string name="c_gap">Diésel Premium</string>
+    <string name="c_g95p" translatable="false">Gasolina 95 Premium</string>
+    <string name="c_glp">GLP (autogás)</string>
+    <string name="c_gnc">Gas natural (GNC)</string>
+    <string name="c_ad" translatable="false">AdBlue</string>
+    <string name="cf_g95">gasolina 95</string>
+    <string name="cf_ga">diésel</string>
+    <string name="cf_g98">gasolina 98</string>
+    <string name="cf_gap">diésel premium</string>
+    <string name="cf_g95p">gasolina 95 premium</string>
+    <string name="cf_glp">GLP</string>
+    <string name="cf_gnc">gas natural</string>
+    <string name="cf_ad" translatable="false">AdBlue</string>
+    <string name="buscando">Buscando gasolineras…</string>
+    <string name="pidiendo_ubicacion">Buscando tu ubicación…</string>
+    <string name="buscando_tu_ubicacion">Buscando tu ubicación…</string>
+    <string name="mi_ubicacion">Mi ubicación</string>
+    <string name="err_provincia">No encontramos en qué provincia está ese punto. Prueba a tocar el mapa un poco más cerca de una población.</string>
+    <string name="err_ministerio">Ahora mismo no podemos leer los precios del Ministerio. Vuelve a intentarlo en un momento.</string>
+    <string name="sin_resultados">No hay gasolineras con %1$s a menos de %2$d km. Prueba con más distancia u otro combustible.</string>
+    <string name="sin_resultados_lugar">No hay gasolineras con %1$s a menos de %2$d km de %3$s. Prueba con más distancia u otro combustible.</string>
+    <string name="fuera_espana">Parece que no estás en España, y aquí solo tenemos gasolineras españolas.</string>
+    <string name="fuera_espana_corto">Parece que no estás en España.</string>
+    <string name="ubic_denegada">No has dado permiso para usar la ubicación. Puedes buscar un lugar o tocar el mapa. Para activarlo, ve a Ajustes › Aplicaciones › Gasolineras baratas › Permisos.</string>
+    <string name="ubic_apagada">La ubicación del móvil está apagada. Enciéndela y vuelve a pulsar el botón, o busca un lugar o toca el mapa.</string>
+    <string name="ubic_fallo">No hemos podido leer tu ubicación. Comprueba que tienes la ubicación del móvil encendida, o busca un lugar o toca el mapa.</string>
+    <string name="no_situar">No hemos podido situar ese lugar. Prueba con otro nombre o toca el mapa.</string>
+    <string name="resumen_media">%1$s: media %2$s %3$s</string>
+    <string name="resumen_barata">\u0020· la más barata %1$s %2$s</string>
+    <string name="resumen_ahorro">\u0020· ahorras unos %1$s € en un depósito de 50 litros frente a la media</string>
+    <string name="precios_oficiales_hora">Precios oficiales de las %1$s</string>
+    <string name="precios_oficiales">Precios oficiales</string>
+    <string name="cerca_de">\u0020· cerca de %1$s</string>
+    <string name="ordenar_por">Ordenar por:</string>
+    <string name="precio">Precio</string>
+    <string name="compartir">Compartir</string>
+    <string name="ver_mas">Ver más gasolineras (%1$d)</string>
+    <string name="solo_clientes">Solo para clientes o socios</string>
+    <string name="en_la_media">en la media</string>
+    <string name="dif_menos">−%1$s cts que la media</string>
+    <string name="dif_mas">+%1$s cts que la media</string>
+    <string name="abierta_24">Abierta 24 h</string>
+    <string name="como_llegar">Cómo llegar</string>
+    <string name="gasolinera">Gasolinera</string>
+    <string name="waze" translatable="false">Waze</string>
+    <string name="apple_maps" translatable="false">Apple Maps</string>
+    <string name="apple_primera">Apple Maps (1.ª parada)</string>
+    <string name="waze_primera">Waze (1.ª parada)</string>
+    <string name="mapa" translatable="false">Mapa</string>
+    <string name="satelite">Satélite</string>
+    <string name="salida">Salida</string>
+    <string name="destino">Destino</string>
+    <string name="placeholder_lugar">Pueblo, ciudad o dirección</string>
+    <string name="salir_mi_ubicacion">Salir desde mi ubicación</string>
+    <string name="consumo_medio">Consumo medio</string>
+    <string name="litros_100">Litros cada 100 km</string>
+    <string name="deposito">Depósito</string>
+    <string name="litros_caben">Litros que caben</string>
+    <string name="llevas_ahora">Llevas ahora</string>
+    <string name="casi_reserva">Casi en reserva</string>
+    <string name="un_cuarto">Un cuarto</string>
+    <string name="medio_deposito">Medio depósito</string>
+    <string name="tres_cuartos">Tres cuartos</string>
+    <string name="lleno">Lleno</string>
+    <string name="llegar_con">Llegar con al menos</string>
+    <string name="la_reserva">La reserva</string>
+    <string name="desviarse">Desviarse como mucho</string>
+    <string name="n_km" translatable="false">%1$d km</string>
+    <string name="planificar_paradas">Planificar paradas</string>
+    <string name="nota_viaje">Calculamos la ruta más rápida y elegimos dónde repostar para gastar lo menos posible, sin quedarte nunca por debajo de lo que pides para llegar. Los datos de tu coche se guardan solo en este móvil.</string>
+    <string name="err_consumo">Pon el consumo medio de tu coche en litros cada 100 km, por ejemplo 6,5.</string>
+    <string name="err_deposito">Pon cuántos litros caben en el depósito, por ejemplo 50.</string>
+    <string name="err_salida">No encontramos la salida. Escribe un pueblo, ciudad o dirección y elígelo de la lista.</string>
+    <string name="err_destino">No encontramos el destino. Escribe un pueblo, ciudad o dirección y elígelo de la lista.</string>
+    <string name="cargando_lugares">Buscando la salida y el destino…</string>
+    <string name="calculando_ruta">Calculando la ruta…</string>
+    <string name="buscando_provincias">Buscando las provincias por las que pasas…</string>
+    <string name="leyendo_precios">Leyendo los precios del Ministerio…</string>
+    <string name="err_ruta">No hemos podido calcular la ruta ahora mismo. Vuelve a intentarlo en un momento.</string>
+    <string name="ruta_fuera">Esa ruta no pasa por España, y aquí solo tenemos gasolineras españolas.</string>
+    <string name="sin_gasolineras_ruta">No hay gasolineras con %1$s a menos de %2$d km de la ruta. Prueba a permitir más desvío.</string>
+    <string name="ruta_imposible">Con ese depósito y ese consumo no hay forma de llegar sin quedarte por debajo de lo que pides. Permite más desvío o revisa los datos.</string>
+    <string name="flecha" translatable="false">%1$s → %2$s</string>
+    <string name="plan_linea1">%1$s · unas %2$s sin paradas · gastarás unos %3$s litros de %4$s.</string>
+    <string name="plan_sin_paradas">Con lo que llevas te llega sin repostar. Si quieres echar igualmente, la más barata de la ruta es %1$s en %2$s (km %3$d), a %4$s %5$s.</string>
+    <string name="plan_ahorro">\u0020· ahorras unos %1$s frente al precio medio de la ruta (%2$s %3$s)</string>
+    <string name="plan_llegas">Llegas con unos %1$s litros.</string>
+    <string name="plan_entre_hora">Precios oficiales de las %1$s, entre %2$d gasolineras a menos de %3$d km de la ruta.</string>
+    <string name="plan_entre">Precios oficiales, entre %1$d gasolineras a menos de %2$d km de la ruta.</string>
+    <string name="abrir_google">Abrir en Google Maps</string>
+    <string name="compartir_gpx">Compartir GPX</string>
+    <string name="compartir_plan">Compartir plan</string>
+    <string name="nota_export">Google Maps abre la ruta entera con las paradas. Apple Maps y Waze solo aceptan un destino por enlace: abre cada parada desde su tarjeta. El GPX sirve para OsmAnd, Garmin y otros navegadores.</string>
+    <string name="parada_litros" translatable="false">%1$d l · %2$s</string>
+    <string name="km_ruta">Km %1$d de la ruta</string>
+    <string name="te_desvias">\u0020· te desvías %1$s</string>
+    <string name="h_min" translatable="false">%1$d h %2$s min</string>
+    <string name="min" translatable="false">%1$d min</string>
+    <string name="sin_paradas">Sin paradas</string>
+    <string name="total">Total: %1$s</string>
+    <string name="planificado_con">Planificado con dashcams.es/gasolineras-baratas</string>
+    <string name="gpx_salida">Salida: %1$s</string>
+    <string name="gpx_destino">Destino: %1$s</string>
+    <string name="tipo_municipio">Municipio</string>
+    <string name="tipo_poblacion">Población</string>
+    <string name="tipo_calle">Calle</string>
+    <string name="tipo_direccion">Dirección</string>
+    <string name="tipo_cp">Código postal</string>
+    <string name="tipo_lugar">Lugar</string>
+    <string name="tipo_carretera">Carretera</string>
+    <string name="acerca">Acerca de</string>
+    <string name="acerca_texto">Las gasolineras más baratas cerca de ti y dónde repostar en un viaje, con los precios oficiales del Ministerio para la Transición Ecológica, que se actualizan cada media hora. Mapas del IGN, buscador de CartoCiudad y rutas de OSRM (OpenStreetMap). Gratis y sin anuncios. Hecha por Dashcams España.</string>
+    <string name="acerca_privacidad">Sin cuentas ni servidor propio. Para saber la provincia, CartoCiudad (IGN) recibe el punto de búsqueda y algunos puntos alrededor; el Ministerio solo recibe la provincia y el combustible; OSRM recibe la salida y el destino al planificar un viaje. Solo se guardan en el móvil los datos de tu coche.</string>
+    <string name="version">Versión %1$s</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="politica_privacidad">Privacidad</string>
+    <string name="error_abrir">No hay ninguna app para abrir esto.</string>
+    <plurals name="resumen_n">
+        <item quantity="one">%1$d gasolinera a menos de %2$d km</item>
+        <item quantity="other">%1$d gasolineras a menos de %2$d km</item>
+    </plurals>
+    <plurals name="plan_paradas">
+        <item quantity="one">%1$d parada · %2$s litros · %3$s</item>
+        <item quantity="other">%1$d paradas · %2$s litros · %3$s</item>
+    </plurals>
+</resources>
