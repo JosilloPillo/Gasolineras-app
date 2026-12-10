@@ -1,5 +1,7 @@
 package es.dashcams.gasolineras.datos
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.concurrent.ConcurrentHashMap
 
@@ -35,7 +37,9 @@ object Ministerio {
     suspend fun estaciones(provincia: String, c: Combustible): ListaPrecios {
         val k = "$provincia|${c.clave}"
         cache[k]?.let { if (System.currentTimeMillis() - it.t < CADUCA_MS) return it.lista }
-        val lista = leer(Red.get(BASE + provincia + "/" + c.idProducto))
+        val txt = Red.get(BASE + provincia + "/" + c.idProducto)
+        // La lista de una provincia grande pesa ~1 MB: se lee fuera del hilo principal
+        val lista = withContext(Dispatchers.Default) { leer(txt) }
         cache[k] = Guardado(System.currentTimeMillis(), lista)
         return lista
     }
