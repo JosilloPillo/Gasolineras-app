@@ -48,4 +48,7 @@ adb logcat -d > capturas/logcat-completo.txt
 adb logcat -d -s AndroidRuntime:E > capturas/errores.txt
 grep -iE "gasolineras|osmdroid|FATAL|Exception" capturas/logcat-completo.txt | tail -300 > capturas/logcat-app.txt
 ls -la capturas
+echo "=== ERRORES ==="; cat capturas/errores.txt
+grep -A40 "FATAL EXCEPTION" capturas/logcat-completo.txt | head -120
+echo "=== APP ==="; grep -E " (W|E) " capturas/logcat-completo.txt | grep -iE "gasolineras|osmdroid|System.err" | tail -80
 exit 0
