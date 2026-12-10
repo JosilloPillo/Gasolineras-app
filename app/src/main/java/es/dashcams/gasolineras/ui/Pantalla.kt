@@ -165,7 +165,13 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
         runCatching { lista.animateScrollToItem(idx) }
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    // La hoja desplegada del todo se queda por debajo de la barra de estado
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .background(Marca.MarinoOscuro)
+            .statusBarsPadding()
+    ) {
         val alto = maxHeight
         val peek = alto * 0.46f
         BottomSheetScaffold(
@@ -265,7 +271,6 @@ private fun Cabecera(onInfo: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .background(Marca.MarinoOscuro)
-            .statusBarsPadding()
             .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -12,8 +12,17 @@ object Red {
     private val agente = "GasolinerasBaratas/${BuildConfig.VERSION_NAME} (Android; dashcams.es)"
 
     suspend fun get(url: String, timeoutMs: Int = 20_000): String = withContext(Dispatchers.IO) {
-        val c = URL(url).openConnection() as HttpURLConnection
         try {
+            leer(url, timeoutMs)
+        } catch (e: Exception) {
+            if (e !is kotlinx.coroutines.CancellationException) android.util.Log.w("Gasolineras", "GET $url → $e")
+            throw e
+        }
+    }
+
+    private fun leer(url: String, timeoutMs: Int): String {
+        val c = URL(url).openConnection() as HttpURLConnection
+        return try {
             c.connectTimeout = timeoutMs
             c.readTimeout = timeoutMs
             c.setRequestProperty("Accept", "application/json")

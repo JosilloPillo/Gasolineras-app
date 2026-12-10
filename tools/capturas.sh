@@ -50,5 +50,6 @@ grep -iE "gasolineras|osmdroid|FATAL|Exception" capturas/logcat-completo.txt | t
 ls -la capturas
 echo "=== ERRORES ==="; cat capturas/errores.txt
 grep -A40 "FATAL EXCEPTION" capturas/logcat-completo.txt | head -120
+echo "=== RED ==="; grep "Gasolineras" capturas/logcat-completo.txt | head -30
 echo "=== APP ==="; grep -E " (W|E) " capturas/logcat-completo.txt | grep -iE "gasolineras|osmdroid|System.err" | tail -80
 exit 0
