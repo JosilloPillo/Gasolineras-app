@@ -12,6 +12,10 @@ if [ -f demo-ministerio.json ]; then
 fi
 adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
+# El lanzador del emulador a veces se cuelga y su aviso tapa las capturas: fuera lanzador y fuera avisos
+adb shell settings put global hide_error_dialogs 1
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher || true
+adb shell am force-stop com.google.android.apps.nexuslauncher || true
 adb logcat -c
 read W H < <(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | tr 'x' ' ')
 echo "Pantalla: $W x $H"
