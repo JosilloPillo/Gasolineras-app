@@ -339,6 +339,16 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Viaje abierto desde un enlace: rellena salida y destino y planifica */
+    fun viajeDesdeEnlace(o: Punto, nombreO: String, d: Punto, nombreD: String) {
+        pestana = Pestana.VIAJE
+        salida.texto = nombreO.ifBlank { "%.4f, %.4f".format(java.util.Locale.US, o.lat, o.lng) }
+        salida.nombre = salida.texto; salida.punto = o
+        destino.texto = nombreD.ifBlank { "%.4f, %.4f".format(java.util.Locale.US, d.lat, d.lng) }
+        destino.nombre = destino.texto; destino.punto = d
+        planificar()
+    }
+
     fun planificar() {
         val cons = Ministerio.num(consumo)
         val dep = Ministerio.num(deposito)

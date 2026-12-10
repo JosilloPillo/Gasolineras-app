@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Instala la app en el emulador y saca capturas de las pantallas principales (las usa .github/workflows/capturas.yml)
+set -x
+P=es.dashcams.gasolineras
+mkdir -p capturas
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell settings put system screen_off_timeout 1800000
+adb shell svc power stayon true
+adb logcat -c
+read W H < <(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | tr 'x' ' ')
+echo "Pantalla: $W x $H"
+foto() { sleep "$2"; adb exec-out screencap -p > "capturas/$1.png"; }
+subir() { adb shell input swipe $((W/2)) $((H*60/100)) $((W/2)) $((H*12/100)) 400; }
+bajar() { adb shell input swipe $((W/2)) $((H*20/100)) $((W/2)) $((H*65/100)) 400; }
+abrir() { adb shell "am start -W -a android.intent.action.VIEW -d '$1' $P"; }
+
+# 1. Al abrir
+adb shell am start -W -n $P/.ui.MainActivity
+foto 01-inicio 12
+
+# 2. Cerca de mí (Puerta del Sol, gasolina 95, 5 km)
+abrir 'https://dashcams.es/gasolineras-baratas?lat=40.4168&lng=-3.7038&c=g95&km=5'
+foto 02-cerca-de-mi 30
+subir; foto 03-lista 4
+adb shell input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*30/100)) 400; foto 04-lista-mas 3
+bajar; sleep 2
+
+# 3. Planificar un viaje: Madrid → Valencia, diésel
+abrir 'https://dashcams.es/gasolineras-baratas?modo=viaje&c=gA&o=40.4168,-3.7038&d=39.4699,-0.3763&on=Madrid&dn=Valencia'
+foto 05-viaje 45
+subir; foto 06-plan 4
+adb shell input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*20/100)) 400; foto 07-plan-paradas 3
+bajar; sleep 2
+
+# 4. Modo oscuro y satélite no se tocan por botones: modo oscuro del sistema
+adb shell cmd uimode night yes
+abrir 'https://dashcams.es/gasolineras-baratas?lat=41.3874&lng=2.1686&c=gA&km=3'
+foto 08-oscuro 30
+adb shell cmd uimode night no
+
+# 5. En catalán
+adb shell cmd locale set-app-locales $P --locales ca
+sleep 3
+abrir 'https://dashcams.es/gasolineras-baratas?lat=41.3874&lng=2.1686&c=g95&km=3'
+foto 09-catala 30
+
+adb logcat -d > capturas/logcat-completo.txt
+adb logcat -d -s AndroidRuntime:E > capturas/errores.txt
+grep -iE "gasolineras|osmdroid|FATAL|Exception" capturas/logcat-completo.txt | tail -300 > capturas/logcat-app.txt
+ls -la capturas
+exit 0

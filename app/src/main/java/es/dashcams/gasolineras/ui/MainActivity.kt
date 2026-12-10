@@ -42,6 +42,15 @@ class MainActivity : ComponentActivity(), Acciones {
         if (u.getQueryParameter("modo") == "viaje") vm.pestana = Pestana.VIAJE
         Combustible.deClave(u.getQueryParameter("c"))?.let { vm.elegirCombustible(it) }
         u.getQueryParameter("km")?.toIntOrNull()?.takeIf { it in Ajustes.RADIOS }?.let { vm.elegirRadio(it) }
+        // Viaje: ?modo=viaje&o=lat,lng&d=lat,lng&on=Nombre&dn=Nombre planifica directamente
+        if (u.getQueryParameter("modo") == "viaje") {
+            fun punto(s: String?) = s?.split(',')?.mapNotNull { it.trim().toDoubleOrNull() }
+                ?.takeIf { it.size == 2 }?.let { Punto(it[0], it[1]) }?.takeIf { Geo.enEspana(it) }
+            val o = punto(u.getQueryParameter("o"))
+            val d = punto(u.getQueryParameter("d"))
+            if (o != null && d != null) vm.viajeDesdeEnlace(o, u.getQueryParameter("on").orEmpty(), d, u.getQueryParameter("dn").orEmpty())
+            return
+        }
         val lat = u.getQueryParameter("lat")?.toDoubleOrNull()
         val lng = u.getQueryParameter("lng")?.toDoubleOrNull()
         if (lat != null && lng != null) {
