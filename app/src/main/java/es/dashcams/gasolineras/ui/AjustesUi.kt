@@ -139,6 +139,8 @@ fun PantallaAjustes(vm: GasViewModel, acc: Acciones) {
                         texto = { stringResource(R.string.n_km, it) }, onElegir = vm::elegirDesvio, modifier = Modifier.weight(1f),
                     )
                 }
+                Spacer(Modifier.height(10.dp))
+                SelectorEvitar(vm)
             }
 
             // ---------- Mapa y aspecto ----------

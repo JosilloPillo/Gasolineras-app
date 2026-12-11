@@ -368,6 +368,26 @@ T = {
         "Ara mateix no podem llegir els preus del Ministeri. Posa el preu a mà o torna-ho a provar d'aquí a un moment.",
         "Une honetan ezin ditugu Ministerioaren prezioak irakurri. Jarri prezioa eskuz edo saiatu berriro pixka bat barru.",
         "Agora mesmo non podemos ler os prezos do Ministerio. Pon o prezo a man ou volve tentalo nun momento."),
+
+    # ---------- formulario plegado y rutas ----------
+    "plegado_cambiar": ("Cambiar", "Canviar", "Aldatu", "Cambiar"),
+    "plegado_cerca_titulo": ("%1$s · hasta %2$d km", "%1$s · fins a %2$d km", "%1$s · %2$d km arte", "%1$s · ata %2$d km"),
+    "plegado_cerca_lugar": ("Cerca de %1$s · toca el mapa para buscar en otro sitio", "A prop de %1$s · toca el mapa per cercar en un altre lloc",
+                            "%1$s inguruan · ukitu mapa beste leku batean bilatzeko", "Preto de %1$s · toca o mapa para buscar noutro sitio"),
+    "plegado_cerca_mapa": ("Toca el mapa para buscar en otro sitio", "Toca el mapa per cercar en un altre lloc",
+                           "Ukitu mapa beste leku batean bilatzeko", "Toca o mapa para buscar noutro sitio"),
+    "plegado_llevas": ("llevas %1$s", "portes %1$s", "orain: %1$s", "levas %1$s"),
+    "evitar": ("Evitar", "Evitar", "Saihestu", "Evitar"),
+    "evitar_nada": ("Nada", "Res", "Ezer ez", "Nada"),
+    "evitar_peajes": ("Peajes", "Peatges", "Bidesariak", "Peaxes"),
+    "evitar_autopistas": ("Autopistas y autovías", "Autopistes i autovies", "Autobideak eta autobiak", "Autoestradas e autovías"),
+    "evitar_ferris": ("Ferris", "Ferris", "Ferryak", "Ferris"),
+    "sin_peajes": ("sin peajes", "sense peatges", "bidesaririk gabe", "sen peaxes"),
+    "sin_autopistas": ("sin autopistas ni autovías", "sense autopistes ni autovies", "autobiderik eta autobiarik gabe", "sen autoestradas nin autovías"),
+    "sin_ferris": ("sin ferris", "sense ferris", "ferryrik gabe", "sen ferris"),
+    "ruta_evitando": ("Ruta %1$s.", "Ruta %1$s.", "Ibilbidea %1$s.", "Ruta %1$s."),
+    "evitar_fallo": ("No hemos podido calcular la ruta %1$s: te enseñamos la normal.", "No hem pogut calcular la ruta %1$s: et mostrem la normal.",
+                     "Ezin izan dugu ibilbidea %1$s kalkulatu: ohikoa erakusten dizugu.", "Non puidemos calcular a ruta %1$s: amosámosche a normal."),
     "acerca": ("Acerca de", "Quant a", "Honi buruz", "Acerca de"),
     "acerca_texto": (
         "Las gasolineras más baratas cerca de ti y dónde repostar en un viaje, con los precios oficiales del Ministerio para la Transición Ecológica, que se actualizan cada media hora. Mapas del IGN, buscador de CartoCiudad y rutas de OSRM (OpenStreetMap). Gratis y sin anuncios. Hecha por Dashcams España.",
@@ -387,6 +407,10 @@ T = {
 
 # plurales: clave: {cantidad: (es, ca, eu, gl)}
 P = {
+    "n_personas": {
+        "one": ("%1$d persona", "%1$d persona", "pertsona %1$d", "%1$d persoa"),
+        "other": ("%1$d personas", "%1$d persones", "%1$d pertsona", "%1$d persoas"),
+    },
     "resumen_n": {
         "one": ("%1$d gasolinera a menos de %2$d km", "%1$d benzinera a menys de %2$d km", "%1$d gasolindegi %2$d km baino gutxiagora",
                 "%1$d gasolineira a menos de %2$d km"),

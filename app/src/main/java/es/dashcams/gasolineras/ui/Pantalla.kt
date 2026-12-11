@@ -173,8 +173,16 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
         Pestana.VIAJE -> vm.estadoViaje
         Pestana.CALCULAR -> vm.estadoCalculo
     }
+    // Con resultado: la hoja baja para dejar ver el mapa y la lista vuelve arriba (formulario plegado)
     LaunchedEffect(estadoActual) {
-        if (estadoActual !is Estado.Inicio) runCatching { lista.animateScrollToItem(1) }
+        when (estadoActual) {
+            Estado.Inicio -> {}
+            is Estado.Listo<*> -> {
+                runCatching { lista.scrollToItem(0) }
+                runCatching { hoja.bottomSheetState.partialExpand() }
+            }
+            else -> runCatching { lista.animateScrollToItem(1) }
+        }
     }
 
     androidx.activity.compose.BackHandler(enabled = vm.ajustesAbiertos) { vm.ajustesAbiertos = false }
@@ -336,7 +344,7 @@ private fun LazyListScope.contenidoCerca(
     expandir: () -> Unit,
 ) {
     item(key = "cabecera-cerca") {
-        Column {
+        if (vm.plegadoCerca) PlegadoCerca(vm, expandir) else Column {
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Selector(
@@ -557,7 +565,7 @@ private fun LazyListScope.contenidoViaje(
 ) {
     item(key = "cabecera-viaje") {
         val foco = LocalFocusManager.current
-        Column {
+        if (vm.plegadoViaje) PlegadoViaje(vm, expandir) else Column {
             Spacer(Modifier.height(4.dp))
             CampoLugarUi(
                 etiqueta = stringResource(R.string.salida),
@@ -621,6 +629,8 @@ private fun LazyListScope.contenidoViaje(
                     texto = { stringResource(R.string.n_km, it) }, onElegir = { vm.desvio = it }, modifier = Modifier.weight(1f),
                 )
             }
+            Spacer(Modifier.height(10.dp))
+            SelectorEvitar(vm)
             Spacer(Modifier.height(14.dp))
             BotonPrincipal(
                 stringResource(R.string.planificar_paradas),
@@ -678,6 +688,7 @@ private fun ResumenViaje(vm: GasViewModel, v: Viaje, acc: Acciones) {
             stringResource(R.string.plan_linea1, Formato.km(v.totalKm), horas, Formato.litros(v.necesita), frase),
             style = MaterialTheme.typography.bodyMedium,
         )
+        NotaEvitar(v.evitar, v.evitarFallo)
         if (paradas.isEmpty()) {
             val m = v.mejor
             Text(

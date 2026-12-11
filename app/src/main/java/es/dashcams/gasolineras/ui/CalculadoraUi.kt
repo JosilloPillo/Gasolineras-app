@@ -68,7 +68,7 @@ internal fun LazyListScope.contenidoCalculadora(
 ) {
     item(key = "cabecera-calculo") {
         val foco = LocalFocusManager.current
-        Column {
+        if (vm.plegadoCalculo) PlegadoCalculo(vm, expandir) else Column {
             Spacer(Modifier.height(4.dp))
             Text(stringResource(R.string.calc_titulo), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(10.dp))
@@ -96,6 +96,8 @@ internal fun LazyListScope.contenidoCalculadora(
                     onEscribir = { vm.escribir(vm.destino, it) }, onElegir = { vm.elegirLugar(vm.destino, it) },
                     error = vm.campoConError == "d", onFoco = expandir,
                 )
+                Spacer(Modifier.height(10.dp))
+                SelectorEvitar(vm)
             } else {
                 CampoTexto(
                     stringResource(R.string.calc_km), vm.kmManual, { vm.kmManual = it },
@@ -136,7 +138,13 @@ internal fun LazyListScope.contenidoCalculadora(
                 Text(stringResource(R.string.calc_ida_vuelta), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                 Switch(
                     checked = vm.idaYVuelta, onCheckedChange = { vm.idaYVuelta = it },
-                    colors = SwitchDefaults.colors(checkedTrackColor = Marca.Marino, checkedThumbColor = Marca.Amarillo),
+                    colors = SwitchDefaults.colors(
+                        checkedTrackColor = Marca.Marino, checkedThumbColor = Marca.Amarillo, checkedBorderColor = Marca.Marino,
+                        // Apagado también se tiene que ver bien
+                        uncheckedTrackColor = LocalSuperficies.current.borde,
+                        uncheckedThumbColor = LocalSuperficies.current.suave,
+                        uncheckedBorderColor = LocalSuperficies.current.suave,
+                    ),
                 )
             }
             Spacer(Modifier.height(12.dp))
@@ -178,6 +186,7 @@ private fun ResultadoCalculo(r: CalculoViaje) {
                 if (r.idaYVuelta) append(" · ").append(stringResource(R.string.calc_ida_vuelta_km, Formato.km(g.km)))
             }
             Text(linea, style = MaterialTheme.typography.bodySmall, color = sup.suave)
+            if (r.nombreO.isNotEmpty()) NotaEvitar(r.evitar, r.evitarFallo)
             Spacer(Modifier.height(10.dp))
             Text(Formato.euros(g.coste), style = MaterialTheme.typography.headlineSmall.copy(fontSize = MaterialTheme.typography.headlineSmall.fontSize * 1.5f))
             Text(
@@ -217,4 +226,24 @@ private fun Dato(etiqueta: String, valor: String, modifier: Modifier = Modifier)
         Text(etiqueta, style = MaterialTheme.typography.labelSmall, color = LocalSuperficies.current.suave)
         Text(valor, style = MaterialTheme.typography.titleMedium)
     }
+}
+
+/** Qué evitar en la ruta */
+@Composable
+fun SelectorEvitar(vm: GasViewModel) {
+    Selector(
+        stringResource(R.string.evitar), vm.evitar, es.dashcams.gasolineras.datos.Evitar.entries,
+        texto = { stringResource(it.nombre) }, onElegir = vm::elegirEvitar, modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+/** «Ruta sin peajes» o aviso si no se pudo */
+@Composable
+fun NotaEvitar(e: es.dashcams.gasolineras.datos.Evitar, fallo: Boolean) {
+    if (e == es.dashcams.gasolineras.datos.Evitar.NADA) return
+    Text(
+        if (fallo) stringResource(R.string.evitar_fallo, stringResource(e.enFrase)) else stringResource(R.string.ruta_evitando, stringResource(e.enFrase)),
+        style = MaterialTheme.typography.bodySmall,
+        color = if (fallo) Marca.Medio else LocalSuperficies.current.suave,
+    )
 }
