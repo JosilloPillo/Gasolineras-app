@@ -4,24 +4,21 @@ La app Android de [dashcams.es/gasolineras-baratas](https://dashcams.es/gasoline
 baratas cerca de ti y dónde repostar en un viaje, con los precios oficiales del Ministerio. Gratis, sin anuncios,
 sin cuentas y sin servidor propio: todo se calcula en el móvil.
 
-## Qué hace (versión 0.1)
+## Qué hace (versión 0.6)
 
-- **Cerca de mí**: eliges combustible (8, los mismos que la web) y distancia (3 a 50 km), y buscas con «Buscar cerca
-  de mí», con el buscador de pueblos y direcciones (CartoCiudad) o tocando el mapa. Lista de la más barata a la más
-  cara, de 15 en 15, ordenable por precio o distancia, con la diferencia con la media en céntimos y las de venta
-  restringida al final. En el mapa, etiquetas de precio verdes, naranjas y rojas por tercios.
-- **Planificar un viaje**: salida (o «Salir desde mi ubicación»), destino, combustible, consumo, depósito, lo que
-  llevas, con cuánto quieres llegar y cuánto te desvías. El planificador es el mismo de la web (programación dinámica,
-  1,50 € por parada, mínimo 5 litros, margen de seguridad del 8 %).
-- Exporta la ruta a **Google Maps** (entera, con las paradas), **Apple Maps** y **Waze** (primera parada), comparte el
-  **GPX** (OsmAnd, Garmin…) y comparte el plan como texto.
-- Mapa del IGN y vista **satélite** (PNOA), con la atribución obligatoria.
-- Abre los enlaces de la web (`dashcams.es/gasolineras-baratas?lat=…&lng=…&c=…&km=…`) con la misma búsqueda.
-- En castellano, catalán, euskera y gallego (en Android 13 o superior se puede elegir el idioma de la app en Ajustes).
-- Modo oscuro automático.
-
-La ubicación es solo la aproximada y solo se pide al pulsar el botón. Lo único que se guarda (en el móvil) son los
-datos del coche, el último combustible y la distancia.
+- **Gasolineras**: las más baratas cerca (8 combustibles, 3 a 50 km), filtros (abiertas ahora, low cost, marcas,
+  sin las de clientes), media de la provincia y de España, tendencia semanal guardada en el móvil, favoritas con su
+  precio de hoy y ficha de cada gasolinera con todos sus combustibles, horario e histórico.
+- **Viaje**: planificador de paradas con evitar peajes, autopistas o ferris (Valhalla) y exportación a Google Maps,
+  Apple Maps, Waze y GPX.
+- **Calculadora**: gasto de un trayecto (o por km), ida y vuelta, por persona, con el precio medio de la ruta.
+- **Mis vehículos** (coche, moto, furgoneta, camión o eléctrico) y **repostajes**: consumo real, gasto por mes y €/km.
+- **Avisos de precio** en segundo plano (WorkManager, sin servidor) y **widget** de la pantalla de inicio.
+- **Eléctricos**: puntos de recarga de OpenStreetMap; consumo en kWh en la calculadora.
+- **Android Auto**: lista de las 6 más baratas cerca (categoría POI). Para publicarlo, Google revisa la parte de
+  Android Auto; se puede probar antes con el Desktop Head Unit.
+- **Sin conexión**: si no hay red, usa la última copia de los precios (hasta 3 días) y lo avisa.
+- Castellano, catalán, euskera y gallego; tema claro, oscuro o el del móvil.
 
 ## Cómo conseguir el APK
 
