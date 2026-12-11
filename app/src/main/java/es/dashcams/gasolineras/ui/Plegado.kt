@@ -70,7 +70,7 @@ fun PlegadoCerca(vm: GasViewModel, expandir: () -> Unit) {
 @Composable
 private fun resumenCoche(vm: GasViewModel): String {
     val c = vm.cocheActivo
-    val cons = stringResource(R.string.coche_consumo, vm.consumo.trim())
+    val cons = stringResource(if (vm.combustibleViaje.esElectrico) R.string.coche_consumo_kwh else R.string.coche_consumo, vm.consumo.trim())
     return if (c != null) "${c.titulo} · $cons" else "${stringResource(vm.combustibleViaje.nombre)} · $cons"
 }
 

@@ -37,6 +37,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.BottomSheetScaffold
@@ -134,7 +135,16 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
     // ---------- contenido del mapa ----------
     val cerca = vm.estadoCerca
     val vista = (cerca as? Estado.Listo<ResultadoCerca>)?.datos?.let { vm.visibles(it) }
-    val contenido = if (vm.pestana == Pestana.CERCA) {
+    val recarga = (vm.estadoRecarga as? Estado.Listo<List<es.dashcams.gasolineras.datos.PuntoRecarga>>)?.datos
+    val contenido = if (vm.pestana == Pestana.CERCA && vm.combustible.esElectrico) {
+        ContenidoMapa(
+            busqueda = vm.puntoCerca,
+            etiquetas = recarga.orEmpty().mapIndexed { i, p ->
+                Etiqueta(p.punto, textoRecarga(p), Tercio.MEDIO, i, p.km)
+            },
+            seleccion = vm.seleccion,
+        )
+    } else if (vm.pestana == Pestana.CERCA) {
         val r = (cerca as? Estado.Listo<ResultadoCerca>)?.datos
         ContenidoMapa(
             busqueda = vm.puntoCerca,
@@ -169,7 +179,7 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
 
     // La hoja desplegada del todo se queda por debajo de la barra de estado
     val estadoActual: Estado<*> = when (vm.pestana) {
-        Pestana.CERCA -> vm.estadoCerca
+        Pestana.CERCA -> if (vm.combustible.esElectrico) vm.estadoRecarga else vm.estadoCerca
         Pestana.VIAJE -> vm.estadoViaje
         Pestana.CALCULAR -> vm.estadoCalculo
     }
@@ -186,6 +196,15 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
     }
 
     androidx.activity.compose.BackHandler(enabled = vm.ajustesAbiertos) { vm.ajustesAbiertos = false }
+    androidx.activity.compose.BackHandler(enabled = vm.repostajesAbiertos) { vm.repostajesAbiertos = false }
+    androidx.activity.compose.BackHandler(enabled = vm.fichaAbierta != null) { vm.cerrarFicha() }
+    // Permiso de notificaciones al crear un aviso (Android 13 o superior)
+    val permisoNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    LaunchedEffect(vm.pedirPermisoAvisos) {
+        if (vm.pedirPermisoAvisos > 0 && android.os.Build.VERSION.SDK_INT >= 33 &&
+            androidx.core.content.ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) permisoNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
 
     Box(Modifier.fillMaxSize()) {
     BoxWithConstraints(
@@ -288,6 +307,8 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
     }
 
     if (vm.ajustesAbiertos) PantallaAjustes(vm, acc)
+    if (vm.repostajesAbiertos) PantallaRepostajes(vm)
+    if (vm.fichaAbierta != null) FichaGasolinera(vm, acc)
     BarraHerramientas(
         vm,
         Modifier
@@ -297,6 +318,10 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
     )
     }
     vm.editandoCoche?.let { EditorCoche(it, onGuardar = vm::guardarCoche, onCancelar = { vm.editandoCoche = null }) }
+    vm.editandoRepostaje?.let {
+        EditorRepostaje(it, vm.precioRepostaje, vm.cocheActivo?.combustible?.unidad ?: "€/l", onGuardar = vm::guardarRepostaje, onCancelar = { vm.editandoRepostaje = null })
+    }
+    vm.editandoAviso?.let { EditorAviso(it, onGuardar = vm::guardarAviso, onCancelar = { vm.editandoAviso = null }) }
 }
 
 @Composable
@@ -344,6 +369,7 @@ private fun LazyListScope.contenidoCerca(
     expandir: () -> Unit,
 ) {
     item(key = "cabecera-cerca") {
+      Column {
         if (vm.plegadoCerca) PlegadoCerca(vm, expandir) else Column {
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -374,6 +400,29 @@ private fun LazyListScope.contenidoCerca(
             )
             Nota(stringResource(R.string.nota_cerca))
         }
+        FavoritasFranja(vm)
+      }
+    }
+    if (vm.combustible.esElectrico) {
+        item(key = "estado-recarga") {
+            Column(Modifier.padding(top = 14.dp)) {
+                when (val e = vm.estadoRecarga) {
+                    Estado.Inicio -> CajaAviso(stringResource(R.string.inicio_recarga))
+                    is Estado.Cargando -> Cargando(e.texto.str())
+                    is Estado.Aviso -> CajaAviso(e.texto.str(), e.texto.error)
+                    is Estado.Listo -> {
+                        Text(
+                            LocalContext.current.resources.getQuantityString(R.plurals.recarga_n, e.datos.size, e.datos.size, vm.radioKm),
+                            style = MaterialTheme.typography.titleLarge,
+                        )
+                        Nota(stringResource(R.string.recarga_nota))
+                    }
+                }
+            }
+        }
+        val l = (vm.estadoRecarga as? Estado.Listo<List<es.dashcams.gasolineras.datos.PuntoRecarga>>)?.datos ?: return
+        itemsIndexed(l, key = { _, p -> "ev-" + p.id }) { i, p -> TarjetaRecarga(p, i, acc, vm) }
+        return
     }
     item(key = "estado-cerca") {
         Column(Modifier.padding(top = 14.dp)) {
@@ -441,6 +490,7 @@ private fun ResumenCerca(vm: GasViewModel, r: ResultadoCerca, acc: Acciones) {
         Spacer(Modifier.height(4.dp))
         Text(linea, style = MaterialTheme.typography.bodyMedium)
         Text(linea2, style = MaterialTheme.typography.bodySmall, color = LocalSuperficies.current.suave)
+        ExtrasResumen(vm, r.fecha)
         Spacer(Modifier.height(10.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -459,7 +509,17 @@ private fun ResumenCerca(vm: GasViewModel, r: ResultadoCerca, acc: Acciones) {
                     icono = { Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(16.dp)) },
                 )
             }
+            Pildora(
+                stringResource(R.string.avisame), onClick = { vm.nuevoAviso() },
+                icono = { Icon(androidx.compose.material.icons.Icons.Filled.Notifications, contentDescription = null, modifier = Modifier.size(16.dp)) },
+            )
         }
+        FiltrosCerca(vm, r)
+        val v = vm.visibles(r)
+        if (vm.hayFiltros) Text(
+            stringResource(R.string.con_filtros, v.lista.size + v.quedan + v.restringidas.size),
+            style = MaterialTheme.typography.bodySmall, color = LocalSuperficies.current.suave, modifier = Modifier.padding(top = 4.dp),
+        )
     }
 }
 
@@ -515,7 +575,7 @@ private fun TarjetaCerca(vm: GasViewModel, r: ResultadoCerca, c: Cercana, i: Int
     val e = c.e
     val sup = LocalSuperficies.current
     val destacada = i == 0 && e.publica && vm.orden == Orden.PRECIO
-    Tarjeta(vm.seleccion == i, destacada, onClick = { vm.tocarTarjeta(i, e.punto) }) {
+    Tarjeta(vm.seleccion == i, destacada, onClick = { vm.tocarTarjeta(i, e.punto); vm.abrirFicha(e) }) {
         CabeceraTarjeta(i + 1, destacada, Formato.titulo(e.rotulo).ifBlank { stringResource(R.string.gasolinera) }, e.precio, vm.combustible.unidad) {
             val dif = r.difCts(c)
             if (e.publica && dif != null) {
@@ -537,8 +597,15 @@ private fun TarjetaCerca(vm: GasViewModel, r: ResultadoCerca, c: Cercana, i: Int
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Pildora(stringResource(R.string.como_llegar), onClick = { acc.abrir(Exportar.google(e.punto)) })
             Pildora("Waze", onClick = { acc.abrir(Exportar.waze(e.punto)) })
+            BotonFavorita(vm, e)
         }
     }
+}
+
+/** «22 kW» con la potencia más alta que se sepa, o «EV» */
+private fun textoRecarga(p: es.dashcams.gasolineras.datos.PuntoRecarga): String {
+    val kw = p.conectores.mapNotNull { Regex("(\\d+(?:[.,]\\d+)?)\\s*kW").find(it)?.groupValues?.get(1)?.replace(',', '.')?.toDoubleOrNull() }.maxOrNull()
+    return if (kw != null) Formato.numMax(kw, 0) + " kW" else "EV"
 }
 
 private fun direccion(e: es.dashcams.gasolineras.datos.Estacion) =
@@ -546,10 +613,11 @@ private fun direccion(e: es.dashcams.gasolineras.datos.Estacion) =
 
 @Composable
 private fun Horario(h24: Boolean, horario: String) {
-    if (h24) {
-        Spacer(Modifier.height(6.dp)); Chip(stringResource(R.string.abierta_24))
-    } else if (horario.isNotBlank()) {
-        Spacer(Modifier.height(6.dp)); Chip(horario)
+    if (horario.isBlank()) return
+    Spacer(Modifier.height(6.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (!h24) ChipAbierta(horario)
+        Chip(if (h24) stringResource(R.string.abierta_24) else horario)
     }
 }
 

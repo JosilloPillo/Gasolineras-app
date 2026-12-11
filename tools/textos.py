@@ -389,6 +389,182 @@ T = {
     "ruta_evitando": ("Ruta %1$s.", "Ruta %1$s.", "Ibilbidea %1$s.", "Ruta %1$s."),
     "evitar_fallo": ("No hemos podido calcular la ruta %1$s: te enseñamos la normal.", "No hem pogut calcular la ruta %1$s: et mostrem la normal.",
                      "Ezin izan dugu ibilbidea %1$s kalkulatu: ohikoa erakusten dizugu.", "Non puidemos calcular a ruta %1$s: amosámosche a normal."),
+
+    # ---------- favoritas, filtros y resumen ----------
+    "tus_favoritas": ("Tus favoritas", "Les teves preferides", "Zure gogokoak", "As túas favoritas"),
+    "favorita_si": ("Favorita", "Preferida", "Gogokoa", "Favorita"),
+    "favorita_no": ("Guardar", "Desar", "Gorde", "Gardar"),
+    "abierta_ahora": ("Abierta ahora", "Oberta ara", "Orain irekita", "Aberta agora"),
+    "cerrada_ahora": ("Cerrada ahora", "Tancada ara", "Orain itxita", "Pechada agora"),
+    "filtros": ("Filtros", "Filtres", "Iragazkiak", "Filtros"),
+    "filtro_abiertas": ("Abiertas ahora", "Obertes ara", "Orain irekita", "Abertas agora"),
+    "filtro_lowcost": ("Low cost", "Low cost", "Low cost", "Low cost"),
+    "filtro_marcas": ("Marcas", "Marques", "Markak", "Marcas"),
+    "filtro_marcas_n": ("Marcas (%1$d)", "Marques (%1$d)", "Markak (%1$d)", "Marcas (%1$d)"),
+    "filtro_sin_restringidas": ("Sin las de clientes", "Sense les de clients", "Bezeroenak kenduta", "Sen as de clientes"),
+    "quitar_filtros": ("Quitar filtros", "Treure filtres", "Kendu iragazkiak", "Quitar filtros"),
+    "con_filtros": ("Con los filtros: %1$d", "Amb els filtres: %1$d", "Iragazkiekin: %1$d", "Cos filtros: %1$d"),
+    "aplicar": ("Aplicar", "Aplicar", "Aplikatu", "Aplicar"),
+    "todas": ("Todas", "Totes", "Guztiak", "Todas"),
+    "avisame": ("Avísame si baja", "Avisa'm si baixa", "Abisatu jaisten bada", "Avísame se baixa"),
+    "media_provincia": ("Media en la provincia: %1$s %2$s", "Mitjana a la província: %1$s %2$s", "Probintziako batez bestekoa: %1$s %2$s",
+                        "Media na provincia: %1$s %2$s"),
+    "media_espana": ("en España: %1$s %2$s", "a Espanya: %1$s %2$s", "Espainian: %1$s %2$s", "en España: %1$s %2$s"),
+    "tendencia_baja": ("▼ %1$s cts menos que hace una semana en la provincia", "▼ %1$s cts menys que fa una setmana a la província",
+                       "▼ duela astebete baino %1$s zt gutxiago probintzian", "▼ %1$s cts menos ca hai unha semana na provincia"),
+    "tendencia_sube": ("▲ %1$s cts más que hace una semana en la provincia", "▲ %1$s cts més que fa una setmana a la província",
+                       "▲ duela astebete baino %1$s zt gehiago probintzian", "▲ %1$s cts máis ca hai unha semana na provincia"),
+    "tendencia_igual": ("Igual que hace una semana en la provincia", "Igual que fa una setmana a la província",
+                        "Duela astebete bezala probintzian", "Igual ca hai unha semana na provincia"),
+    "dia_barato": ("Por lo que has visto, suele estar más barato los %1$s.", "Pel que has vist, sol estar més barat els %1$s.",
+                   "Ikusi duzunagatik, %1$s merkeago egon ohi da.", "Polo que viches, adoita estar máis barato os %1$s."),
+    "sin_conexion": ("Sin conexión: son los precios guardados de las %1$s.", "Sense connexió: són els preus desats de les %1$s.",
+                     "Konexiorik gabe: %1$s-etako prezio gordeak dira.", "Sen conexión: son os prezos gardados das %1$s."),
+    "precios_antiguos": ("Ojo: los precios del Ministerio son de hace %1$d horas.", "Compte: els preus del Ministeri són de fa %1$d hores.",
+                         "Kontuz: Ministerioaren prezioak duela %1$d ordukoak dira.", "Ollo: os prezos do Ministerio son de hai %1$d horas."),
+    "precio_accesible": ("%1$s: %2$s %3$s", "%1$s: %2$s %3$s", "%1$s: %2$s %3$s", "%1$s: %2$s %3$s"),
+
+    # ---------- ficha ----------
+    "volver": ("Volver", "Tornar", "Itzuli", "Volver"),
+    "ficha_cargando": ("Leyendo todos sus precios…", "Llegint tots els seus preus…", "Bere prezio guztiak irakurtzen…", "Lendo todos os seus prezos…"),
+    "ficha_sin_datos": ("No hemos podido leer el resto de sus precios ahora mismo.", "No hem pogut llegir la resta dels seus preus ara mateix.",
+                        "Ezin izan ditugu gainerako prezioak orain irakurri.", "Non puidemos ler o resto dos seus prezos agora mesmo."),
+    "ficha_precios": ("Precios de hoy", "Preus d'avui", "Gaurko prezioak", "Prezos de hoxe"),
+    "ficha_historico": ("Cómo ha ido el precio (%1$s)", "Com ha anat el preu (%1$s)", "Prezioaren bilakaera (%1$s)", "Como foi o prezo (%1$s)"),
+    "ficha_historico_rango": ("Entre %1$s y %2$s · %3$d días que lo has visto", "Entre %1$s i %2$s · %3$d dies que l'has vist",
+                              "%1$s eta %2$s artean · %3$d egunetan ikusia", "Entre %1$s e %2$s · %3$d días que o viches"),
+    "compartir_gasolinera": ("%1$s · %2$s: %3$s a %4$s %5$s", "%1$s · %2$s: %3$s a %4$s %5$s", "%1$s · %2$s: %3$s %4$s %5$s",
+                             "%1$s · %2$s: %3$s a %4$s %5$s"),
+    "visto_en": ("Visto en Gasolineras baratas · dashcams.es/gasolineras-baratas", "Vist a Benzineres barates · dashcams.es/gasolineras-baratas",
+                 "Gasolindegi merkeak-en ikusia · dashcams.es/gasolineras-baratas", "Visto en Gasolineiras baratas · dashcams.es/gasolineras-baratas"),
+    "he_repostado": ("He repostado aquí", "He repostat aquí", "Hemen hartu dut erregaia", "Repostei aquí"),
+
+    # ---------- repostajes ----------
+    "mis_repostajes": ("Mis repostajes", "Els meus repostatges", "Nire erregai-hartzeak", "Os meus repostaxes"),
+    "ver_repostajes": ("Ver mis repostajes", "Veure els meus repostatges", "Ikusi nire erregai-hartzeak", "Ver os meus repostaxes"),
+    "repostajes_explica": (
+        "Apunta lo que echas y lo que pagas: la app calcula el consumo real de tu vehículo y cuánto gastas al mes.",
+        "Apunta el que poses i el que pagues: l'app calcula el consum real del teu vehicle i quant gastes al mes.",
+        "Idatzi zenbat bota eta zenbat ordaintzen duzun: aplikazioak zure ibilgailuaren benetako kontsumoa eta hilean zenbat gastatzen duzun kalkulatzen ditu.",
+        "Apunta o que botas e o que pagas: a app calcula o consumo real do teu vehículo e canto gastas ao mes."),
+    "repostajes_sin_vehiculo": ("Guarda primero tu vehículo para apuntar sus repostajes.", "Desa primer el teu vehicle per apuntar-ne els repostatges.",
+                                "Gorde lehenik zure ibilgailua bere erregai-hartzeak idazteko.", "Garda primeiro o teu vehículo para apuntar os seus repostaxes."),
+    "repostajes_vacio": (
+        "Aún no hay repostajes. Para saber el consumo real, apunta los kilómetros del cuentakilómetros y llena el depósito al menos dos veces.",
+        "Encara no hi ha repostatges. Per saber el consum real, apunta els quilòmetres del comptaquilòmetres i omple el dipòsit almenys dues vegades.",
+        "Oraindik ez dago erregai-hartzerik. Benetako kontsumoa jakiteko, idatzi kontagailuko kilometroak eta bete depositua gutxienez bi aldiz.",
+        "Aínda non hai repostaxes. Para saber o consumo real, apunta os quilómetros do contaquilómetros e enche o depósito polo menos dúas veces."),
+    "anadir_repostaje": ("Añadir repostaje", "Afegir repostatge", "Gehitu erregai-hartzea", "Engadir repostaxe"),
+    "editar_repostaje": ("Editar repostaje", "Editar el repostatge", "Editatu erregai-hartzea", "Editar repostaxe"),
+    "borrar_repostaje": ("¿Borrar este repostaje?", "Vols esborrar aquest repostatge?", "Erregai-hartze hau ezabatu?", "Borrar este repostaxe?"),
+    "repostajes_lista": ("Repostajes (%1$d)", "Repostatges (%1$d)", "Erregai-hartzeak (%1$d)", "Repostaxes (%1$d)"),
+    "consumo_real": ("Consumo real", "Consum real", "Benetako kontsumoa", "Consumo real"),
+    "consumo_real_falta": ("Para el consumo real faltan dos depósitos llenos con los kilómetros apuntados.",
+                           "Per al consum real falten dos dipòsits plens amb els quilòmetres apuntats.",
+                           "Benetako kontsumorako bi depositu bete falta dira kilometroak idatzita.",
+                           "Para o consumo real faltan dous depósitos cheos cos quilómetros apuntados."),
+    "consumo_real_vs": ("Gastas %1$s l/100 km; en el vehículo tienes puesto %2$s.", "Gastes %1$s l/100 km; al vehicle hi tens posat %2$s.",
+                        "%1$s l/100 km gastatzen dituzu; ibilgailuan %2$s duzu jarrita.", "Gastas %1$s l/100 km; no vehículo tes posto %2$s."),
+    "usar_consumo_real": ("Usar %1$s en los cálculos", "Fer servir %1$s als càlculs", "Erabili %1$s kalkuluetan", "Usar %1$s nos cálculos"),
+    "precio_medio_pagado": ("Precio medio pagado", "Preu mitjà pagat", "Ordaindutako batez besteko prezioa", "Prezo medio pagado"),
+    "este_mes": ("Este mes", "Aquest mes", "Hilabete honetan", "Este mes"),
+    "gasto_por_mes": ("Gasto por mes", "Despesa per mes", "Hileko gastua", "Gasto por mes"),
+    "rep_fecha": ("Fecha", "Data", "Data", "Data"),
+    "rep_km": ("Cuentakilómetros", "Comptaquilòmetres", "Kontagailua", "Contaquilómetros"),
+    "rep_km_ayuda": ("Opcional", "Opcional", "Aukerakoa", "Opcional"),
+    "rep_litros": ("Litros", "Litres", "Litroak", "Litros"),
+    "rep_precio": ("Precio (%1$s)", "Preu (%1$s)", "Prezioa (%1$s)", "Prezo (%1$s)"),
+    "rep_euros": ("Total pagado (€)", "Total pagat (€)", "Ordaindutakoa guztira (€)", "Total pagado (€)"),
+    "rep_lleno": ("He llenado el depósito", "He omplert el dipòsit", "Depositua bete dut", "Enchín o depósito"),
+    "rep_lleno_ayuda": ("Con el depósito lleno y los kilómetros, la app calcula tu consumo real.",
+                        "Amb el dipòsit ple i els quilòmetres, l'app calcula el teu consum real.",
+                        "Depositua beteta eta kilometroekin, aplikazioak zure benetako kontsumoa kalkulatzen du.",
+                        "Co depósito cheo e os quilómetros, a app calcula o teu consumo real."),
+    "rep_gasolinera": ("Gasolinera (opcional)", "Benzinera (opcional)", "Gasolindegia (aukerakoa)", "Gasolineira (opcional)"),
+    "err_rep_litros": ("Pon los litros que has echado.", "Posa els litres que has posat.", "Jarri bota dituzun litroak.", "Pon os litros que botaches."),
+    "err_rep_euros": ("Pon lo que has pagado.", "Posa el que has pagat.", "Jarri ordaindu duzuna.", "Pon o que pagaches."),
+    "err_rep_fecha": ("Pon la fecha como 11/12/2026.", "Posa la data com 11/12/2026.", "Jarri data honela: 11/12/2026.", "Pon a data como 11/12/2026."),
+
+    # ---------- avisos de precio ----------
+    "avisos_precio": ("Avisos de precio", "Avisos de preu", "Prezio-abisuak", "Avisos de prezo"),
+    "avisos_vacio": (
+        "Te avisamos cuando el combustible baje del precio que elijas en tu zona. Busca la zona en Gasolineras y pulsa «Avísame si baja».",
+        "T'avisem quan el combustible baixi del preu que triïs a la teva zona. Cerca la zona a Benzineres i prem «Avisa'm si baixa».",
+        "Erregaia zuk aukeratutako preziotik behera jaisten denean abisatuko dizugu. Bilatu zona Gasolindegiak atalean eta sakatu «Abisatu jaisten bada».",
+        "Avisámoste cando o combustible baixe do prezo que escollas na túa zona. Busca a zona en Gasolineiras e preme «Avísame se baixa»."),
+    "nuevo_aviso": ("Nuevo aviso de precio", "Nou avís de preu", "Prezio-abisu berria", "Novo aviso de prezo"),
+    "aviso_resumen": ("%1$s por debajo de %2$s %3$s", "%1$s per sota de %2$s %3$s", "%1$s %2$s %3$s-tik behera", "%1$s por debaixo de %2$s %3$s"),
+    "aviso_zona": ("A menos de %1$d km de %2$s", "A menys de %1$d km de %2$s", "%2$s-tik %1$d km baino gutxiagora", "A menos de %1$d km de %2$s"),
+    "aviso_zona_mapa": ("el punto buscado", "el punt cercat", "bilatutako puntua", "o punto buscado"),
+    "aviso_sin_zona": ("Primero busca la zona en Gasolineras (con tu ubicación, un lugar o tocando el mapa) y luego crea el aviso.",
+                       "Primer cerca la zona a Benzineres (amb la teva ubicació, un lloc o tocant el mapa) i després crea l'avís.",
+                       "Lehenik bilatu zona Gasolindegiak atalean (zure kokapenarekin, leku batekin edo mapa ukituz) eta gero sortu abisua.",
+                       "Primeiro busca a zona en Gasolineiras (coa túa localización, un lugar ou tocando o mapa) e despois crea o aviso."),
+    "aviso_precio": ("Avísame por debajo de (%1$s)", "Avisa'm per sota de (%1$s)", "Abisatu honetatik behera (%1$s)", "Avísame por debaixo de (%1$s)"),
+    "aviso_precio_ayuda": ("Por ejemplo 1,399", "Per exemple 1,399", "Adibidez 1,399", "Por exemplo 1,399"),
+    "aviso_como": ("Lo miramos cada pocas horas desde el móvil, sin cuentas ni servidores. Android puede retrasarlo si el móvil ahorra batería.",
+                   "Ho mirem cada poques hores des del mòbil, sense comptes ni servidors. Android ho pot endarrerir si el mòbil estalvia bateria.",
+                   "Ordu gutxiro begiratzen dugu mugikorretik, konturik eta zerbitzaririk gabe. Androidek atzeratu dezake mugikorrak bateria aurrezten badu.",
+                   "Mirámolo cada poucas horas desde o móbil, sen contas nin servidores. Android pode atrasalo se o móbil aforra batería."),
+    "aviso_activar": ("Activar aviso", "Activar l'avís", "Aktibatu abisua", "Activar aviso"),
+    "aviso_pausar": ("Pausar aviso", "Pausar l'avís", "Pausatu abisua", "Pausar aviso"),
+    "aviso_canal": ("Avisos de precio", "Avisos de preu", "Prezio-abisuak", "Avisos de prezo"),
+    "aviso_notif_titulo": ("%1$s a %2$s %3$s", "%1$s a %2$s %3$s", "%1$s %2$s %3$s", "%1$s a %2$s %3$s"),
+    "aviso_notif_texto": ("En %1$s (%2$s), por debajo de tus %3$s. Toca para verlo.", "A %1$s (%2$s), per sota dels teus %3$s. Toca per veure-ho.",
+                          "%1$s-n (%2$s), zure %3$s-tik behera. Ukitu ikusteko.", "En %1$s (%2$s), por debaixo dos teus %3$s. Toca para velo."),
+    "cerrar": ("Cerrar", "Tancar", "Itxi", "Pechar"),
+
+    # ---------- widget y Android Auto ----------
+    "widget_descripcion": ("La gasolinera más barata cerca y tu favorita", "La benzinera més barata a prop i la teva preferida",
+                           "Inguruko gasolindegi merkeena eta zure gogokoa", "A gasolineira máis barata preto e a túa favorita"),
+    "widget_vacio": ("Abre la app y busca una zona para verla aquí.", "Obre l'app i cerca una zona per veure-la aquí.",
+                     "Ireki aplikazioa eta bilatu zona bat hemen ikusteko.", "Abre a app e busca unha zona para vela aquí."),
+    "widget_barata": ("La más barata", "La més barata", "Merkeena", "A máis barata"),
+    "widget_favorita": ("Tu favorita", "La teva preferida", "Zure gogokoa", "A túa favorita"),
+    "auto_sin_ubicacion": ("Abre la app en el móvil y busca una vez para saber tu zona.", "Obre l'app al mòbil i cerca una vegada per saber la teva zona.",
+                           "Ireki aplikazioa mugikorrean eta bilatu behin zure zona jakiteko.", "Abre a app no móbil e busca unha vez para saber a túa zona."),
+    "auto_sin_resultados": ("No hay gasolineras cerca con ese combustible.", "No hi ha benzineres a prop amb aquest combustible.",
+                            "Ez dago erregai hori duen gasolindegirik inguruan.", "Non hai gasolineiras preto con ese combustible."),
+
+    # ---------- eléctricos ----------
+    "buscando_recarga": ("Buscando puntos de recarga…", "Cercant punts de recàrrega…", "Karga-puntuak bilatzen…", "Buscando puntos de recarga…"),
+    "inicio_recarga": ("Busca tu zona para ver los puntos de recarga cercanos (datos de OpenStreetMap, sin precios).",
+                       "Cerca la teva zona per veure els punts de recàrrega propers (dades d'OpenStreetMap, sense preus).",
+                       "Bilatu zure zona inguruko karga-puntuak ikusteko (OpenStreetMap-eko datuak, preziorik gabe).",
+                       "Busca a túa zona para ver os puntos de recarga próximos (datos de OpenStreetMap, sen prezos)."),
+    "sin_recarga": ("No hay puntos de recarga en OpenStreetMap a menos de %1$d km.", "No hi ha punts de recàrrega a OpenStreetMap a menys de %1$d km.",
+                    "Ez dago karga-punturik OpenStreetMap-en %1$d km baino gutxiagora.", "Non hai puntos de recarga en OpenStreetMap a menos de %1$d km."),
+    "err_recarga": ("Ahora mismo no podemos leer los puntos de recarga. Vuelve a intentarlo en un momento.",
+                    "Ara mateix no podem llegir els punts de recàrrega. Torna-ho a provar d'aquí a un moment.",
+                    "Une honetan ezin ditugu karga-puntuak irakurri. Saiatu berriro pixka bat barru.",
+                    "Agora mesmo non podemos ler os puntos de recarga. Volve tentalo nun momento."),
+    "recarga_nota": ("Datos de OpenStreetMap: no hay precios oficiales de la recarga y puede faltar alguno.",
+                     "Dades d'OpenStreetMap: no hi ha preus oficials de la recàrrega i en pot faltar algun.",
+                     "OpenStreetMap-eko datuak: ez dago kargaren prezio ofizialik eta baten bat falta daiteke.",
+                     "Datos de OpenStreetMap: non hai prezos oficiais da recarga e pode faltar algún."),
+    "recarga_punto": ("Punto de recarga", "Punt de recàrrega", "Karga-puntua", "Punto de recarga"),
+    "recarga_plazas": ("%1$d plazas", "%1$d places", "%1$d plaza", "%1$d prazas"),
+    "recarga_gratis": ("Gratis", "Gratuït", "Doan", "De balde"),
+    "viaje_electrico": ("El planificador de paradas es para combustible. Con un eléctrico, usa la Calculadora o busca puntos de recarga en Gasolineras.",
+                        "El planificador de parades és per a combustible. Amb un elèctric, fes servir la Calculadora o cerca punts de recàrrega a Benzineres.",
+                        "Geldialdien planifikatzailea erregairako da. Elektrikoarekin, erabili Kalkulagailua edo bilatu karga-puntuak Gasolindegiak atalean.",
+                        "O planificador de paradas é para combustible. Cun eléctrico, usa a Calculadora ou busca puntos de recarga en Gasolineiras."),
+    "kwh_100": ("kWh cada 100 km", "kWh cada 100 km", "kWh 100 km-ko", "kWh cada 100 km"),
+    "bateria": ("Batería", "Bateria", "Bateria", "Batería"),
+    "kwh_caben": ("kWh útiles", "kWh útils", "kWh erabilgarri", "kWh útiles"),
+    "coche_consumo_kwh": ("%1$s kWh/100 km", "%1$s kWh/100 km", "%1$s kWh/100 km", "%1$s kWh/100 km"),
+    "coche_bateria": ("%1$s kWh", "%1$s kWh", "%1$s kWh", "%1$s kWh"),
+    "calc_precio_ayuda_kwh": ("€ por kWh · en casa 0,10-0,25; en cargadores rápidos 0,40-0,60", "€ per kWh · a casa 0,10-0,25; en carregadors ràpids 0,40-0,60",
+                              "€ kWh-ko · etxean 0,10-0,25; karga azkarrean 0,40-0,60", "€ por kWh · na casa 0,10-0,25; en cargadores rápidos 0,40-0,60"),
+    "calc_kwh": ("Unos %1$s kWh a %2$s €/kWh", "Uns %1$s kWh a %2$s €/kWh", "%1$s kWh inguru, %2$s €/kWh", "Uns %1$s kWh a %2$s €/kWh"),
+    "err_precio_kwh": ("Pon el precio del kWh: en casa suele estar entre 0,10 y 0,25 €, y en cargadores rápidos entre 0,40 y 0,60 €.",
+                       "Posa el preu del kWh: a casa sol estar entre 0,10 i 0,25 €, i en carregadors ràpids entre 0,40 i 0,60 €.",
+                       "Jarri kWh-aren prezioa: etxean 0,10 eta 0,25 € artean egon ohi da, eta karga azkarrean 0,40 eta 0,60 € artean.",
+                       "Pon o prezo do kWh: na casa adoita estar entre 0,10 e 0,25 €, e en cargadores rápidos entre 0,40 e 0,60 €."),
+
+    # ---------- Dashcams España ----------
+    "hecha_por": ("Hecha por Dashcams España", "Feta per Dashcams España", "Dashcams Españak egina", "Feita por Dashcams España"),
+    "app_dashcam": ("App de dashcam", "App de dashcam", "Dashcam aplikazioa", "App de dashcam"),
     "acerca": ("Acerca de", "Quant a", "Honi buruz", "Acerca de"),
     "acerca_texto": (
         "Las gasolineras más baratas cerca de ti y dónde repostar en un viaje, con los precios oficiales del Ministerio para la Transición Ecológica, que se actualizan cada media hora. Mapas del IGN, buscador de CartoCiudad y rutas de OSRM (OpenStreetMap). Gratis y sin anuncios. Hecha por Dashcams España.",
@@ -408,6 +584,12 @@ T = {
 
 # plurales: clave: {cantidad: (es, ca, eu, gl)}
 P = {
+    "recarga_n": {
+        "one": ("%1$d punto de recarga a menos de %2$d km", "%1$d punt de recàrrega a menys de %2$d km", "Karga-puntu %1$d %2$d km baino gutxiagora",
+                "%1$d punto de recarga a menos de %2$d km"),
+        "other": ("%1$d puntos de recarga a menos de %2$d km", "%1$d punts de recàrrega a menys de %2$d km", "%1$d karga-puntu %2$d km baino gutxiagora",
+                  "%1$d puntos de recarga a menos de %2$d km"),
+    },
     "n_personas": {
         "one": ("%1$d persona", "%1$d persona", "pertsona %1$d", "%1$d persoa"),
         "other": ("%1$d personas", "%1$d persones", "%1$d pertsona", "%1$d persoas"),
@@ -424,6 +606,17 @@ P = {
         "other": ("%1$d paradas · %2$s litros · %3$s", "%1$d parades · %2$s litres · %3$s", "%1$d geldialdi · %2$s litro · %3$s",
                   "%1$d paradas · %2$s litros · %3$s"),
     },
+}
+
+# listas: clave: [(es, ca, eu, gl), ...]
+A = {
+    "dias_semana": [("lunes", "dilluns", "astelehenetan", "luns"), ("martes", "dimarts", "asteartetan", "martes"),
+                    ("miércoles", "dimecres", "asteazkenetan", "mércores"), ("jueves", "dijous", "ostegunetan", "xoves"),
+                    ("viernes", "divendres", "ostiraletan", "venres"), ("sábados", "dissabtes", "larunbatetan", "sábados"),
+                    ("domingos", "diumenges", "igandeetan", "domingos")],
+    "meses_corto": [("ene", "gen", "urt", "xan"), ("feb", "febr", "ots", "feb"), ("mar", "març", "mar", "mar"), ("abr", "abr", "api", "abr"),
+                    ("may", "maig", "mai", "mai"), ("jun", "juny", "eka", "xuñ"), ("jul", "jul", "uzt", "xul"), ("ago", "ag", "abu", "ago"),
+                    ("sep", "set", "ira", "set"), ("oct", "oct", "urr", "out"), ("nov", "nov", "aza", "nov"), ("dic", "des", "abe", "dec")],
 }
 
 # Textos que no se traducen
@@ -456,6 +649,11 @@ def main():
             for cant, v in q.items():
                 out.append(f'        <item quantity="{cant}">{esc(v[i])}</item>')
             out.append("    </plurals>")
+        for k, l in A.items():
+            out.append(f'    <string-array name="{k}">')
+            for v in l:
+                out.append(f'        <item>{esc(v[i])}</item>')
+            out.append("    </string-array>")
         out.append("</resources>")
         with open(os.path.join(base, carpeta, "strings.xml"), "w", encoding="utf-8") as f:
             f.write("\n".join(out) + "\n")

@@ -10,6 +10,19 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import es.dashcams.gasolineras.R
 import es.dashcams.gasolineras.datos.Ajustes
+import es.dashcams.gasolineras.datos.Almacen
+import es.dashcams.gasolineras.datos.AvisoPrecio
+import es.dashcams.gasolineras.datos.Estacion
+import es.dashcams.gasolineras.datos.Favorita
+import es.dashcams.gasolineras.datos.Ficha
+import es.dashcams.gasolineras.datos.PuntoRecarga
+import es.dashcams.gasolineras.datos.Recarga
+import es.dashcams.gasolineras.datos.Repostaje
+import es.dashcams.gasolineras.logica.Cercana
+import es.dashcams.gasolineras.logica.Horario
+import es.dashcams.gasolineras.logica.Marcas
+import es.dashcams.gasolineras.logica.Tendencia
+import kotlin.math.roundToInt
 import es.dashcams.gasolineras.datos.CartoCiudad
 import es.dashcams.gasolineras.datos.CocheGuardado
 import es.dashcams.gasolineras.datos.Garaje
@@ -204,9 +217,231 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
     private var trabajoViaje: Job? = null
     private var trabajoCalculo: Job? = null
 
+    // ---------------- favoritas, filtros, histórico, ficha, repostajes y avisos ----------------
+    private val almacen = Almacen(app)
+
+    var favoritas by mutableStateOf(almacen.favoritas())
+        private set
+    /** Precio de cada favorita para el combustible elegido */
+    var preciosFavoritas by mutableStateOf<Map<String, Double>>(emptyMap())
+        private set
+
+    var soloAbiertas by mutableStateOf(false)
+    var soloLowCost by mutableStateOf(false)
+    var ocultarRestringidas by mutableStateOf(false)
+    var marcasFiltro by mutableStateOf<Set<String>>(emptySet())
+
+    /** Datos extra de la última búsqueda */
+    var mediaProvincia by mutableStateOf<Double?>(null)
+        private set
+    var mediaEspana by mutableStateOf<Double?>(null)
+        private set
+    var tendenciaSemana by mutableStateOf<Double?>(null)
+        private set
+    var diaBarato by mutableStateOf<Int?>(null)
+        private set
+    var sinConexion by mutableStateOf(false)
+        private set
+    var estadoRecarga by mutableStateOf<Estado<List<PuntoRecarga>>>(Estado.Inicio)
+        private set
+
+    var fichaAbierta by mutableStateOf<Estacion?>(null)
+        private set
+    var estadoFicha by mutableStateOf<Estado<Ficha>>(Estado.Inicio)
+        private set
+
+    var repostajes by mutableStateOf(almacen.repostajes())
+        private set
+    var repostajesAbiertos by mutableStateOf(false)
+    var editandoRepostaje by mutableStateOf<Repostaje?>(null)
+
+    var avisos by mutableStateOf(almacen.avisos())
+        private set
+    var editandoAviso by mutableStateOf<AvisoPrecio?>(null)
+    /** La pantalla pide permiso de notificaciones cuando esto sube */
+    var pedirPermisoAvisos by mutableIntStateOf(0)
+        private set
+
     init {
         // Con un coche guardado, sus datos rellenan el viaje y la calculadora
         cocheActivo?.let { aplicarCoche(it) }
+        cargarPreciosFavoritas()
+    }
+
+    // ---------- favoritas ----------
+
+    fun esFavorita(id: String) = favoritas.any { it.id == id }
+
+    fun cambiarFavorita(e: Estacion) {
+        favoritas = if (esFavorita(e.id)) favoritas.filter { it.id != e.id } else favoritas + Favorita.de(e)
+        almacen.guardarFavoritas(favoritas)
+        if (esFavorita(e.id)) preciosFavoritas = preciosFavoritas + (e.id to e.precio)
+        actualizarFondo()
+    }
+
+    private var trabajoFav: Job? = null
+
+    /** Precio de hoy de cada favorita (por provincia, con el combustible elegido) */
+    fun cargarPreciosFavoritas() {
+        val c = combustible
+        if (favoritas.isEmpty() || c.esElectrico) {
+            preciosFavoritas = emptyMap(); return
+        }
+        trabajoFav?.cancel()
+        trabajoFav = viewModelScope.launch {
+            val porProv = favoritas.filter { it.provincia.isNotBlank() }.groupBy { it.provincia }
+            val m = HashMap<String, Double>()
+            val hoy = Tendencia.dia()
+            for ((prov, fs) in porProv) {
+                val l = try {
+                    Ministerio.estaciones(prov, c)
+                } catch (e: Exception) {
+                    if (e is kotlinx.coroutines.CancellationException) throw e
+                    continue
+                }
+                val ids = fs.map { it.id }.toSet()
+                l.estaciones.filter { it.id in ids }.forEach {
+                    m[it.id] = it.precio
+                    almacen.anotar(Almacen.claveEstacion(it.id, c), hoy, it.precio)
+                }
+            }
+            preciosFavoritas = m
+        }
+    }
+
+    // ---------- filtros ----------
+
+    /** Las marcas más repetidas en los resultados, para el filtro */
+    fun marcasDe(r: ResultadoCerca): List<String> =
+        r.todas.groupingBy { Marcas.de(it.e.rotulo) }.eachCount().entries.sortedByDescending { it.value }.map { it.key }
+            .filter { it.isNotBlank() }.take(14)
+
+    private fun pasaFiltros(c: Cercana): Boolean {
+        if (soloAbiertas && Horario.abiertaAhora(c.e.horario) == false) return false
+        if (soloLowCost && !Marcas.esLowCost(c.e.rotulo)) return false
+        if (marcasFiltro.isNotEmpty() && Marcas.de(c.e.rotulo) !in marcasFiltro) return false
+        return true
+    }
+
+    val hayFiltros get() = soloAbiertas || soloLowCost || ocultarRestringidas || marcasFiltro.isNotEmpty()
+
+    fun quitarFiltros() {
+        soloAbiertas = false; soloLowCost = false; ocultarRestringidas = false; marcasFiltro = emptySet(); cuantas = 15
+    }
+
+    // ---------- ficha ----------
+
+    fun abrirFicha(e: Estacion) {
+        fichaAbierta = e
+        estadoFicha = Estado.Cargando(Texto(R.string.ficha_cargando))
+        viewModelScope.launch {
+            estadoFicha = try {
+                Ministerio.ficha(e)?.let { Estado.Listo(it) } ?: Estado.Aviso(Texto(R.string.ficha_sin_datos))
+            } catch (ex: Exception) {
+                if (ex is kotlinx.coroutines.CancellationException) throw ex
+                Estado.Aviso(Texto(R.string.ficha_sin_datos))
+            }
+        }
+    }
+
+    fun cerrarFicha() {
+        fichaAbierta = null; estadoFicha = Estado.Inicio
+    }
+
+    /** Histórico guardado del precio de una gasolinera con el combustible elegido */
+    fun historicoEstacion(id: String) = almacen.serie(Almacen.claveEstacion(id, combustible))
+
+    // ---------- repostajes ----------
+
+    fun repostajesDe(v: CocheGuardado?) = repostajes.filter { it.vehiculo == v?.id }.sortedByDescending { it.fecha }
+
+    fun nuevoRepostaje(desde: Estacion? = null) {
+        val v = cocheActivo
+        if (v == null) {
+            nuevoCoche(); return
+        }
+        val ultimo = repostajesDe(v).firstOrNull()
+        editandoRepostaje = Repostaje(
+            vehiculo = v.id, fecha = System.currentTimeMillis(),
+            litros = 0.0, euros = 0.0, km = null, lleno = true,
+            gasolinera = desde?.let { Formato.titulo(it.rotulo) + ", " + it.municipio } ?: ultimo?.gasolinera.orEmpty(),
+        )
+        precioRepostaje = desde?.precio
+    }
+
+    /** Precio por litro para rellenar el editor (si se abre desde una gasolinera) */
+    var precioRepostaje by mutableStateOf<Double?>(null)
+        private set
+
+    fun guardarRepostaje(r: Repostaje) {
+        val l = repostajes.toMutableList()
+        val i = l.indexOfFirst { it.id == r.id }
+        if (i >= 0) l[i] = r else l += r
+        repostajes = l; almacen.guardarRepostajes(l)
+        editandoRepostaje = null
+    }
+
+    fun borrarRepostaje(r: Repostaje) {
+        repostajes = repostajes.filter { it.id != r.id }; almacen.guardarRepostajes(repostajes)
+    }
+
+    /** Pone el consumo real medido en el vehículo */
+    fun usarConsumoReal(v: CocheGuardado, consumoReal: Double) {
+        guardarCoche(v.copy(consumo = (consumoReal * 10).roundToInt() / 10.0))
+    }
+
+    // ---------- avisos de precio ----------
+
+    fun nuevoAviso() {
+        val p = puntoCerca
+        val r = (estadoCerca as? Estado.Listo<ResultadoCerca>)?.datos
+        val min = r?.mejor?.e?.precio
+        editandoAviso = AvisoPrecio(
+            combustible = if (combustible.esElectrico) Combustible.G95 else combustible,
+            lat = p?.lat ?: 0.0, lng = p?.lng ?: 0.0,
+            lugar = lugarCerca.ifBlank { "" },
+            radioKm = radioKm,
+            precioMax = min?.let { kotlin.math.floor(it * 100 - 1) / 100 } ?: 0.0,
+            provincias = emptyList(),
+        )
+    }
+
+    /** Aviso para una gasolinera concreta (y las de su alrededor, 1 km) */
+    fun nuevoAvisoAqui(e: Estacion) {
+        editandoAviso = AvisoPrecio(
+            combustible = if (combustible.esElectrico) Combustible.G95 else combustible,
+            lat = e.lat, lng = e.lng, lugar = Formato.titulo(e.rotulo) + ", " + e.municipio, radioKm = 1,
+            precioMax = kotlin.math.floor(e.precio * 100 - 1) / 100, provincias = listOfNotNull(e.provincia.takeIf { it.isNotBlank() }),
+        )
+    }
+
+    fun guardarAviso(a: AvisoPrecio) {
+        editandoAviso = null
+        viewModelScope.launch {
+            val provs = Ministerio.provinciasValidas(enParalelo(Geo.circulo(a.punto, a.radioKm.toDouble()), 9) { CartoCiudad.provincia(it) })
+            val nuevo = a.copy(provincias = provs.ifEmpty { a.provincias }, ultimoDia = 0, ultimoPrecio = 0.0)
+            val l = avisos.toMutableList()
+            val i = l.indexOfFirst { it.id == a.id }
+            if (i >= 0) l[i] = nuevo else l += nuevo
+            avisos = l; almacen.guardarAvisos(l)
+            pedirPermisoAvisos++
+            es.dashcams.gasolineras.fondo.Vigilante.programar(getApplication())
+        }
+    }
+
+    fun borrarAviso(a: AvisoPrecio) {
+        avisos = avisos.filter { it.id != a.id }; almacen.guardarAvisos(avisos)
+    }
+
+    fun cambiarAvisoActivo(a: AvisoPrecio) {
+        avisos = avisos.map { if (it.id == a.id) it.copy(activo = !it.activo) else it }; almacen.guardarAvisos(avisos)
+    }
+
+    /** Guarda la zona para el widget y Android Auto, y actualiza el widget */
+    private fun actualizarFondo() {
+        viewModelScope.launch {
+            runCatching { es.dashcams.gasolineras.fondo.WidgetDatos.actualizarWidget(getApplication()) }
+        }
     }
 
     private fun aplicarCoche(c: CocheGuardado) {
@@ -288,6 +523,8 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
         combustible = Combustible.G95; combustibleViaje = Combustible.G95
         radioKm = 10; reserva = 0.25; desvio = 2; evitar = emptySet()
         consumo = "6,5"; deposito = "50"
+        almacen.borrarTodo()
+        favoritas = emptyList(); preciosFavoritas = emptyMap(); repostajes = emptyList(); avisos = emptyList()
     }
 
     fun cambiarSatelite() {
@@ -296,7 +533,9 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
 
     /** El combustible es el mismo en las dos pestañas (el viaje no tiene GNC ni AdBlue) */
     fun elegirCombustible(c: Combustible) {
+        val antes = combustible
         combustible = c; ajustes.combustibleCerca = c
+        if (antes != c) cargarPreciosFavoritas()
         if (c.enViaje) {
             combustibleViaje = c; ajustes.combustibleViaje = c
         }
@@ -361,6 +600,24 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
         val c = combustible
         val km = radioKm
         trabajoCerca?.cancel()
+        ajustes.ultimoPunto = p
+        if (c.esElectrico) {
+            estadoCerca = Estado.Inicio
+            estadoRecarga = Estado.Cargando(Texto(R.string.buscando_recarga))
+            trabajoCerca = viewModelScope.launch {
+                estadoRecarga = try {
+                    val l = Recarga.cerca(p, km)
+                    if (l.isEmpty()) Estado.Aviso(Texto(R.string.sin_recarga, listOf(km))) else Estado.Listo(l)
+                } catch (e: Exception) {
+                    if (e is kotlinx.coroutines.CancellationException) throw e
+                    Estado.Aviso(Texto(R.string.err_recarga, error = true))
+                }
+                plegadoCerca = estadoRecarga is Estado.Listo<*>
+                encuadre++
+            }
+            return
+        }
+        estadoRecarga = Estado.Inicio
         estadoCerca = Estado.Cargando(Texto(R.string.buscando))
         trabajoCerca = viewModelScope.launch {
             val provs = try {
@@ -379,6 +636,22 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
                 plegadoCerca = false; estadoCerca = Estado.Aviso(Texto(R.string.err_ministerio, error = true)); return@launch
             }
             val res = withContext(Dispatchers.Default) { Cerca.calcular(p, km, listas) }
+            // Media de la provincia del punto (la primera lista es la suya) e histórico
+            val hoy = Tendencia.dia()
+            sinConexion = listas.any { it.sinConexion }
+            mediaProvincia = listas.firstOrNull()?.estaciones?.filter { it.publica }?.map { it.precio }?.takeIf { it.isNotEmpty() }?.average()
+            mediaProvincia?.let { m ->
+                val clave = Almacen.claveProvincia(provs.first(), c)
+                if (!sinConexion) almacen.anotar(clave, hoy, m)
+                val serie = almacen.serie(clave)
+                tendenciaSemana = Tendencia.semana(serie, hoy)
+                diaBarato = Tendencia.diaMasBarato(serie)
+            }
+            val favIds = favoritas.map { it.id }.toSet()
+            res.todas.filter { it.e.id in favIds }.forEach { almacen.anotar(Almacen.claveEstacion(it.e.id, c), hoy, it.e.precio) }
+            mediaEspana = null
+            viewModelScope.launch { mediaEspana = Ministerio.mediaEspana(c) }
+            es.dashcams.gasolineras.fondo.WidgetDatos.guardarZona(getApplication(), p, lugar, km, c)
             estadoCerca = if (res.todas.isEmpty()) {
                 Estado.Aviso(
                     if (lugar.isNotEmpty()) Texto(R.string.sin_resultados_lugar, listOf(Res(c.enFrase), km, lugar))
@@ -388,16 +661,17 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
             plegadoCerca = res.todas.isNotEmpty()
             res.media?.let { ajustes.ultimoPrecio = c to it }
             encuadre++
+            actualizarFondo()
         }
     }
 
     /** Gasolineras de la lista que se ven ahora (y en el mapa) */
     fun visibles(r: ResultadoCerca): VistaCerca {
-        val pub = r.publicas
+        val pub = r.publicas.filter { pasaFiltros(it) }
         val lista = if (orden == Orden.PRECIO) pub else pub.sortedBy { it.km }
         val vis = lista.take(cuantas)
         val quedan = lista.size - vis.size
-        val restr = if (quedan > 0) emptyList() else r.restringidas
+        val restr = if (quedan > 0 || ocultarRestringidas) emptyList() else r.restringidas.filter { pasaFiltros(it) }
         return VistaCerca(vis, restr, quedan)
     }
 
@@ -540,7 +814,11 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
             campoConError = "cons"; plegadoCalculo = false; estadoCalculo = Estado.Aviso(Texto(R.string.err_consumo)); return
         }
         val manual = precioManual.trim().takeIf { it.isNotEmpty() }?.let { Ministerio.num(it) ?: -1.0 }
-        if (manual != null && (manual < 0.3 || manual > 5)) {
+        val elec = combustibleViaje.esElectrico
+        if (elec && manual == null) {
+            campoConError = "precio"; plegadoCalculo = false; estadoCalculo = Estado.Aviso(Texto(R.string.err_precio_kwh)); return
+        }
+        if (manual != null && (manual < (if (elec) 0.01 else 0.3) || manual > 5)) {
             campoConError = "precio"; plegadoCalculo = false; estadoCalculo = Estado.Aviso(Texto(R.string.err_precio)); return
         }
         campoConError = null
@@ -631,6 +909,9 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun planificar() {
+        if (combustibleViaje.esElectrico) {
+            plegadoViaje = false; estadoViaje = Estado.Aviso(Texto(R.string.viaje_electrico)); return
+        }
         val cons = Ministerio.num(consumo)
         val dep = Ministerio.num(deposito)
         cerrarSugerencias()

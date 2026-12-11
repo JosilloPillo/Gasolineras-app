@@ -199,12 +199,119 @@
     <string name="sin_ferris">ferryrik gabe</string>
     <string name="ruta_evitando">Ibilbidea %1$s.</string>
     <string name="evitar_fallo">Ezin izan dugu ibilbidea %1$s kalkulatu: ohikoa erakusten dizugu.</string>
+    <string name="tus_favoritas">Zure gogokoak</string>
+    <string name="favorita_si">Gogokoa</string>
+    <string name="favorita_no">Gorde</string>
+    <string name="abierta_ahora">Orain irekita</string>
+    <string name="cerrada_ahora">Orain itxita</string>
+    <string name="filtros">Iragazkiak</string>
+    <string name="filtro_abiertas">Orain irekita</string>
+    <string name="filtro_lowcost">Low cost</string>
+    <string name="filtro_marcas">Markak</string>
+    <string name="filtro_marcas_n">Markak (%1$d)</string>
+    <string name="filtro_sin_restringidas">Bezeroenak kenduta</string>
+    <string name="quitar_filtros">Kendu iragazkiak</string>
+    <string name="con_filtros">Iragazkiekin: %1$d</string>
+    <string name="aplicar">Aplikatu</string>
+    <string name="todas">Guztiak</string>
+    <string name="avisame">Abisatu jaisten bada</string>
+    <string name="media_provincia">Probintziako batez bestekoa: %1$s %2$s</string>
+    <string name="media_espana">Espainian: %1$s %2$s</string>
+    <string name="tendencia_baja">▼ duela astebete baino %1$s zt gutxiago probintzian</string>
+    <string name="tendencia_sube">▲ duela astebete baino %1$s zt gehiago probintzian</string>
+    <string name="tendencia_igual">Duela astebete bezala probintzian</string>
+    <string name="dia_barato">Ikusi duzunagatik, %1$s merkeago egon ohi da.</string>
+    <string name="sin_conexion">Konexiorik gabe: %1$s-etako prezio gordeak dira.</string>
+    <string name="precios_antiguos">Kontuz: Ministerioaren prezioak duela %1$d ordukoak dira.</string>
+    <string name="precio_accesible">%1$s: %2$s %3$s</string>
+    <string name="volver">Itzuli</string>
+    <string name="ficha_cargando">Bere prezio guztiak irakurtzen…</string>
+    <string name="ficha_sin_datos">Ezin izan ditugu gainerako prezioak orain irakurri.</string>
+    <string name="ficha_precios">Gaurko prezioak</string>
+    <string name="ficha_historico">Prezioaren bilakaera (%1$s)</string>
+    <string name="ficha_historico_rango">%1$s eta %2$s artean · %3$d egunetan ikusia</string>
+    <string name="compartir_gasolinera">%1$s · %2$s: %3$s %4$s %5$s</string>
+    <string name="visto_en">Gasolindegi merkeak-en ikusia · dashcams.es/gasolineras-baratas</string>
+    <string name="he_repostado">Hemen hartu dut erregaia</string>
+    <string name="mis_repostajes">Nire erregai-hartzeak</string>
+    <string name="ver_repostajes">Ikusi nire erregai-hartzeak</string>
+    <string name="repostajes_explica">Idatzi zenbat bota eta zenbat ordaintzen duzun: aplikazioak zure ibilgailuaren benetako kontsumoa eta hilean zenbat gastatzen duzun kalkulatzen ditu.</string>
+    <string name="repostajes_sin_vehiculo">Gorde lehenik zure ibilgailua bere erregai-hartzeak idazteko.</string>
+    <string name="repostajes_vacio">Oraindik ez dago erregai-hartzerik. Benetako kontsumoa jakiteko, idatzi kontagailuko kilometroak eta bete depositua gutxienez bi aldiz.</string>
+    <string name="anadir_repostaje">Gehitu erregai-hartzea</string>
+    <string name="editar_repostaje">Editatu erregai-hartzea</string>
+    <string name="borrar_repostaje">Erregai-hartze hau ezabatu?</string>
+    <string name="repostajes_lista">Erregai-hartzeak (%1$d)</string>
+    <string name="consumo_real">Benetako kontsumoa</string>
+    <string name="consumo_real_falta">Benetako kontsumorako bi depositu bete falta dira kilometroak idatzita.</string>
+    <string name="consumo_real_vs">%1$s l/100 km gastatzen dituzu; ibilgailuan %2$s duzu jarrita.</string>
+    <string name="usar_consumo_real">Erabili %1$s kalkuluetan</string>
+    <string name="precio_medio_pagado">Ordaindutako batez besteko prezioa</string>
+    <string name="este_mes">Hilabete honetan</string>
+    <string name="gasto_por_mes">Hileko gastua</string>
+    <string name="rep_fecha">Data</string>
+    <string name="rep_km">Kontagailua</string>
+    <string name="rep_km_ayuda">Aukerakoa</string>
+    <string name="rep_litros">Litroak</string>
+    <string name="rep_precio">Prezioa (%1$s)</string>
+    <string name="rep_euros">Ordaindutakoa guztira (€)</string>
+    <string name="rep_lleno">Depositua bete dut</string>
+    <string name="rep_lleno_ayuda">Depositua beteta eta kilometroekin, aplikazioak zure benetako kontsumoa kalkulatzen du.</string>
+    <string name="rep_gasolinera">Gasolindegia (aukerakoa)</string>
+    <string name="err_rep_litros">Jarri bota dituzun litroak.</string>
+    <string name="err_rep_euros">Jarri ordaindu duzuna.</string>
+    <string name="err_rep_fecha">Jarri data honela: 11/12/2026.</string>
+    <string name="avisos_precio">Prezio-abisuak</string>
+    <string name="avisos_vacio">Erregaia zuk aukeratutako preziotik behera jaisten denean abisatuko dizugu. Bilatu zona Gasolindegiak atalean eta sakatu «Abisatu jaisten bada».</string>
+    <string name="nuevo_aviso">Prezio-abisu berria</string>
+    <string name="aviso_resumen">%1$s %2$s %3$s-tik behera</string>
+    <string name="aviso_zona">%2$s-tik %1$d km baino gutxiagora</string>
+    <string name="aviso_zona_mapa">bilatutako puntua</string>
+    <string name="aviso_sin_zona">Lehenik bilatu zona Gasolindegiak atalean (zure kokapenarekin, leku batekin edo mapa ukituz) eta gero sortu abisua.</string>
+    <string name="aviso_precio">Abisatu honetatik behera (%1$s)</string>
+    <string name="aviso_precio_ayuda">Adibidez 1,399</string>
+    <string name="aviso_como">Ordu gutxiro begiratzen dugu mugikorretik, konturik eta zerbitzaririk gabe. Androidek atzeratu dezake mugikorrak bateria aurrezten badu.</string>
+    <string name="aviso_activar">Aktibatu abisua</string>
+    <string name="aviso_pausar">Pausatu abisua</string>
+    <string name="aviso_canal">Prezio-abisuak</string>
+    <string name="aviso_notif_titulo">%1$s %2$s %3$s</string>
+    <string name="aviso_notif_texto">%1$s-n (%2$s), zure %3$s-tik behera. Ukitu ikusteko.</string>
+    <string name="cerrar">Itxi</string>
+    <string name="widget_descripcion">Inguruko gasolindegi merkeena eta zure gogokoa</string>
+    <string name="widget_vacio">Ireki aplikazioa eta bilatu zona bat hemen ikusteko.</string>
+    <string name="widget_barata">Merkeena</string>
+    <string name="widget_favorita">Zure gogokoa</string>
+    <string name="auto_sin_ubicacion">Ireki aplikazioa mugikorrean eta bilatu behin zure zona jakiteko.</string>
+    <string name="auto_sin_resultados">Ez dago erregai hori duen gasolindegirik inguruan.</string>
+    <string name="buscando_recarga">Karga-puntuak bilatzen…</string>
+    <string name="inicio_recarga">Bilatu zure zona inguruko karga-puntuak ikusteko (OpenStreetMap-eko datuak, preziorik gabe).</string>
+    <string name="sin_recarga">Ez dago karga-punturik OpenStreetMap-en %1$d km baino gutxiagora.</string>
+    <string name="err_recarga">Une honetan ezin ditugu karga-puntuak irakurri. Saiatu berriro pixka bat barru.</string>
+    <string name="recarga_nota">OpenStreetMap-eko datuak: ez dago kargaren prezio ofizialik eta baten bat falta daiteke.</string>
+    <string name="recarga_punto">Karga-puntua</string>
+    <string name="recarga_plazas">%1$d plaza</string>
+    <string name="recarga_gratis">Doan</string>
+    <string name="viaje_electrico">Geldialdien planifikatzailea erregairako da. Elektrikoarekin, erabili Kalkulagailua edo bilatu karga-puntuak Gasolindegiak atalean.</string>
+    <string name="kwh_100">kWh 100 km-ko</string>
+    <string name="bateria">Bateria</string>
+    <string name="kwh_caben">kWh erabilgarri</string>
+    <string name="coche_consumo_kwh">%1$s kWh/100 km</string>
+    <string name="coche_bateria">%1$s kWh</string>
+    <string name="calc_precio_ayuda_kwh">€ kWh-ko · etxean 0,10-0,25; karga azkarrean 0,40-0,60</string>
+    <string name="calc_kwh">%1$s kWh inguru, %2$s €/kWh</string>
+    <string name="err_precio_kwh">Jarri kWh-aren prezioa: etxean 0,10 eta 0,25 € artean egon ohi da, eta karga azkarrean 0,40 eta 0,60 € artean.</string>
+    <string name="hecha_por">Dashcams Españak egina</string>
+    <string name="app_dashcam">Dashcam aplikazioa</string>
     <string name="acerca">Honi buruz</string>
     <string name="acerca_texto">Zure inguruko gasolindegi merkeenak eta bidaia batean non erregaia hartu, Trantsizio Ekologikorako Ministerioaren prezio ofizialekin, ordu erdiro eguneratzen direnak. IGNren mapak, CartoCiudad bilatzailea eta OSRMren ibilbideak (OpenStreetMap). Doan eta iragarkirik gabe. Dashcams Españak egina.</string>
     <string name="acerca_privacidad">Konturik eta zerbitzari propiorik gabe. Probintzia jakiteko, CartoCiudad-ek (IGN) bilaketa-puntua eta inguruko puntu batzuk jasotzen ditu; Ministerioak probintzia eta erregaia bakarrik jasotzen ditu; OSRMk irteera eta helmuga jasotzen ditu bidaia bat planifikatzean. Zure ibilgailuak eta hobespenak bakarrik gordetzen dira mugikorrean.</string>
     <string name="version">%1$s bertsioa</string>
     <string name="politica_privacidad">Pribatutasuna</string>
     <string name="error_abrir">Ez dago hau irekitzeko aplikaziorik.</string>
+    <plurals name="recarga_n">
+        <item quantity="one">Karga-puntu %1$d %2$d km baino gutxiagora</item>
+        <item quantity="other">%1$d karga-puntu %2$d km baino gutxiagora</item>
+    </plurals>
     <plurals name="n_personas">
         <item quantity="one">pertsona %1$d</item>
         <item quantity="other">%1$d pertsona</item>
@@ -217,4 +324,27 @@
         <item quantity="one">%1$d geldialdi · %2$s litro · %3$s</item>
         <item quantity="other">%1$d geldialdi · %2$s litro · %3$s</item>
     </plurals>
+    <string-array name="dias_semana">
+        <item>astelehenetan</item>
+        <item>asteartetan</item>
+        <item>asteazkenetan</item>
+        <item>ostegunetan</item>
+        <item>ostiraletan</item>
+        <item>larunbatetan</item>
+        <item>igandeetan</item>
+    </string-array>
+    <string-array name="meses_corto">
+        <item>urt</item>
+        <item>ots</item>
+        <item>mar</item>
+        <item>api</item>
+        <item>mai</item>
+        <item>eka</item>
+        <item>uzt</item>
+        <item>abu</item>
+        <item>ira</item>
+        <item>urr</item>
+        <item>aza</item>
+        <item>abe</item>
+    </string-array>
 </resources>

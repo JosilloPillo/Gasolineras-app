@@ -116,17 +116,24 @@ internal fun LazyListScope.contenidoCalculadora(
                 )
                 CampoTexto(
                     stringResource(R.string.consumo_medio), vm.consumo, { vm.consumo = it },
-                    modifier = Modifier.weight(1f), ayuda = stringResource(R.string.litros_100),
+                    modifier = Modifier.weight(1f), ayuda = stringResource(if (vm.combustibleViaje.esElectrico) R.string.kwh_100 else R.string.litros_100),
                     error = vm.campoConError == "cons", teclado = KeyboardType.Decimal, onFoco = expandir,
                 )
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                val elec = vm.combustibleViaje.esElectrico
                 CampoTexto(
                     stringResource(R.string.calc_precio), vm.precioManual, { vm.precioManual = it },
                     modifier = Modifier.weight(1f),
-                    ayuda = stringResource(if (vm.modoCalculo == ModoCalculo.RUTA) R.string.calc_precio_ayuda_ruta else R.string.calc_precio_ayuda_km),
-                    placeholder = stringResource(R.string.calc_precio_auto),
+                    ayuda = stringResource(
+                        when {
+                            elec -> R.string.calc_precio_ayuda_kwh
+                            vm.modoCalculo == ModoCalculo.RUTA -> R.string.calc_precio_ayuda_ruta
+                            else -> R.string.calc_precio_ayuda_km
+                        }
+                    ),
+                    placeholder = if (elec) "0,20" else stringResource(R.string.calc_precio_auto),
                     error = vm.campoConError == "precio", teclado = KeyboardType.Decimal, onFoco = expandir,
                 )
                 Selector(
@@ -191,7 +198,8 @@ private fun ResultadoCalculo(r: CalculoViaje) {
             Spacer(Modifier.height(10.dp))
             Text(Formato.euros(g.coste), style = MaterialTheme.typography.headlineSmall.copy(fontSize = MaterialTheme.typography.headlineSmall.fontSize * 1.5f))
             Text(
-                stringResource(R.string.calc_litros, Formato.numMax(g.litros, 1), stringResource(r.combustible.enFrase), Formato.precio(r.precio), u),
+                if (r.combustible.esElectrico) stringResource(R.string.calc_kwh, Formato.numMax(g.litros, 1), Formato.precio(r.precio))
+                else stringResource(R.string.calc_litros, Formato.numMax(g.litros, 1), stringResource(r.combustible.enFrase), Formato.precio(r.precio), u),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(10.dp))

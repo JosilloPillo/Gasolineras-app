@@ -69,6 +69,24 @@ object Formato {
             g[5].toLong()) * 100) + (g[6].toLongOrNull() ?: 0)
     }
 
+    /** Horas desde una fecha del Ministerio (hora de España), o null si no se entiende */
+    fun horasDesde(fecha: String, ahora: java.time.ZonedDateTime = java.time.ZonedDateTime.now(java.time.ZoneId.of("Europe/Madrid"))): Int? {
+        val m = Regex("(\\d{1,2})/(\\d{1,2})/(\\d{4})\\s+(\\d{1,2}):(\\d{2})").find(fecha) ?: return null
+        val g = m.groupValues.drop(1).map { it.toInt() }
+        return try {
+            val f = java.time.LocalDateTime.of(g[2], g[1], g[0], g[3], g[4]).atZone(java.time.ZoneId.of("Europe/Madrid"))
+            java.time.Duration.between(f, ahora).toHours().toInt()
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    /** «11/12/2026» de un instante */
+    fun fechaCorta(millis: Long): String {
+        val f = java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.of("Europe/Madrid"))
+        return "%02d/%02d/%04d".format(f.dayOfMonth, f.monthValue, f.year)
+    }
+
     fun masReciente(fechas: List<String>): String = fechas.maxByOrNull { ordenFecha(it) }.orEmpty()
 
     /** Horas y minutos: [h, min] */

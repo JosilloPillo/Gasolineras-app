@@ -199,12 +199,119 @@
     <string name="sin_ferris">sen ferris</string>
     <string name="ruta_evitando">Ruta %1$s.</string>
     <string name="evitar_fallo">Non puidemos calcular a ruta %1$s: amosámosche a normal.</string>
+    <string name="tus_favoritas">As túas favoritas</string>
+    <string name="favorita_si">Favorita</string>
+    <string name="favorita_no">Gardar</string>
+    <string name="abierta_ahora">Aberta agora</string>
+    <string name="cerrada_ahora">Pechada agora</string>
+    <string name="filtros">Filtros</string>
+    <string name="filtro_abiertas">Abertas agora</string>
+    <string name="filtro_lowcost">Low cost</string>
+    <string name="filtro_marcas">Marcas</string>
+    <string name="filtro_marcas_n">Marcas (%1$d)</string>
+    <string name="filtro_sin_restringidas">Sen as de clientes</string>
+    <string name="quitar_filtros">Quitar filtros</string>
+    <string name="con_filtros">Cos filtros: %1$d</string>
+    <string name="aplicar">Aplicar</string>
+    <string name="todas">Todas</string>
+    <string name="avisame">Avísame se baixa</string>
+    <string name="media_provincia">Media na provincia: %1$s %2$s</string>
+    <string name="media_espana">en España: %1$s %2$s</string>
+    <string name="tendencia_baja">▼ %1$s cts menos ca hai unha semana na provincia</string>
+    <string name="tendencia_sube">▲ %1$s cts máis ca hai unha semana na provincia</string>
+    <string name="tendencia_igual">Igual ca hai unha semana na provincia</string>
+    <string name="dia_barato">Polo que viches, adoita estar máis barato os %1$s.</string>
+    <string name="sin_conexion">Sen conexión: son os prezos gardados das %1$s.</string>
+    <string name="precios_antiguos">Ollo: os prezos do Ministerio son de hai %1$d horas.</string>
+    <string name="precio_accesible">%1$s: %2$s %3$s</string>
+    <string name="volver">Volver</string>
+    <string name="ficha_cargando">Lendo todos os seus prezos…</string>
+    <string name="ficha_sin_datos">Non puidemos ler o resto dos seus prezos agora mesmo.</string>
+    <string name="ficha_precios">Prezos de hoxe</string>
+    <string name="ficha_historico">Como foi o prezo (%1$s)</string>
+    <string name="ficha_historico_rango">Entre %1$s e %2$s · %3$d días que o viches</string>
+    <string name="compartir_gasolinera">%1$s · %2$s: %3$s a %4$s %5$s</string>
+    <string name="visto_en">Visto en Gasolineiras baratas · dashcams.es/gasolineras-baratas</string>
+    <string name="he_repostado">Repostei aquí</string>
+    <string name="mis_repostajes">Os meus repostaxes</string>
+    <string name="ver_repostajes">Ver os meus repostaxes</string>
+    <string name="repostajes_explica">Apunta o que botas e o que pagas: a app calcula o consumo real do teu vehículo e canto gastas ao mes.</string>
+    <string name="repostajes_sin_vehiculo">Garda primeiro o teu vehículo para apuntar os seus repostaxes.</string>
+    <string name="repostajes_vacio">Aínda non hai repostaxes. Para saber o consumo real, apunta os quilómetros do contaquilómetros e enche o depósito polo menos dúas veces.</string>
+    <string name="anadir_repostaje">Engadir repostaxe</string>
+    <string name="editar_repostaje">Editar repostaxe</string>
+    <string name="borrar_repostaje">Borrar este repostaxe?</string>
+    <string name="repostajes_lista">Repostaxes (%1$d)</string>
+    <string name="consumo_real">Consumo real</string>
+    <string name="consumo_real_falta">Para o consumo real faltan dous depósitos cheos cos quilómetros apuntados.</string>
+    <string name="consumo_real_vs">Gastas %1$s l/100 km; no vehículo tes posto %2$s.</string>
+    <string name="usar_consumo_real">Usar %1$s nos cálculos</string>
+    <string name="precio_medio_pagado">Prezo medio pagado</string>
+    <string name="este_mes">Este mes</string>
+    <string name="gasto_por_mes">Gasto por mes</string>
+    <string name="rep_fecha">Data</string>
+    <string name="rep_km">Contaquilómetros</string>
+    <string name="rep_km_ayuda">Opcional</string>
+    <string name="rep_litros">Litros</string>
+    <string name="rep_precio">Prezo (%1$s)</string>
+    <string name="rep_euros">Total pagado (€)</string>
+    <string name="rep_lleno">Enchín o depósito</string>
+    <string name="rep_lleno_ayuda">Co depósito cheo e os quilómetros, a app calcula o teu consumo real.</string>
+    <string name="rep_gasolinera">Gasolineira (opcional)</string>
+    <string name="err_rep_litros">Pon os litros que botaches.</string>
+    <string name="err_rep_euros">Pon o que pagaches.</string>
+    <string name="err_rep_fecha">Pon a data como 11/12/2026.</string>
+    <string name="avisos_precio">Avisos de prezo</string>
+    <string name="avisos_vacio">Avisámoste cando o combustible baixe do prezo que escollas na túa zona. Busca a zona en Gasolineiras e preme «Avísame se baixa».</string>
+    <string name="nuevo_aviso">Novo aviso de prezo</string>
+    <string name="aviso_resumen">%1$s por debaixo de %2$s %3$s</string>
+    <string name="aviso_zona">A menos de %1$d km de %2$s</string>
+    <string name="aviso_zona_mapa">o punto buscado</string>
+    <string name="aviso_sin_zona">Primeiro busca a zona en Gasolineiras (coa túa localización, un lugar ou tocando o mapa) e despois crea o aviso.</string>
+    <string name="aviso_precio">Avísame por debaixo de (%1$s)</string>
+    <string name="aviso_precio_ayuda">Por exemplo 1,399</string>
+    <string name="aviso_como">Mirámolo cada poucas horas desde o móbil, sen contas nin servidores. Android pode atrasalo se o móbil aforra batería.</string>
+    <string name="aviso_activar">Activar aviso</string>
+    <string name="aviso_pausar">Pausar aviso</string>
+    <string name="aviso_canal">Avisos de prezo</string>
+    <string name="aviso_notif_titulo">%1$s a %2$s %3$s</string>
+    <string name="aviso_notif_texto">En %1$s (%2$s), por debaixo dos teus %3$s. Toca para velo.</string>
+    <string name="cerrar">Pechar</string>
+    <string name="widget_descripcion">A gasolineira máis barata preto e a túa favorita</string>
+    <string name="widget_vacio">Abre a app e busca unha zona para vela aquí.</string>
+    <string name="widget_barata">A máis barata</string>
+    <string name="widget_favorita">A túa favorita</string>
+    <string name="auto_sin_ubicacion">Abre a app no móbil e busca unha vez para saber a túa zona.</string>
+    <string name="auto_sin_resultados">Non hai gasolineiras preto con ese combustible.</string>
+    <string name="buscando_recarga">Buscando puntos de recarga…</string>
+    <string name="inicio_recarga">Busca a túa zona para ver os puntos de recarga próximos (datos de OpenStreetMap, sen prezos).</string>
+    <string name="sin_recarga">Non hai puntos de recarga en OpenStreetMap a menos de %1$d km.</string>
+    <string name="err_recarga">Agora mesmo non podemos ler os puntos de recarga. Volve tentalo nun momento.</string>
+    <string name="recarga_nota">Datos de OpenStreetMap: non hai prezos oficiais da recarga e pode faltar algún.</string>
+    <string name="recarga_punto">Punto de recarga</string>
+    <string name="recarga_plazas">%1$d prazas</string>
+    <string name="recarga_gratis">De balde</string>
+    <string name="viaje_electrico">O planificador de paradas é para combustible. Cun eléctrico, usa a Calculadora ou busca puntos de recarga en Gasolineiras.</string>
+    <string name="kwh_100">kWh cada 100 km</string>
+    <string name="bateria">Batería</string>
+    <string name="kwh_caben">kWh útiles</string>
+    <string name="coche_consumo_kwh">%1$s kWh/100 km</string>
+    <string name="coche_bateria">%1$s kWh</string>
+    <string name="calc_precio_ayuda_kwh">€ por kWh · na casa 0,10-0,25; en cargadores rápidos 0,40-0,60</string>
+    <string name="calc_kwh">Uns %1$s kWh a %2$s €/kWh</string>
+    <string name="err_precio_kwh">Pon o prezo do kWh: na casa adoita estar entre 0,10 e 0,25 €, e en cargadores rápidos entre 0,40 e 0,60 €.</string>
+    <string name="hecha_por">Feita por Dashcams España</string>
+    <string name="app_dashcam">App de dashcam</string>
     <string name="acerca">Acerca de</string>
     <string name="acerca_texto">As gasolineiras máis baratas preto de ti e onde repostar nunha viaxe, cos prezos oficiais do Ministerio para a Transición Ecolóxica, que se actualizan cada media hora. Mapas do IGN, buscador de CartoCiudad e rutas de OSRM (OpenStreetMap). Gratis e sen anuncios. Feita por Dashcams España.</string>
     <string name="acerca_privacidad">Sen contas nin servidor propio. Para saber a provincia, CartoCiudad (IGN) recibe o punto de busca e algúns puntos arredor; o Ministerio só recibe a provincia e o combustible; OSRM recibe a saída e o destino ao planificar unha viaxe. Só se gardan no móbil os teus vehículos e as túas preferencias.</string>
     <string name="version">Versión %1$s</string>
     <string name="politica_privacidad">Privacidade</string>
     <string name="error_abrir">Non hai ningunha app para abrir isto.</string>
+    <plurals name="recarga_n">
+        <item quantity="one">%1$d punto de recarga a menos de %2$d km</item>
+        <item quantity="other">%1$d puntos de recarga a menos de %2$d km</item>
+    </plurals>
     <plurals name="n_personas">
         <item quantity="one">%1$d persoa</item>
         <item quantity="other">%1$d persoas</item>
@@ -217,4 +324,27 @@
         <item quantity="one">%1$d parada · %2$s litros · %3$s</item>
         <item quantity="other">%1$d paradas · %2$s litros · %3$s</item>
     </plurals>
+    <string-array name="dias_semana">
+        <item>luns</item>
+        <item>martes</item>
+        <item>mércores</item>
+        <item>xoves</item>
+        <item>venres</item>
+        <item>sábados</item>
+        <item>domingos</item>
+    </string-array>
+    <string-array name="meses_corto">
+        <item>xan</item>
+        <item>feb</item>
+        <item>mar</item>
+        <item>abr</item>
+        <item>mai</item>
+        <item>xuñ</item>
+        <item>xul</item>
+        <item>ago</item>
+        <item>set</item>
+        <item>out</item>
+        <item>nov</item>
+        <item>dec</item>
+    </string-array>
 </resources>

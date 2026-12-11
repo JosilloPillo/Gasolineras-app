@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.TwoWheeler
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.LocalGasStation
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -99,6 +100,7 @@ fun PantallaAjustes(vm: GasViewModel, acc: Acciones) {
                     onElegir = { vm.elegirCoche(c) },
                     onEditar = { vm.editandoCoche = c },
                     onBorrar = { borrando = c },
+                    onRepostajes = { vm.elegirCoche(c); vm.repostajesAbiertos = true },
                 )
             }
             item {
@@ -107,6 +109,19 @@ fun PantallaAjustes(vm: GasViewModel, acc: Acciones) {
                     stringResource(R.string.anadir_coche), onClick = vm::nuevoCoche,
                     icono = { Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 )
+            }
+
+            // ---------- Repostajes y avisos ----------
+            item {
+                Seccion(stringResource(R.string.mis_repostajes))
+                Text(stringResource(R.string.repostajes_explica), style = MaterialTheme.typography.bodyMedium, color = sup.suave)
+                Spacer(Modifier.height(8.dp))
+                Pildora(
+                    stringResource(R.string.ver_repostajes), onClick = { vm.repostajesAbiertos = true },
+                    icono = { Icon(Icons.Filled.LocalGasStation, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                )
+                Seccion(stringResource(R.string.avisos_precio))
+                SeccionAvisos(vm)
             }
 
             // ---------- Por defecto ----------
@@ -187,7 +202,16 @@ fun PantallaAjustes(vm: GasViewModel, acc: Acciones) {
                 Seccion(stringResource(R.string.acerca))
                 Text(stringResource(R.string.acerca_texto), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(8.dp))
-                Pildora("dashcams.es", onClick = { acc.abrir("https://dashcams.es/gasolineras-baratas") })
+                Spacer(Modifier.height(4.dp))
+                Text(stringResource(R.string.hecha_por), style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(6.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pildora("YouTube", onClick = { acc.abrir("https://www.youtube.com/@DashcamsEsp") })
+                    Pildora("Instagram", onClick = { acc.abrir("https://www.instagram.com/dashcams.esp/") })
+                    Pildora("TikTok", onClick = { acc.abrir("https://www.tiktok.com/@dashcams.esp") })
+                    Pildora("dashcams.es", onClick = { acc.abrir("https://dashcams.es") })
+                    Pildora(stringResource(R.string.app_dashcam), onClick = { acc.abrir("https://play.google.com/store/apps/details?id=es.dashcams.app") })
+                }
                 Spacer(Modifier.height(8.dp))
                 Text(
                     stringResource(R.string.version, BuildConfig.VERSION_NAME),
@@ -228,7 +252,7 @@ private fun Seccion(texto: String) {
 }
 
 @Composable
-private fun TarjetaCoche(c: CocheGuardado, activo: Boolean, onElegir: () -> Unit, onEditar: () -> Unit, onBorrar: () -> Unit) {
+private fun TarjetaCoche(c: CocheGuardado, activo: Boolean, onElegir: () -> Unit, onEditar: () -> Unit, onBorrar: () -> Unit, onRepostajes: () -> Unit) {
     val sup = LocalSuperficies.current
     Surface(
         onClick = onElegir,
@@ -249,11 +273,12 @@ private fun TarjetaCoche(c: CocheGuardado, activo: Boolean, onElegir: () -> Unit
                     if (c.nombre.isNotBlank()) listOf(c.marca, c.modelo).filter { it.isNotBlank() }.joinToString(" ").ifBlank { null } else null,
                     c.anio.ifBlank { null },
                     stringResource(c.combustible.nombre),
-                    stringResource(R.string.coche_consumo, Formato.numMax(c.consumo, 2)),
-                    stringResource(R.string.coche_deposito, Formato.numMax(c.deposito, 1)),
+                    stringResource(if (c.combustible.esElectrico) R.string.coche_consumo_kwh else R.string.coche_consumo, Formato.numMax(c.consumo, 2)),
+                    stringResource(if (c.combustible.esElectrico) R.string.coche_bateria else R.string.coche_deposito, Formato.numMax(c.deposito, 1)),
                 ).joinToString(" · ")
                 Text(sub, style = MaterialTheme.typography.bodySmall, color = sup.suave)
             }
+            IconButton(onClick = onRepostajes) { Icon(Icons.Filled.LocalGasStation, contentDescription = stringResource(R.string.mis_repostajes)) }
             IconButton(onClick = onEditar) { Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.editar)) }
             IconButton(onClick = onBorrar) { Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.borrar)) }
         }
@@ -307,11 +332,13 @@ fun EditorCoche(inicial: CocheGuardado, onGuardar: (CocheGuardado) -> Unit, onCa
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     CampoTexto(
                         stringResource(R.string.consumo_medio), consumo, { consumo = it }, Modifier.weight(1f),
-                        ayuda = stringResource(R.string.litros_100), error = error == R.string.err_consumo, teclado = KeyboardType.Decimal,
+                        ayuda = stringResource(if (combustible.esElectrico) R.string.kwh_100 else R.string.litros_100),
+                        error = error == R.string.err_consumo, teclado = KeyboardType.Decimal,
                     )
                     CampoTexto(
-                        stringResource(R.string.deposito), deposito, { deposito = it }, Modifier.weight(1f),
-                        ayuda = stringResource(R.string.litros_caben), error = error == R.string.err_deposito, teclado = KeyboardType.Number,
+                        stringResource(if (combustible.esElectrico) R.string.bateria else R.string.deposito), deposito, { deposito = it }, Modifier.weight(1f),
+                        ayuda = stringResource(if (combustible.esElectrico) R.string.kwh_caben else R.string.litros_caben),
+                        error = error == R.string.err_deposito, teclado = KeyboardType.Number,
                     )
                 }
                 Spacer(Modifier.height(10.dp))
@@ -331,7 +358,7 @@ fun EditorCoche(inicial: CocheGuardado, onGuardar: (CocheGuardado) -> Unit, onCa
                 error = when {
                     nombre.isBlank() && marca.isBlank() && modelo.isBlank() -> R.string.err_coche_nombre
                     cons == null || cons < 2 || cons > 40 -> R.string.err_consumo
-                    dep == null || dep < 15 || dep > 200 -> R.string.err_deposito
+                    dep == null || dep < (if (combustible.esElectrico) 5 else 15) || dep > 200 -> R.string.err_deposito
                     else -> null
                 }
                 if (error == null) onGuardar(

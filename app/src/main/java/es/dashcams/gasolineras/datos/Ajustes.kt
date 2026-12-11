@@ -59,6 +59,17 @@ class Ajustes(ctx: Context) {
             else p.edit().putString("up_c", v.first.clave).putFloat("up_v", v.second.toFloat()).apply()
         }
 
+    /** Último punto buscado en «Cerca de mí» */
+    var ultimoPunto: Punto?
+        get() {
+            val la = p.getFloat("up_lat", 0f).toDouble(); val ln = p.getFloat("up_lng", 0f).toDouble()
+            return if (la == 0.0) null else Punto(la, ln)
+        }
+        set(v) {
+            if (v == null) p.edit().remove("up_lat").remove("up_lng").apply()
+            else p.edit().putFloat("up_lat", v.lat.toFloat()).putFloat("up_lng", v.lng.toFloat()).apply()
+        }
+
     fun borrarTodo() = p.edit().clear().apply()
 
     enum class Tema { SISTEMA, CLARO, OSCURO }

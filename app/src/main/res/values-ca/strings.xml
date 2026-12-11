@@ -199,12 +199,119 @@
     <string name="sin_ferris">sense ferris</string>
     <string name="ruta_evitando">Ruta %1$s.</string>
     <string name="evitar_fallo">No hem pogut calcular la ruta %1$s: et mostrem la normal.</string>
+    <string name="tus_favoritas">Les teves preferides</string>
+    <string name="favorita_si">Preferida</string>
+    <string name="favorita_no">Desar</string>
+    <string name="abierta_ahora">Oberta ara</string>
+    <string name="cerrada_ahora">Tancada ara</string>
+    <string name="filtros">Filtres</string>
+    <string name="filtro_abiertas">Obertes ara</string>
+    <string name="filtro_lowcost">Low cost</string>
+    <string name="filtro_marcas">Marques</string>
+    <string name="filtro_marcas_n">Marques (%1$d)</string>
+    <string name="filtro_sin_restringidas">Sense les de clients</string>
+    <string name="quitar_filtros">Treure filtres</string>
+    <string name="con_filtros">Amb els filtres: %1$d</string>
+    <string name="aplicar">Aplicar</string>
+    <string name="todas">Totes</string>
+    <string name="avisame">Avisa\'m si baixa</string>
+    <string name="media_provincia">Mitjana a la província: %1$s %2$s</string>
+    <string name="media_espana">a Espanya: %1$s %2$s</string>
+    <string name="tendencia_baja">▼ %1$s cts menys que fa una setmana a la província</string>
+    <string name="tendencia_sube">▲ %1$s cts més que fa una setmana a la província</string>
+    <string name="tendencia_igual">Igual que fa una setmana a la província</string>
+    <string name="dia_barato">Pel que has vist, sol estar més barat els %1$s.</string>
+    <string name="sin_conexion">Sense connexió: són els preus desats de les %1$s.</string>
+    <string name="precios_antiguos">Compte: els preus del Ministeri són de fa %1$d hores.</string>
+    <string name="precio_accesible">%1$s: %2$s %3$s</string>
+    <string name="volver">Tornar</string>
+    <string name="ficha_cargando">Llegint tots els seus preus…</string>
+    <string name="ficha_sin_datos">No hem pogut llegir la resta dels seus preus ara mateix.</string>
+    <string name="ficha_precios">Preus d\'avui</string>
+    <string name="ficha_historico">Com ha anat el preu (%1$s)</string>
+    <string name="ficha_historico_rango">Entre %1$s i %2$s · %3$d dies que l\'has vist</string>
+    <string name="compartir_gasolinera">%1$s · %2$s: %3$s a %4$s %5$s</string>
+    <string name="visto_en">Vist a Benzineres barates · dashcams.es/gasolineras-baratas</string>
+    <string name="he_repostado">He repostat aquí</string>
+    <string name="mis_repostajes">Els meus repostatges</string>
+    <string name="ver_repostajes">Veure els meus repostatges</string>
+    <string name="repostajes_explica">Apunta el que poses i el que pagues: l\'app calcula el consum real del teu vehicle i quant gastes al mes.</string>
+    <string name="repostajes_sin_vehiculo">Desa primer el teu vehicle per apuntar-ne els repostatges.</string>
+    <string name="repostajes_vacio">Encara no hi ha repostatges. Per saber el consum real, apunta els quilòmetres del comptaquilòmetres i omple el dipòsit almenys dues vegades.</string>
+    <string name="anadir_repostaje">Afegir repostatge</string>
+    <string name="editar_repostaje">Editar el repostatge</string>
+    <string name="borrar_repostaje">Vols esborrar aquest repostatge?</string>
+    <string name="repostajes_lista">Repostatges (%1$d)</string>
+    <string name="consumo_real">Consum real</string>
+    <string name="consumo_real_falta">Per al consum real falten dos dipòsits plens amb els quilòmetres apuntats.</string>
+    <string name="consumo_real_vs">Gastes %1$s l/100 km; al vehicle hi tens posat %2$s.</string>
+    <string name="usar_consumo_real">Fer servir %1$s als càlculs</string>
+    <string name="precio_medio_pagado">Preu mitjà pagat</string>
+    <string name="este_mes">Aquest mes</string>
+    <string name="gasto_por_mes">Despesa per mes</string>
+    <string name="rep_fecha">Data</string>
+    <string name="rep_km">Comptaquilòmetres</string>
+    <string name="rep_km_ayuda">Opcional</string>
+    <string name="rep_litros">Litres</string>
+    <string name="rep_precio">Preu (%1$s)</string>
+    <string name="rep_euros">Total pagat (€)</string>
+    <string name="rep_lleno">He omplert el dipòsit</string>
+    <string name="rep_lleno_ayuda">Amb el dipòsit ple i els quilòmetres, l\'app calcula el teu consum real.</string>
+    <string name="rep_gasolinera">Benzinera (opcional)</string>
+    <string name="err_rep_litros">Posa els litres que has posat.</string>
+    <string name="err_rep_euros">Posa el que has pagat.</string>
+    <string name="err_rep_fecha">Posa la data com 11/12/2026.</string>
+    <string name="avisos_precio">Avisos de preu</string>
+    <string name="avisos_vacio">T\'avisem quan el combustible baixi del preu que triïs a la teva zona. Cerca la zona a Benzineres i prem «Avisa\'m si baixa».</string>
+    <string name="nuevo_aviso">Nou avís de preu</string>
+    <string name="aviso_resumen">%1$s per sota de %2$s %3$s</string>
+    <string name="aviso_zona">A menys de %1$d km de %2$s</string>
+    <string name="aviso_zona_mapa">el punt cercat</string>
+    <string name="aviso_sin_zona">Primer cerca la zona a Benzineres (amb la teva ubicació, un lloc o tocant el mapa) i després crea l\'avís.</string>
+    <string name="aviso_precio">Avisa\'m per sota de (%1$s)</string>
+    <string name="aviso_precio_ayuda">Per exemple 1,399</string>
+    <string name="aviso_como">Ho mirem cada poques hores des del mòbil, sense comptes ni servidors. Android ho pot endarrerir si el mòbil estalvia bateria.</string>
+    <string name="aviso_activar">Activar l\'avís</string>
+    <string name="aviso_pausar">Pausar l\'avís</string>
+    <string name="aviso_canal">Avisos de preu</string>
+    <string name="aviso_notif_titulo">%1$s a %2$s %3$s</string>
+    <string name="aviso_notif_texto">A %1$s (%2$s), per sota dels teus %3$s. Toca per veure-ho.</string>
+    <string name="cerrar">Tancar</string>
+    <string name="widget_descripcion">La benzinera més barata a prop i la teva preferida</string>
+    <string name="widget_vacio">Obre l\'app i cerca una zona per veure-la aquí.</string>
+    <string name="widget_barata">La més barata</string>
+    <string name="widget_favorita">La teva preferida</string>
+    <string name="auto_sin_ubicacion">Obre l\'app al mòbil i cerca una vegada per saber la teva zona.</string>
+    <string name="auto_sin_resultados">No hi ha benzineres a prop amb aquest combustible.</string>
+    <string name="buscando_recarga">Cercant punts de recàrrega…</string>
+    <string name="inicio_recarga">Cerca la teva zona per veure els punts de recàrrega propers (dades d\'OpenStreetMap, sense preus).</string>
+    <string name="sin_recarga">No hi ha punts de recàrrega a OpenStreetMap a menys de %1$d km.</string>
+    <string name="err_recarga">Ara mateix no podem llegir els punts de recàrrega. Torna-ho a provar d\'aquí a un moment.</string>
+    <string name="recarga_nota">Dades d\'OpenStreetMap: no hi ha preus oficials de la recàrrega i en pot faltar algun.</string>
+    <string name="recarga_punto">Punt de recàrrega</string>
+    <string name="recarga_plazas">%1$d places</string>
+    <string name="recarga_gratis">Gratuït</string>
+    <string name="viaje_electrico">El planificador de parades és per a combustible. Amb un elèctric, fes servir la Calculadora o cerca punts de recàrrega a Benzineres.</string>
+    <string name="kwh_100">kWh cada 100 km</string>
+    <string name="bateria">Bateria</string>
+    <string name="kwh_caben">kWh útils</string>
+    <string name="coche_consumo_kwh">%1$s kWh/100 km</string>
+    <string name="coche_bateria">%1$s kWh</string>
+    <string name="calc_precio_ayuda_kwh">€ per kWh · a casa 0,10-0,25; en carregadors ràpids 0,40-0,60</string>
+    <string name="calc_kwh">Uns %1$s kWh a %2$s €/kWh</string>
+    <string name="err_precio_kwh">Posa el preu del kWh: a casa sol estar entre 0,10 i 0,25 €, i en carregadors ràpids entre 0,40 i 0,60 €.</string>
+    <string name="hecha_por">Feta per Dashcams España</string>
+    <string name="app_dashcam">App de dashcam</string>
     <string name="acerca">Quant a</string>
     <string name="acerca_texto">Les benzineres més barates a prop teu i on repostar en un viatge, amb els preus oficials del Ministeri per a la Transició Ecològica, que s\'actualitzen cada mitja hora. Mapes de l\'IGN, cercador de CartoCiudad i rutes d\'OSRM (OpenStreetMap). Gratis i sense anuncis. Feta per Dashcams España.</string>
     <string name="acerca_privacidad">Sense comptes ni servidor propi. Per saber la província, CartoCiudad (IGN) rep el punt de cerca i alguns punts al voltant; el Ministeri només rep la província i el combustible; OSRM rep la sortida i la destinació quan planifiques un viatge. Només es desen al mòbil els teus vehicles i les teves preferències.</string>
     <string name="version">Versió %1$s</string>
     <string name="politica_privacidad">Privadesa</string>
     <string name="error_abrir">No hi ha cap app per obrir això.</string>
+    <plurals name="recarga_n">
+        <item quantity="one">%1$d punt de recàrrega a menys de %2$d km</item>
+        <item quantity="other">%1$d punts de recàrrega a menys de %2$d km</item>
+    </plurals>
     <plurals name="n_personas">
         <item quantity="one">%1$d persona</item>
         <item quantity="other">%1$d persones</item>
@@ -217,4 +324,27 @@
         <item quantity="one">%1$d parada · %2$s litres · %3$s</item>
         <item quantity="other">%1$d parades · %2$s litres · %3$s</item>
     </plurals>
+    <string-array name="dias_semana">
+        <item>dilluns</item>
+        <item>dimarts</item>
+        <item>dimecres</item>
+        <item>dijous</item>
+        <item>divendres</item>
+        <item>dissabtes</item>
+        <item>diumenges</item>
+    </string-array>
+    <string-array name="meses_corto">
+        <item>gen</item>
+        <item>febr</item>
+        <item>març</item>
+        <item>abr</item>
+        <item>maig</item>
+        <item>juny</item>
+        <item>jul</item>
+        <item>ag</item>
+        <item>set</item>
+        <item>oct</item>
+        <item>nov</item>
+        <item>des</item>
+    </string-array>
 </resources>

@@ -12,8 +12,8 @@ android {
         applicationId = "es.dashcams.gasolineras"
         minSdk = 26
         targetSdk = 36 // Android 16: lo exige Google Play
-        versionCode = 5
-        versionName = "0.5"
+        versionCode = 6
+        versionName = "0.6"
     }
 
     signingConfigs {
@@ -95,6 +95,13 @@ dependencies {
 
     // Ubicación (solo aproximada y solo al pulsar el botón)
     implementation("com.google.android.gms:play-services-location:21.3.0")
+
+    // Avisos de precio y widget, sin servidor: todo en el móvil
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
+    implementation("androidx.glance:glance-appwidget:1.1.1")
+
+    // Android Auto
+    implementation("androidx.car.app:app:1.4.0")
 
     testImplementation("junit:junit:4.13.2")
 }
