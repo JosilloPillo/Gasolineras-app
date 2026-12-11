@@ -29,7 +29,12 @@ class MainActivity : ComponentActivity(), Acciones {
         // Cabecera azul marino: iconos de la barra de estado siempre claros
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         setContent {
-            TemaGasolineras { Pantalla(vm, this) }
+            val oscuro = when (vm.tema) {
+                Ajustes.Tema.CLARO -> false
+                Ajustes.Tema.OSCURO -> true
+                Ajustes.Tema.SISTEMA -> androidx.compose.foundation.isSystemInDarkTheme()
+            }
+            TemaGasolineras(oscuro) { Pantalla(vm, this) }
         }
         if (savedInstanceState == null) abrirEnlace(intent)
     }
@@ -42,16 +47,35 @@ class MainActivity : ComponentActivity(), Acciones {
     /** dashcams.es/gasolineras-baratas?lat=&lng=&c=&km= abre la misma búsqueda */
     private fun abrirEnlace(i: Intent?) {
         val u = i?.data ?: return
+        // Solo en la versión de pruebas: coche de ejemplo para las capturas del emulador
+        if (es.dashcams.gasolineras.BuildConfig.DEBUG && u.getQueryParameter("demo_coche") == "1" && vm.coches.isEmpty()) {
+            vm.guardarCoche(
+                es.dashcams.gasolineras.datos.CocheGuardado(
+                    marca = "Seat", modelo = "León", anio = "2019", combustible = Combustible.GASOLEO, consumo = 5.8, deposito = 50.0,
+                )
+            )
+        }
+        when (u.getQueryParameter("modo")) {
+            "ajustes" -> { vm.ajustesAbiertos = true; return }
+            "calculadora" -> {
+                vm.pestana = Pestana.CALCULAR; vm.ajustesAbiertos = false
+                u.getQueryParameter("personas")?.toIntOrNull()?.takeIf { it in 1..9 }?.let { vm.personas = it }
+                if (u.getQueryParameter("iv") == "1") vm.idaYVuelta = true
+            }
+            else -> vm.ajustesAbiertos = false
+        }
         if (u.getQueryParameter("modo") == "viaje") vm.pestana = Pestana.VIAJE
         Combustible.deClave(u.getQueryParameter("c"))?.let { vm.elegirCombustible(it) }
         u.getQueryParameter("km")?.toIntOrNull()?.takeIf { it in Ajustes.RADIOS }?.let { vm.elegirRadio(it) }
         // Viaje: ?modo=viaje&o=lat,lng&d=lat,lng&on=Nombre&dn=Nombre planifica directamente
-        if (u.getQueryParameter("modo") == "viaje") {
+        if (u.getQueryParameter("modo") == "viaje" || u.getQueryParameter("modo") == "calculadora") {
             fun punto(s: String?) = s?.split(',')?.mapNotNull { it.trim().toDoubleOrNull() }
                 ?.takeIf { it.size == 2 }?.let { Punto(it[0], it[1]) }?.takeIf { Geo.enEspana(it) }
             val o = punto(u.getQueryParameter("o"))
             val d = punto(u.getQueryParameter("d"))
-            if (o != null && d != null) vm.viajeDesdeEnlace(o, u.getQueryParameter("on").orEmpty(), d, u.getQueryParameter("dn").orEmpty())
+            if (o != null && d != null) {
+                vm.viajeDesdeEnlace(o, u.getQueryParameter("on").orEmpty(), d, u.getQueryParameter("dn").orEmpty(), u.getQueryParameter("modo") == "calculadora")
+            }
             return
         }
         val lat = u.getQueryParameter("lat")?.toDoubleOrNull()
@@ -65,6 +89,16 @@ class MainActivity : ComponentActivity(), Acciones {
     override fun abrir(url: String) {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.error_abrir, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    override fun abrirIdioma() {
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                startActivity(Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS, Uri.parse("package:$packageName")))
+            }
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(this, R.string.error_abrir, Toast.LENGTH_SHORT).show()
         }

@@ -11,6 +11,8 @@ import androidx.lifecycle.viewModelScope
 import es.dashcams.gasolineras.R
 import es.dashcams.gasolineras.datos.Ajustes
 import es.dashcams.gasolineras.datos.CartoCiudad
+import es.dashcams.gasolineras.datos.CocheGuardado
+import es.dashcams.gasolineras.datos.Garaje
 import es.dashcams.gasolineras.datos.Combustible
 import es.dashcams.gasolineras.datos.Geo
 import es.dashcams.gasolineras.datos.ListaPrecios
@@ -38,7 +40,11 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 
-enum class Pestana { CERCA, VIAJE }
+enum class Pestana { CERCA, VIAJE, CALCULAR }
+enum class ModoCalculo { RUTA, KM }
+
+/** De dónde sale el precio de la calculadora */
+enum class FuentePrecio { RUTA, MANUAL, ULTIMO }
 enum class Orden { PRECIO, DISTANCIA }
 
 /** Texto a traducir: un recurso con sus argumentos. Un argumento [Res] se traduce también. */
@@ -72,6 +78,27 @@ data class Viaje(
     val ahorro get() = plan.litros * media - plan.coste
 }
 
+/** Resultado de la calculadora */
+data class CalculoViaje(
+    /** Nombres de salida y destino (vacíos si se calculó por kilómetros) */
+    val nombreO: String,
+    val nombreD: String,
+    val kmIda: Double,
+    val segundos: Double?,
+    val idaYVuelta: Boolean,
+    val personas: Int,
+    val combustible: Combustible,
+    val consumo: Double,
+    val precio: Double,
+    val fuente: FuentePrecio,
+    val gasto: es.dashcams.gasolineras.logica.Gasto,
+    /** Si se repostara en la más barata de la ruta */
+    val precioMin: Double? = null,
+    val gastoMin: es.dashcams.gasolineras.logica.Gasto? = null,
+    val nGasolineras: Int = 0,
+    val fecha: String = "",
+)
+
 /** Lo que se dibuja en el mapa para un viaje (también cuando no hay plan) */
 data class RutaMapa(val puntos: List<Punto>, val o: Punto, val d: Punto, val paradas: List<Junto>)
 
@@ -86,6 +113,18 @@ class CampoLugar {
 
 class GasViewModel(app: Application) : AndroidViewModel(app) {
     private val ajustes = Ajustes(app)
+    private val garaje = Garaje(app)
+
+    // ---------------- ajustes y coches ----------------
+    var ajustesAbiertos by mutableStateOf(false)
+    /** Coche que se está editando (null = editor cerrado) */
+    var editandoCoche by mutableStateOf<CocheGuardado?>(null)
+    var coches by mutableStateOf(garaje.leer())
+        private set
+    var cocheActivo by mutableStateOf(garaje.activo?.let { id -> coches.firstOrNull { it.id == id } } ?: coches.firstOrNull())
+        private set
+    var tema by mutableStateOf(ajustes.tema)
+        private set
 
     var pestana by mutableStateOf(Pestana.CERCA)
     var satelite by mutableStateOf(ajustes.satelite)
@@ -125,8 +164,8 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
     var consumo by mutableStateOf(ajustes.consumo)
     var deposito by mutableStateOf(ajustes.deposito)
     var nivel by mutableStateOf(0.5)
-    var reserva by mutableStateOf(0.25)
-    var desvio by mutableIntStateOf(2)
+    var reserva by mutableStateOf(ajustes.reserva)
+    var desvio by mutableIntStateOf(ajustes.desvioKm)
     var estadoViaje by mutableStateOf<Estado<Viaje>>(Estado.Inicio)
         private set
     var rutaMapa by mutableStateOf<RutaMapa?>(null)
@@ -134,8 +173,90 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
     var campoConError by mutableStateOf<String?>(null)
         private set
 
+    // ---------------- calculadora (comparte salida, destino y coche con el viaje) ----------------
+    var modoCalculo by mutableStateOf(ModoCalculo.RUTA)
+    var kmManual by mutableStateOf("")
+    var idaYVuelta by mutableStateOf(false)
+    var personas by mutableIntStateOf(1)
+    /** Vacío = precio medio de la ruta */
+    var precioManual by mutableStateOf("")
+    var estadoCalculo by mutableStateOf<Estado<CalculoViaje>>(Estado.Inicio)
+        private set
+    var rutaCalculo by mutableStateOf<RutaMapa?>(null)
+        private set
+
     private var trabajoCerca: Job? = null
     private var trabajoViaje: Job? = null
+    private var trabajoCalculo: Job? = null
+
+    init {
+        // Con un coche guardado, sus datos rellenan el viaje y la calculadora
+        cocheActivo?.let { aplicarCoche(it) }
+    }
+
+    private fun aplicarCoche(c: CocheGuardado) {
+        combustibleViaje = c.combustible
+        consumo = Formato.numMax(c.consumo, 2).replace(".", "")
+        deposito = Formato.numMax(c.deposito, 1).replace(".", "")
+    }
+
+    fun elegirCoche(c: CocheGuardado?) {
+        cocheActivo = c
+        garaje.activo = c?.id
+        c?.let { aplicarCoche(it) }
+    }
+
+    fun nuevoCoche() {
+        editandoCoche = CocheGuardado(
+            combustible = combustibleViaje,
+            consumo = Ministerio.num(consumo)?.takeIf { it in 2.0..40.0 } ?: 6.5,
+            deposito = Ministerio.num(deposito)?.takeIf { it in 15.0..200.0 } ?: 50.0,
+        )
+    }
+
+    fun guardarCoche(c: CocheGuardado) {
+        val lista = coches.toMutableList()
+        val i = lista.indexOfFirst { it.id == c.id }
+        if (i >= 0) lista[i] = c else lista += c
+        coches = lista
+        garaje.guardar(lista)
+        editandoCoche = null
+        // El coche nuevo (o el que se edita si es el activo) pasa a ser el de los cálculos
+        if (i < 0 || cocheActivo?.id == c.id || cocheActivo == null) elegirCoche(c)
+    }
+
+    fun borrarCoche(c: CocheGuardado) {
+        coches = coches.filter { it.id != c.id }
+        garaje.guardar(coches)
+        if (cocheActivo?.id == c.id) elegirCoche(coches.firstOrNull())
+    }
+
+    fun elegirTema(t: Ajustes.Tema) {
+        tema = t; ajustes.tema = t
+    }
+
+    fun elegirSatelite(sat: Boolean) {
+        if (satelite != sat) cambiarSatelite()
+    }
+
+    fun elegirReserva(r: Double) {
+        reserva = r; ajustes.reserva = r
+    }
+
+    fun elegirDesvio(km: Int) {
+        desvio = km; ajustes.desvioKm = km
+    }
+
+    /** Borra coches, preferencias y la caché de precios */
+    fun borrarDatos() {
+        ajustes.borrarTodo(); garaje.borrarTodo()
+        coches = emptyList(); cocheActivo = null
+        tema = Ajustes.Tema.SISTEMA
+        satelite = false
+        combustible = Combustible.G95; combustibleViaje = Combustible.G95
+        radioKm = 10; reserva = 0.25; desvio = 2
+        consumo = "6,5"; deposito = "50"
+    }
 
     fun cambiarSatelite() {
         satelite = !satelite; ajustes.satelite = satelite
@@ -231,6 +352,7 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
                     else Texto(R.string.sin_resultados, listOf(Res(c.enFrase), km))
                 )
             } else Estado.Listo(res)
+            res.media?.let { ajustes.ultimoPrecio = c to it }
             encuadre++
         }
     }
@@ -286,7 +408,7 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
             val p = CartoCiudad.situar(x)
             if (p == null) {
                 if (campo === buscador) avisarCerca(Texto(R.string.no_situar))
-                else estadoViaje = Estado.Aviso(Texto(R.string.no_situar))
+                else avisoTrayecto(Texto(R.string.no_situar))
                 return@launch
             }
             campo.punto = p
@@ -329,24 +451,142 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
     fun salidaDesdeUbicacion(r: ResUbicacion, nombre: String) {
         when (r) {
             is ResUbicacion.Ok -> if (!Geo.enEspana(r.p)) {
-                salida.texto = ""; estadoViaje = Estado.Aviso(Texto(R.string.fuera_espana_corto))
+                salida.texto = ""; avisoTrayecto(Texto(R.string.fuera_espana_corto))
             } else {
                 salida.texto = nombre; salida.nombre = nombre; salida.punto = r.p
             }
             else -> {
-                salida.texto = ""; estadoViaje = Estado.Aviso(textoUbicacion(r))
+                salida.texto = ""; avisoTrayecto(textoUbicacion(r))
             }
         }
     }
 
     /** Viaje abierto desde un enlace: rellena salida y destino y planifica */
-    fun viajeDesdeEnlace(o: Punto, nombreO: String, d: Punto, nombreD: String) {
-        pestana = Pestana.VIAJE
+    fun viajeDesdeEnlace(o: Punto, nombreO: String, d: Punto, nombreD: String, calculadora: Boolean = false) {
+        pestana = if (calculadora) Pestana.CALCULAR else Pestana.VIAJE
+        ajustesAbiertos = false
         salida.texto = nombreO.ifBlank { "%.4f, %.4f".format(java.util.Locale.US, o.lat, o.lng) }
         salida.nombre = salida.texto; salida.punto = o
         destino.texto = nombreD.ifBlank { "%.4f, %.4f".format(java.util.Locale.US, d.lat, d.lng) }
         destino.nombre = destino.texto; destino.punto = d
-        planificar()
+        if (calculadora) {
+            modoCalculo = ModoCalculo.RUTA; calcular()
+        } else planificar()
+    }
+
+    private fun avisoTrayecto(t: Texto) {
+        if (pestana == Pestana.CALCULAR) estadoCalculo = Estado.Aviso(t) else estadoViaje = Estado.Aviso(t)
+    }
+
+    /** Salida y destino: lo elegido en la lista o, si no, la primera sugerencia */
+    private suspend fun lugares(error: (Texto) -> Unit): Pair<Punto, Punto>? {
+        val o = salida.punto ?: CartoCiudad.primera(salida.texto)?.also { (p, l) ->
+            salida.punto = p; salida.nombre = l.nombreCorto
+        }?.first
+        if (o == null) {
+            campoConError = "o"; error(Texto(R.string.err_salida)); return null
+        }
+        val d = destino.punto ?: CartoCiudad.primera(destino.texto)?.also { (p, l) ->
+            destino.punto = p; destino.nombre = l.nombreCorto
+        }?.first
+        if (d == null) {
+            campoConError = "d"; error(Texto(R.string.err_destino)); return null
+        }
+        return o to d
+    }
+
+    fun calcular() {
+        cerrarSugerencias()
+        val cons = Ministerio.num(consumo)
+        if (cons == null || cons < 2 || cons > 40) {
+            campoConError = "cons"; estadoCalculo = Estado.Aviso(Texto(R.string.err_consumo)); return
+        }
+        val manual = precioManual.trim().takeIf { it.isNotEmpty() }?.let { Ministerio.num(it) ?: -1.0 }
+        if (manual != null && (manual < 0.3 || manual > 5)) {
+            campoConError = "precio"; estadoCalculo = Estado.Aviso(Texto(R.string.err_precio)); return
+        }
+        campoConError = null
+        ajustes.consumo = consumo.trim()
+        val c = combustibleViaje
+        val ida = idaYVuelta
+        val n = personas
+        trabajoCalculo?.cancel()
+
+        if (modoCalculo == ModoCalculo.KM) {
+            val km = Ministerio.num(kmManual)
+            if (km == null || km <= 0 || km > 5000) {
+                campoConError = "km"; estadoCalculo = Estado.Aviso(Texto(R.string.err_km)); return
+            }
+            val ultimo = ajustes.ultimoPrecio?.takeIf { it.first == c }?.second
+            val precio = manual ?: ultimo
+            if (precio == null) {
+                campoConError = "precio"; estadoCalculo = Estado.Aviso(Texto(R.string.err_precio_km)); return
+            }
+            rutaCalculo = null
+            estadoCalculo = Estado.Listo(
+                CalculoViaje(
+                    "", "", km, null, ida, n, c, cons, precio,
+                    if (manual != null) FuentePrecio.MANUAL else FuentePrecio.ULTIMO,
+                    es.dashcams.gasolineras.logica.Calculadora.calcular(km, cons, precio, ida, n),
+                )
+            )
+            return
+        }
+
+        estadoCalculo = Estado.Cargando(Texto(R.string.cargando_lugares))
+        trabajoCalculo = viewModelScope.launch {
+            val (o, d) = lugares { estadoCalculo = Estado.Aviso(it) } ?: return@launch
+            estadoCalculo = Estado.Cargando(Texto(R.string.calculando_ruta))
+            val ruta = try {
+                Osrm.ruta(o, d)
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                estadoCalculo = Estado.Aviso(Texto(R.string.err_ruta, error = true)); return@launch
+            }
+            val pts = ruta.puntos
+            val acc = withContext(Dispatchers.Default) { Planificador.acumulada(pts) }
+            val total = acc.lastOrNull()?.takeIf { it > 0 } ?: ruta.km
+            rutaCalculo = RutaMapa(pts, o, d, emptyList()); encuadre++
+            val nO = salida.nombre.ifBlank { salida.texto }
+            val nD = destino.nombre.ifBlank { destino.texto }
+            fun listo(precio: Double, fuente: FuentePrecio, min: Double? = null, nGas: Int = 0, fecha: String = "") {
+                estadoCalculo = Estado.Listo(
+                    CalculoViaje(
+                        nO, nD, total, ruta.segundos, ida, n, c, cons, precio, fuente,
+                        es.dashcams.gasolineras.logica.Calculadora.calcular(total, cons, precio, ida, n),
+                        min, min?.let { es.dashcams.gasolineras.logica.Calculadora.calcular(total, cons, it, ida, n) },
+                        nGas, fecha,
+                    )
+                )
+            }
+            if (manual != null) {
+                listo(manual, FuentePrecio.MANUAL); return@launch
+            }
+            estadoCalculo = Estado.Cargando(Texto(R.string.leyendo_precios))
+            val provs = Ministerio.provinciasValidas(enParalelo(Planificador.muestras(pts, acc), 6) { CartoCiudad.provincia(it) })
+            val listas = try {
+                if (provs.isEmpty()) emptyList() else enParalelo(provs, 4) { Ministerio.estaciones(it, c) }
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                emptyList()
+            }
+            val junto = withContext(Dispatchers.Default) {
+                Planificador.juntoARuta(pts, acc, listas.flatMap { it.estaciones }, 2.0)
+            }
+            val pr = es.dashcams.gasolineras.logica.Calculadora.precios(junto)
+            if (pr != null) {
+                ajustes.ultimoPrecio = c to pr.first
+                listo(pr.first, FuentePrecio.RUTA, pr.second, junto.size, Formato.masReciente(listas.map { it.fecha }))
+                return@launch
+            }
+            // Sin precios de la ruta: el último visto de ese combustible, si lo hay
+            val ultimo = ajustes.ultimoPrecio?.takeIf { it.first == c }?.second
+            if (ultimo != null) listo(ultimo, FuentePrecio.ULTIMO)
+            else {
+                campoConError = "precio"
+                estadoCalculo = Estado.Aviso(Texto(if (listas.isEmpty()) R.string.err_ministerio_precio else R.string.err_precio_km, error = listas.isEmpty()))
+            }
+        }
     }
 
     fun planificar() {
@@ -361,24 +601,14 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
         }
         campoConError = null
         ajustes.consumo = consumo.trim(); ajustes.deposito = deposito.trim()
+        ajustes.reserva = reserva; ajustes.desvioKm = desvio
         val c = combustibleViaje
         val coche = Coche(cons, dep, nivel, reserva)
         val desv = desvio
         trabajoViaje?.cancel()
         estadoViaje = Estado.Cargando(Texto(R.string.cargando_lugares))
         trabajoViaje = viewModelScope.launch {
-            val o = salida.punto ?: CartoCiudad.primera(salida.texto)?.also { (p, l) ->
-                salida.punto = p; salida.nombre = l.nombreCorto
-            }?.first
-            if (o == null) {
-                campoConError = "o"; estadoViaje = Estado.Aviso(Texto(R.string.err_salida)); return@launch
-            }
-            val d = destino.punto ?: CartoCiudad.primera(destino.texto)?.also { (p, l) ->
-                destino.punto = p; destino.nombre = l.nombreCorto
-            }?.first
-            if (d == null) {
-                campoConError = "d"; estadoViaje = Estado.Aviso(Texto(R.string.err_destino)); return@launch
-            }
+            val (o, d) = lugares { estadoViaje = Estado.Aviso(it) } ?: return@launch
             estadoViaje = Estado.Cargando(Texto(R.string.calculando_ruta))
             val ruta = try {
                 Osrm.ruta(o, d)
@@ -426,6 +656,7 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
                 desvioKm = desv, consumo = cons,
             )
             seleccion = null
+            ajustes.ultimoPrecio = c to v.media
             rutaMapa = RutaMapa(pts, o, d, plan.paradas.map { it.j })
             estadoViaje = Estado.Listo(v)
             encuadre++

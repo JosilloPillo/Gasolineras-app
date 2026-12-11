@@ -12,8 +12,8 @@ android {
         applicationId = "es.dashcams.gasolineras"
         minSdk = 26
         targetSdk = 36 // Android 16: lo exige Google Play
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
     }
 
     signingConfigs {
@@ -79,6 +79,8 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
+    // Iconos de la botonera (gasolinera, ruta, calculadora). R8 quita los que no se usan en la versión de Play
+    implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
 

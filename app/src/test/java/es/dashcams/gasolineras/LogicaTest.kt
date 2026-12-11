@@ -187,6 +187,24 @@ class LogicaTest {
         assertTrue(m.size in 6..8)
     }
 
+    // ---------- calculadora ----------
+
+    @Test
+    fun calculadora() {
+        val g = es.dashcams.gasolineras.logica.Calculadora.calcular(356.0, 5.8, 1.5, idaYVuelta = true, personas = 3)
+        assertEquals(712.0, g.km, 1e-9)
+        assertEquals(712 * 0.058, g.litros, 1e-9)
+        assertEquals(712 * 0.058 * 1.5, g.coste, 1e-9)
+        assertEquals(g.coste / 3, g.porPersona, 1e-9)
+        assertEquals(0.058 * 1.5, g.porKm, 1e-9)
+        val solo = es.dashcams.gasolineras.logica.Calculadora.calcular(100.0, 6.0, 1.4, idaYVuelta = false, personas = 0)
+        assertEquals(8.4, solo.coste, 1e-9)
+        assertEquals(8.4, solo.porPersona, 1e-9) // nunca divide entre 0
+        val pr = es.dashcams.gasolineras.logica.Calculadora.precios(listOf(junto("a", 1.0, 1.5), junto("b", 2.0, 1.3)))!!
+        assertEquals(1.4, pr.first, 1e-9); assertEquals(1.3, pr.second, 1e-9)
+        assertNull(es.dashcams.gasolineras.logica.Calculadora.precios(emptyList()))
+    }
+
     // ---------- exportar ----------
 
     @Test

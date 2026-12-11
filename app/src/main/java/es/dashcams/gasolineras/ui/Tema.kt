@@ -62,8 +62,7 @@ private val tipos = Typography().let { t ->
 }
 
 @Composable
-fun TemaGasolineras(contenido: @Composable () -> Unit) {
-    val oscuro = isSystemInDarkTheme()
+fun TemaGasolineras(oscuro: Boolean = isSystemInDarkTheme(), contenido: @Composable () -> Unit) {
     val sup = if (oscuro) Superficies(Color(0xFF161D24), Color(0xFF1F2932), Color(0xFFE6EBEF), Color(0xFF9AA6B0), Color(0xFF33404B))
     else Superficies(Color(0xFFE8ECEF), Color(0xFFF7F9FA), Color(0xFF1D2730), Color(0xFF5B6670), Color(0xFFD5DBE0))
     val colores = if (oscuro) darkColorScheme(

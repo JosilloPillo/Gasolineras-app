@@ -2,7 +2,7 @@ package es.dashcams.gasolineras.datos
 
 import android.content.Context
 
-/** Lo único que se guarda, y solo en el móvil: los datos del coche y la última búsqueda de «Cerca de mí» */
+/** Lo único que se guarda, y solo en el móvil: tus coches, tus preferencias y la última búsqueda de «Cerca de mí» */
 class Ajustes(ctx: Context) {
     private val p = ctx.getSharedPreferences("ajustes", Context.MODE_PRIVATE)
 
@@ -30,7 +30,38 @@ class Ajustes(ctx: Context) {
         get() = p.getBoolean("sat", false)
         set(v) = p.edit().putBoolean("sat", v).apply()
 
+    /** Fracción del depósito con la que quieres llegar (0,1 · 0,25 · 0,5) */
+    var reserva: Double
+        get() = p.getFloat("res", 0.25f).toDouble().takeIf { it in RESERVAS } ?: 0.25
+        set(v) = p.edit().putFloat("res", v.toFloat()).apply()
+
+    var desvioKm: Int
+        get() = p.getInt("desv", 2).takeIf { it in DESVIOS } ?: 2
+        set(v) = p.edit().putInt("desv", v).apply()
+
+    var tema: Tema
+        get() = Tema.entries.firstOrNull { it.name == p.getString("tema", null) } ?: Tema.SISTEMA
+        set(v) = p.edit().putString("tema", v.name).apply()
+
+    /** Último precio medio visto (para la calculadora por kilómetros) */
+    var ultimoPrecio: Pair<Combustible, Double>?
+        get() {
+            val c = Combustible.deClave(p.getString("up_c", null)) ?: return null
+            val v = p.getFloat("up_v", 0f).toDouble().takeIf { it > 0 } ?: return null
+            return c to v
+        }
+        set(v) {
+            if (v == null) p.edit().remove("up_c").remove("up_v").apply()
+            else p.edit().putString("up_c", v.first.clave).putFloat("up_v", v.second.toFloat()).apply()
+        }
+
+    fun borrarTodo() = p.edit().clear().apply()
+
+    enum class Tema { SISTEMA, CLARO, OSCURO }
+
     companion object {
         val RADIOS = listOf(3, 5, 10, 25, 50)
+        val RESERVAS = listOf(0.1, 0.25, 0.5)
+        val DESVIOS = listOf(1, 2, 5)
     }
 }

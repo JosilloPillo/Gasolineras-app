@@ -91,9 +91,11 @@ interface Acciones {
     fun abrir(url: String)
     fun compartirTexto(texto: String)
     fun compartirGpx(nombreArchivo: String, gpx: String)
+    /** Idioma de la app en los ajustes de Android (13 o superior) */
+    fun abrirIdioma()
 }
 
-private enum class DestinoUbicacion { CERCA, SALIDA }
+internal enum class DestinoUbicacion { CERCA, SALIDA }
 
 @Composable
 fun Pantalla(vm: GasViewModel, acc: Acciones) {
@@ -103,7 +105,6 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
     val hoja = rememberBottomSheetScaffoldState()
     val lista = rememberLazyListState()
     val foco = LocalFocusManager.current
-    var acerca by remember { mutableStateOf(false) }
 
     // ---------- ubicación ----------
     var destinoUbic by remember { mutableStateOf(DestinoUbicacion.CERCA) }
@@ -143,7 +144,7 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
             seleccion = vm.seleccion,
         )
     } else {
-        val rm = vm.rutaMapa
+        val rm = if (vm.pestana == Pestana.CALCULAR) vm.rutaCalculo else vm.rutaMapa
         ContenidoMapa(
             ruta = rm?.puntos.orEmpty(),
             salida = rm?.o,
@@ -167,11 +168,18 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
     }
 
     // La hoja desplegada del todo se queda por debajo de la barra de estado
-    val estadoActual: Estado<*> = if (vm.pestana == Pestana.CERCA) vm.estadoCerca else vm.estadoViaje
+    val estadoActual: Estado<*> = when (vm.pestana) {
+        Pestana.CERCA -> vm.estadoCerca
+        Pestana.VIAJE -> vm.estadoViaje
+        Pestana.CALCULAR -> vm.estadoCalculo
+    }
     LaunchedEffect(estadoActual) {
         if (estadoActual !is Estado.Inicio) runCatching { lista.animateScrollToItem(1) }
     }
 
+    androidx.activity.compose.BackHandler(enabled = vm.ajustesAbiertos) { vm.ajustesAbiertos = false }
+
+    Box(Modifier.fillMaxSize()) {
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
@@ -187,7 +195,7 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
             sheetContentColor = sup.texto,
             sheetShadowElevation = 8.dp,
             sheetDragHandle = { BottomSheetDefaults.DragHandle(color = sup.suave.copy(alpha = 0.5f)) },
-            topBar = { Cabecera(onInfo = { acerca = true }) },
+            topBar = { Cabecera() },
             sheetContent = {
                 LazyColumn(
                     state = lista,
@@ -195,11 +203,14 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
                         .fillMaxWidth()
                         .imePadding(),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                        start = 16.dp, end = 16.dp, bottom = 32.dp,
+                        start = 16.dp, end = 16.dp, top = 4.dp, bottom = 110.dp,
                     ),
                 ) {
-                    if (vm.pestana == Pestana.CERCA) contenidoCerca(vm, acc, vista, ::pedirUbicacion, ::expandir)
-                    else contenidoViaje(vm, acc, ::pedirUbicacion, ::expandir)
+                    when (vm.pestana) {
+                        Pestana.CERCA -> contenidoCerca(vm, acc, vista, ::pedirUbicacion, ::expandir)
+                        Pestana.VIAJE -> contenidoViaje(vm, acc, ::pedirUbicacion, ::expandir)
+                        Pestana.CALCULAR -> contenidoCalculadora(vm, { pedirUbicacion(DestinoUbicacion.SALIDA) }, ::expandir)
+                    }
                     item(key = "pie") { Spacer(Modifier.navigationBarsPadding()) }
                 }
             },
@@ -254,7 +265,7 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
                     // Atribución (obligatoria)
                     Text(
                         (if (vm.satelite) "PNOA © IGN · Precios © MITECO" else "Mapa © IGN · Precios © MITECO") +
-                            if (vm.pestana == Pestana.VIAJE && vm.rutaMapa != null) " · Ruta © OpenStreetMap" else "",
+                            if (contenido.ruta.isNotEmpty()) " · Ruta © OpenStreetMap" else "",
                         fontSize = 10.sp,
                         color = Color(0xFF1D2730),
                         modifier = Modifier
@@ -268,11 +279,20 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
         }
     }
 
-    if (acerca) DialogoAcerca(onCerrar = { acerca = false }, onAbrir = acc::abrir)
+    if (vm.ajustesAbiertos) PantallaAjustes(vm, acc)
+    BarraHerramientas(
+        vm,
+        Modifier
+            .align(Alignment.BottomCenter)
+            .navigationBarsPadding()
+            .padding(bottom = 10.dp),
+    )
+    }
+    vm.editandoCoche?.let { EditorCoche(it, onGuardar = vm::guardarCoche, onCancelar = { vm.editandoCoche = null }) }
 }
 
 @Composable
-private fun Cabecera(onInfo: () -> Unit) {
+private fun Cabecera() {
     Row(
         Modifier
             .fillMaxWidth()
@@ -293,46 +313,11 @@ private fun Cabecera(onInfo: () -> Unit) {
             color = Color.White,
             modifier = Modifier.weight(1f),
         )
-        IconButton(onClick = onInfo) {
-            Icon(Icons.Filled.Info, contentDescription = stringResource(R.string.acerca), tint = Color.White)
-        }
-    }
-}
-
-/** Selector de pestañas «Cerca de mí» / «Planificar un viaje» */
-@Composable
-private fun Pestanas(vm: GasViewModel) {
-    val sup = LocalSuperficies.current
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(sup.tarjeta)
-            .border(1.dp, sup.borde, RoundedCornerShape(12.dp))
-            .padding(4.dp)
-    ) {
-        listOf(Pestana.CERCA to R.string.tab_cerca, Pestana.VIAJE to R.string.tab_viaje).forEach { (p, id) ->
-            val on = vm.pestana == p
-            Text(
-                stringResource(id),
-                style = MaterialTheme.typography.titleSmall,
-                textAlign = TextAlign.Center,
-                color = if (on) Marca.TextoSobreAmarillo else sup.texto,
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(if (on) Marca.Amarillo else Color.Transparent)
-                    .clickable {
-                        vm.pestana = p; vm.seleccion = null; vm.cerrarSugerencias()
-                    }
-                    .padding(vertical = 10.dp),
-            )
-        }
     }
 }
 
 @Composable
-private fun Nota(texto: String) {
+internal fun Nota(texto: String) {
     Text(
         texto, style = MaterialTheme.typography.bodySmall, color = LocalSuperficies.current.suave,
         modifier = Modifier.padding(top = 10.dp),
@@ -352,8 +337,7 @@ private fun LazyListScope.contenidoCerca(
 ) {
     item(key = "cabecera-cerca") {
         Column {
-            Pestanas(vm)
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Selector(
                     stringResource(R.string.combustible), vm.combustible, Combustible.entries,
@@ -574,8 +558,7 @@ private fun LazyListScope.contenidoViaje(
     item(key = "cabecera-viaje") {
         val foco = LocalFocusManager.current
         Column {
-            Pestanas(vm)
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(4.dp))
             CampoLugarUi(
                 etiqueta = stringResource(R.string.salida),
                 campo = vm.salida,
@@ -601,6 +584,8 @@ private fun LazyListScope.contenidoViaje(
                 onFoco = expandir,
             )
             Spacer(Modifier.height(12.dp))
+            SelectorCoche(vm)
+            Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Selector(
                     stringResource(R.string.combustible), vm.combustibleViaje, Combustible.deViaje,
@@ -671,7 +656,7 @@ private fun nombreNivel(x: Double): Int = when (x) {
 }
 
 @Composable
-private fun horasTexto(segundos: Double): String {
+internal fun horasTexto(segundos: Double): String {
     val (h, m) = Formato.horasMin(segundos)
     return if (h > 0) stringResource(R.string.h_min, h, m.toString().padStart(2, '0')) else stringResource(R.string.min, m)
 }
@@ -813,29 +798,3 @@ private fun TarjetaParada(vm: GasViewModel, v: Viaje, p: Parada, i: Int, acc: Ac
     }
 }
 
-// =====================================================================================
-
-@Composable
-private fun DialogoAcerca(onCerrar: () -> Unit, onAbrir: (String) -> Unit) {
-    AlertDialog(
-        onDismissRequest = onCerrar,
-        title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge) },
-        text = {
-            Column {
-                Text(stringResource(R.string.acerca_texto), style = MaterialTheme.typography.bodyMedium)
-                Spacer(Modifier.height(10.dp))
-                Text(stringResource(R.string.acerca_privacidad), style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    stringResource(R.string.version, BuildConfig.VERSION_NAME) + " · dashcams.es",
-                    style = MaterialTheme.typography.labelSmall, color = LocalSuperficies.current.suave,
-                )
-            }
-        },
-        confirmButton = { TextButton(onClick = onCerrar) { Text(stringResource(R.string.cerrar)) } },
-        dismissButton = {
-            TextButton(onClick = { onAbrir("https://dashcams.es/privacidad") }) { Text(stringResource(R.string.politica_privacidad)) }
-        },
-        containerColor = LocalSuperficies.current.tarjeta,
-    )
-}
