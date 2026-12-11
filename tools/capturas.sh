@@ -56,6 +56,22 @@ abrir 'https://dashcams.es/gasolineras-baratas?modo=ajustes'
 foto 12-ajustes 6
 adb shell input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*20/100)) 400; foto 13-ajustes-mas 3
 
+# 3d. Ficha de la gasolinera más barata, repostajes y puntos de recarga
+abrir 'https://dashcams.es/gasolineras-baratas?lat=40.4168&lng=-3.7038&c=g95&km=5&ficha=primera'
+foto 14-ficha 30
+adb shell input keyevent KEYCODE_BACK; sleep 2
+abrir 'https://dashcams.es/gasolineras-baratas?demo_rep=1&modo=repostajes'
+foto 15-repostajes 6
+adb shell input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*25/100)) 400; foto 16-repostajes-lista 3
+adb shell input keyevent KEYCODE_BACK; sleep 2
+abrir 'https://dashcams.es/gasolineras-baratas?lat=40.4168&lng=-3.7038&c=elec&km=3'
+foto 17-recarga 35
+subir; foto 18-recarga-lista 4
+bajar; sleep 2
+abrir 'https://dashcams.es/gasolineras-baratas?lat=40.4168&lng=-3.7038&c=g95&km=5'
+sleep 25; subir; adb shell input swipe $((W/2)) $((H*55/100)) $((W/2)) $((H*35/100)) 400; foto 19-filtros 3
+bajar; sleep 2
+
 # 4. Modo oscuro y satélite no se tocan por botones: modo oscuro del sistema
 adb shell cmd uimode night yes
 abrir 'https://dashcams.es/gasolineras-baratas?lat=41.3874&lng=2.1686&c=gA&km=3'

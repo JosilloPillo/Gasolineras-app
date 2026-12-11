@@ -52,6 +52,25 @@ class MainActivity : ComponentActivity(), Acciones {
                 )
             )
         }
+        // Solo en la versión de pruebas: repostajes de ejemplo para las capturas
+        if (es.dashcams.gasolineras.BuildConfig.DEBUG && u.getQueryParameter("demo_rep") == "1" && vm.repostajes.isEmpty()) {
+            vm.cocheActivo?.let { v ->
+                val dia = 24 * 3600 * 1000L
+                val hoy = System.currentTimeMillis()
+                listOf(
+                    Triple(80, 42.0 to 61.3, 41200.0), Triple(62, 38.5 to 57.4, 41850.0), Triple(45, 40.2 to 59.0, 42510.0),
+                    Triple(30, 18.0 to 26.6, 42800.0), Triple(16, 31.0 to 45.6, 43190.0), Triple(3, 39.0 to 55.8, 43800.0),
+                ).forEachIndexed { i, (d, le, km) ->
+                    vm.guardarRepostaje(
+                        es.dashcams.gasolineras.datos.Repostaje(
+                            vehiculo = v.id, fecha = hoy - d * dia, litros = le.first, euros = le.second, km = km,
+                            lleno = i != 3, gasolinera = if (i % 2 == 0) "Ballenoil, Madrid" else "Repsol, Getafe",
+                        )
+                    )
+                }
+            }
+        }
+        if (u.getQueryParameter("ficha") == "primera") vm.abrirPrimeraFicha = true
         // ?evitar=peajes,autopistas,ferris
         u.getQueryParameter("evitar")?.let { t ->
             val pedido = t.split(',').mapNotNull { n ->
@@ -66,6 +85,7 @@ class MainActivity : ComponentActivity(), Acciones {
         }
         when (u.getQueryParameter("modo")) {
             "ajustes" -> { vm.ajustesAbiertos = true; return }
+            "repostajes" -> { vm.repostajesAbiertos = true; return }
             "calculadora" -> {
                 vm.pestana = Pestana.CALCULAR; vm.ajustesAbiertos = false
                 u.getQueryParameter("personas")?.toIntOrNull()?.takeIf { it in 1..9 }?.let { vm.personas = it }

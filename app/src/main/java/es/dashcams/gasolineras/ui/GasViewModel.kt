@@ -245,6 +245,9 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
     var estadoRecarga by mutableStateOf<Estado<List<PuntoRecarga>>>(Estado.Inicio)
         private set
 
+    /** Abre la ficha de la más barata al terminar la búsqueda (enlaces) */
+    var abrirPrimeraFicha = false
+
     var fichaAbierta by mutableStateOf<Estacion?>(null)
         private set
     var estadoFicha by mutableStateOf<Estado<Ficha>>(Estado.Inicio)
@@ -662,6 +665,10 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
             res.media?.let { ajustes.ultimoPrecio = c to it }
             encuadre++
             actualizarFondo()
+            if (abrirPrimeraFicha) {
+                abrirPrimeraFicha = false
+                res.mejor?.let { abrirFicha(it.e) }
+            }
         }
     }
 
