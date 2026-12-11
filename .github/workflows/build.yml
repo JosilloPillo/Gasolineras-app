@@ -21,6 +21,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Comprobar que el servidor de rutas acepta evitar peajes, autopistas y ferris
+        continue-on-error: true
+        run: |
+          for ex in "" toll motorway ferry; do
+            r=$(curl -s --max-time 30 "https://router.project-osrm.org/route/v1/driving/-3.70380,40.41680;-0.37630,39.46990?overview=false${ex:+&exclude=$ex}")
+            echo "exclude=${ex:-nada}: $(echo "$r" | python3 -c 'import json,sys;j=json.load(sys.stdin);print(j.get("code"),round(j["routes"][0]["distance"]/1000) if j.get("routes") else j.get("message"))')"
+          done
+
       - name: Probar la lógica (precios, distancias y planificador)
         run: |
           set -o pipefail
