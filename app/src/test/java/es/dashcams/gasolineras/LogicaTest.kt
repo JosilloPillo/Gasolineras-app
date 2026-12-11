@@ -205,6 +205,65 @@ class LogicaTest {
         assertNull(es.dashcams.gasolineras.logica.Calculadora.precios(emptyList()))
     }
 
+    // ---------- horarios, marcas, consumo real y tendencia ----------
+
+    @Test
+    fun horarios() {
+        val H = es.dashcams.gasolineras.logica.Horario
+        assertEquals(true, H.abierta("L-D: 24H", 3, 100))
+        val h = "L-V: 06:00-22:00; S: 08:00-14:00"
+        assertEquals(true, H.abierta(h, 0, 7 * 60))
+        assertEquals(false, H.abierta(h, 0, 23 * 60))
+        assertEquals(false, H.abierta(h, 5, 15 * 60))
+        assertEquals(true, H.abierta(h, 5, 9 * 60))
+        assertEquals(false, H.abierta(h, 6, 10 * 60))
+        val partido = "L-D: 07:00-14:00 y 16:00-21:00"
+        assertEquals(false, H.abierta(partido, 2, 15 * 60))
+        assertEquals(true, H.abierta(partido, 2, 17 * 60))
+        val noche = "L-D: 22:00-06:00"
+        assertEquals(true, H.abierta(noche, 1, 23 * 60))
+        assertEquals(true, H.abierta(noche, 2, 3 * 60))
+        assertEquals(false, H.abierta(noche, 2, 12 * 60))
+        assertEquals(true, H.abierta("L-V: 07:00-15:00; S-D: 09:00-13:00", 6, 10 * 60))
+        assertNull(H.abierta("Consultar", 0, 600))
+        assertNull(H.abierta("", 0, 600))
+    }
+
+    @Test
+    fun marcas() {
+        val M = es.dashcams.gasolineras.logica.Marcas
+        assertTrue(M.esLowCost("BALLENOIL"))
+        assertTrue(M.esLowCost("Plenoil"))
+        assertFalse(M.esLowCost("REPSOL"))
+        assertEquals("REPSOL", M.de("REPSOL BUTANO"))
+        assertEquals("BP", M.de("bp"))
+    }
+
+    @Test
+    fun consumoReal() {
+        fun r(km: Double, l: Double, lleno: Boolean) = es.dashcams.gasolineras.datos.Repostaje(vehiculo = "v", fecha = 0, litros = l, euros = l * 1.5, km = km, lleno = lleno)
+        val rs = listOf(r(1000.0, 40.0, true), r(1500.0, 30.0, true), r(2000.0, 10.0, false), r(2300.0, 12.0, true))
+        assertEquals(52.0 / 1300 * 100, es.dashcams.gasolineras.logica.Consumo.real(rs)!!, 1e-9)
+        assertNull(es.dashcams.gasolineras.logica.Consumo.real(listOf(r(1000.0, 40.0, true))))
+        val res = es.dashcams.gasolineras.logica.Consumo.resumen(rs)
+        assertEquals(92.0, res.totalLitros, 1e-9)
+        assertEquals(1.5, res.precioMedio!!, 1e-9)
+        assertEquals((30 + 10 + 12) * 1.5 / 1300, res.eurosKm!!, 1e-9)
+    }
+
+    @Test
+    fun tendencia() {
+        val T = es.dashcams.gasolineras.logica.Tendencia
+        assertEquals(-3.0, T.semana(listOf(20261204 to 1.50, 20261211 to 1.47), 20261211)!!, 1e-9)
+        assertNull(T.semana(listOf(20261210 to 1.50, 20261211 to 1.47), 20261211))
+        // Cuatro semanas en las que el lunes siempre es 2 céntimos más barato
+        val serie = (0 until 28).map { i ->
+            val d = java.time.LocalDate.of(2026, 11, 2).plusDays(i.toLong()) // 2/11/2026 es lunes
+            (d.year * 10000 + d.monthValue * 100 + d.dayOfMonth) to (if (d.dayOfWeek.value == 1) 1.48 else 1.50)
+        }
+        assertEquals(0, T.diaMasBarato(serie))
+    }
+
     // ---------- exportar ----------
 
     @Test

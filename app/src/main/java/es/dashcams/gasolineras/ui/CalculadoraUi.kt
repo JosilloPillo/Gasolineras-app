@@ -111,7 +111,7 @@ internal fun LazyListScope.contenidoCalculadora(
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Selector(
-                    stringResource(R.string.combustible), vm.combustibleViaje, Combustible.deViaje,
+                    stringResource(R.string.combustible), vm.combustibleViaje, Combustible.deVehiculo,
                     texto = { stringResource(it.nombre) }, onElegir = vm::elegirCombustibleViaje, modifier = Modifier.weight(1f),
                 )
                 CampoTexto(

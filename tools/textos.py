@@ -36,6 +36,8 @@ T = {
     "c_glp": ("GLP (autogás)", "GLP (autogàs)", "GLP (autogasa)", "GLP (autogás)"),
     "c_gnc": ("Gas natural (GNC)", "Gas natural (GNC)", "Gas naturala (GNC)", "Gas natural (GNC)"),
     "c_ad": ("AdBlue", "AdBlue", "AdBlue", "AdBlue"),
+    "c_elec": ("Eléctrico (puntos de recarga)", "Elèctric (punts de recàrrega)", "Elektrikoa (karga-puntuak)", "Eléctrico (puntos de recarga)"),
+    "cf_elec": ("puntos de recarga", "punts de recàrrega", "karga-puntu", "puntos de recarga"),
     "cf_g95": ("gasolina 95", "gasolina 95", "gasolina 95", "gasolina 95"),
     "cf_ga": ("diésel", "dièsel", "diesel", "diésel"),
     "cf_g98": ("gasolina 98", "gasolina 98", "gasolina 98", "gasolina 98"),

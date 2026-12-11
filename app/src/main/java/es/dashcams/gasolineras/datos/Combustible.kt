@@ -21,13 +21,24 @@ enum class Combustible(
     G95_PREMIUM("g95p", 20, R.string.c_g95p, R.string.cf_g95p),
     GLP("glp", 17, R.string.c_glp, R.string.cf_glp),
     GNC("gnc", 18, R.string.c_gnc, R.string.cf_gnc, enViaje = false),
-    ADBLUE("ad", 26, R.string.c_ad, R.string.cf_ad, enViaje = false);
+    ADBLUE("ad", 26, R.string.c_ad, R.string.cf_ad, enViaje = false),
 
-    /** El gas natural se vende por kilos */
-    val unidad: String get() = if (this == GNC) "€/kg" else "€/l"
+    /** Coches eléctricos: puntos de recarga (OpenStreetMap), sin precios oficiales */
+    ELECTRICO("elec", -1, R.string.c_elec, R.string.cf_elec, enViaje = false);
+
+    /** El gas natural se vende por kilos y la electricidad por kWh */
+    val unidad: String get() = when (this) {
+        GNC -> "€/kg"
+        ELECTRICO -> "€/kWh"
+        else -> "€/l"
+    }
+
+    val esElectrico: Boolean get() = this == ELECTRICO
 
     companion object {
         fun deClave(c: String?): Combustible? = entries.firstOrNull { it.clave == c }
         val deViaje: List<Combustible> get() = entries.filter { it.enViaje }
+        /** Los que puede llevar un vehículo guardado (y la calculadora) */
+        val deVehiculo: List<Combustible> get() = deViaje + ELECTRICO
     }
 }

@@ -299,7 +299,7 @@ fun EditorCoche(inicial: CocheGuardado, onGuardar: (CocheGuardado) -> Unit, onCa
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     CampoTexto(stringResource(R.string.coche_anio), anio, { t -> anio = t.filter { it.isDigit() }.take(4) }, Modifier.weight(1f), teclado = KeyboardType.Number, placeholder = "2019")
                     Selector(
-                        stringResource(R.string.combustible), combustible, Combustible.deViaje,
+                        stringResource(R.string.combustible), combustible, Combustible.deVehiculo,
                         texto = { stringResource(it.nombre) }, onElegir = { combustible = it }, modifier = Modifier.weight(1.3f),
                     )
                 }

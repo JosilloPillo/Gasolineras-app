@@ -43,7 +43,7 @@ class Garaje(ctx: Context) {
                     marca = o.optString("marca"),
                     modelo = o.optString("modelo"),
                     anio = o.optString("anio"),
-                    combustible = Combustible.deClave(o.optString("c"))?.takeIf { it.enViaje } ?: Combustible.G95,
+                    combustible = Combustible.deClave(o.optString("c"))?.takeIf { it in Combustible.deVehiculo } ?: Combustible.G95,
                     consumo = o.optDouble("consumo", 6.5).takeIf { it in 2.0..40.0 } ?: 6.5,
                     deposito = o.optDouble("deposito", 50.0).takeIf { it in 15.0..200.0 } ?: 50.0,
                 )

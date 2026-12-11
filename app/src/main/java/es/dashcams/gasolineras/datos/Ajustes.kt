@@ -15,7 +15,7 @@ class Ajustes(ctx: Context) {
         set(v) = p.edit().putString("dep", v).apply()
 
     var combustibleViaje: Combustible
-        get() = Combustible.deClave(p.getString("cv", null))?.takeIf { it.enViaje } ?: Combustible.G95
+        get() = Combustible.deClave(p.getString("cv", null))?.takeIf { it in Combustible.deVehiculo } ?: Combustible.G95
         set(v) = p.edit().putString("cv", v.clave).apply()
 
     var combustibleCerca: Combustible

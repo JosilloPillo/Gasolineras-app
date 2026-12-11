@@ -17,6 +17,8 @@
     <string name="c_gap">Dièsel Premium</string>
     <string name="c_glp">GLP (autogàs)</string>
     <string name="c_gnc">Gas natural (GNC)</string>
+    <string name="c_elec">Elèctric (punts de recàrrega)</string>
+    <string name="cf_elec">punts de recàrrega</string>
     <string name="cf_g95">gasolina 95</string>
     <string name="cf_ga">dièsel</string>
     <string name="cf_g98">gasolina 98</string>

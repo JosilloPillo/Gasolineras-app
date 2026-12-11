@@ -21,6 +21,8 @@
     <string name="c_glp">GLP (autogás)</string>
     <string name="c_gnc">Gas natural (GNC)</string>
     <string name="c_ad" translatable="false">AdBlue</string>
+    <string name="c_elec">Eléctrico (puntos de recarga)</string>
+    <string name="cf_elec">puntos de recarga</string>
     <string name="cf_g95">gasolina 95</string>
     <string name="cf_ga">diésel</string>
     <string name="cf_g98">gasolina 98</string>

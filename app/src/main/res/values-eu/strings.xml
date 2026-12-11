@@ -17,6 +17,8 @@
     <string name="c_gap">Diesel Premium</string>
     <string name="c_glp">GLP (autogasa)</string>
     <string name="c_gnc">Gas naturala (GNC)</string>
+    <string name="c_elec">Elektrikoa (karga-puntuak)</string>
+    <string name="cf_elec">karga-puntu</string>
     <string name="cf_g95">gasolina 95</string>
     <string name="cf_ga">diesel</string>
     <string name="cf_g98">gasolina 98</string>
