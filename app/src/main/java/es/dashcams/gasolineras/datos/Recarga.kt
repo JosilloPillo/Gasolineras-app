@@ -20,19 +20,30 @@ data class PuntoRecarga(
 
 /** Puntos de recarga cercanos desde OpenStreetMap (Overpass). No hay precios oficiales. */
 object Recarga {
-    private val servidores = listOf("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+    private val servidores = listOf(
+        "https://overpass-api.de/api/interpreter",
+        "https://overpass.private.coffee/api/interpreter",
+        "https://overpass.kumi.systems/api/interpreter",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    )
+    /** Copia por zona durante 30 minutos para no repetir consultas */
+    private val cache = java.util.concurrent.ConcurrentHashMap<String, Pair<Long, List<PuntoRecarga>>>()
     private val nombres = linkedMapOf(
         "type2" to "Tipo 2", "type2_combo" to "CCS", "chademo" to "CHAdeMO", "type1" to "Tipo 1",
         "schuko" to "Schuko", "tesla_supercharger" to "Tesla", "type2_cable" to "Tipo 2 (cable)", "cee_blue" to "CEE azul",
     )
 
     suspend fun cerca(p: Punto, radioKm: Int): List<PuntoRecarga> {
+        val k = String.format(Locale.US, "%.3f,%.3f,%d", p.lat, p.lng, radioKm)
+        cache[k]?.let { if (System.currentTimeMillis() - it.first < 30 * 60_000L) return it.second }
         val q = "[out:json][timeout:25];nwr[\"amenity\"=\"charging_station\"](around:" + (radioKm * 1000) + "," +
             String.format(Locale.US, "%.5f,%.5f", p.lat, p.lng) + ");out center tags 200;"
         var ultimo: Exception? = null
         for (s in servidores) {
             try {
-                return leer(Red.get(s + "?data=" + Red.enc(q), 30_000), p)
+                val l = leer(Red.get(s + "?data=" + Red.enc(q), 25_000), p)
+                cache[k] = System.currentTimeMillis() to l
+                return l
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 ultimo = e
