@@ -85,8 +85,8 @@
     <string name="desviarse">Desviarse como mucho</string>
     <string name="n_km" translatable="false">%1$d km</string>
     <string name="planificar_paradas">Planificar paradas</string>
-    <string name="nota_viaje">Calculamos la ruta más rápida y elegimos dónde repostar para gastar lo menos posible, sin quedarte nunca por debajo de lo que pides para llegar. Los datos de tu coche se guardan solo en este móvil.</string>
-    <string name="err_consumo">Pon el consumo medio de tu coche en litros cada 100 km, por ejemplo 6,5.</string>
+    <string name="nota_viaje">Calculamos la ruta más rápida y elegimos dónde repostar para gastar lo menos posible, sin quedarte nunca por debajo de lo que pides para llegar. Los datos de tu vehículo se guardan solo en este móvil.</string>
+    <string name="err_consumo">Pon el consumo medio de tu vehículo en litros cada 100 km, por ejemplo 6,5.</string>
     <string name="err_deposito">Pon cuántos litros caben en el depósito, por ejemplo 50.</string>
     <string name="err_salida">No encontramos la salida. Escribe un pueblo, ciudad o dirección y elígelo de la lista.</string>
     <string name="err_destino">No encontramos el destino. Escribe un pueblo, ciudad o dirección y elígelo de la lista.</string>
@@ -130,26 +130,31 @@
     <string name="nav_viaje">Viaje</string>
     <string name="nav_calculadora">Calculadora</string>
     <string name="nav_ajustes">Ajustes</string>
-    <string name="coche">Coche</string>
+    <string name="coche">Vehículo</string>
     <string name="otro_coche">Otro (sin guardar)</string>
     <string name="nuevo">Nuevo</string>
-    <string name="guardar_mi_coche">Guardar mi coche</string>
-    <string name="mis_coches">Mis coches</string>
-    <string name="mis_coches_vacio">Guarda tu coche con su consumo y su depósito para no tener que escribirlos cada vez. Puedes tener varios y elegir con cuál calcular.</string>
-    <string name="anadir_coche">Añadir coche</string>
-    <string name="coche_nuevo">Coche nuevo</string>
-    <string name="coche_editar">Editar coche</string>
+    <string name="guardar_mi_coche">Guardar mi vehículo</string>
+    <string name="mis_coches">Mis vehículos</string>
+    <string name="mis_coches_vacio">Guarda tu coche, moto o furgoneta con su consumo y su depósito para no tener que escribirlos cada vez. Puedes tener varios y elegir con cuál calcular.</string>
+    <string name="anadir_coche">Añadir vehículo</string>
+    <string name="coche_nuevo">Vehículo nuevo</string>
+    <string name="coche_editar">Editar vehículo</string>
     <string name="coche_marca">Marca</string>
     <string name="coche_modelo">Modelo</string>
     <string name="coche_anio">Año</string>
     <string name="coche_nombre">Nombre (opcional)</string>
-    <string name="coche_nombre_ayuda">Por ejemplo: El de diario, La furgo</string>
+    <string name="coche_nombre_ayuda">Por ejemplo: El de diario, La furgo, La moto</string>
     <string name="coche_consumo_ayuda">El consumo medio lo ves en el ordenador de a bordo o en la ficha técnica. El real suele ser algo más alto que el oficial.</string>
     <string name="coche_consumo" translatable="false">%1$s l/100 km</string>
     <string name="coche_deposito" translatable="false">%1$s l</string>
     <string name="err_coche_nombre">Pon al menos la marca y el modelo, o un nombre.</string>
     <string name="borrar_coche_titulo">¿Borrar %1$s?</string>
     <string name="borrar_coche_texto">Se borra solo de este móvil.</string>
+    <string name="coche_tipo">Tipo</string>
+    <string name="tipo_coche">Coche</string>
+    <string name="tipo_moto">Moto</string>
+    <string name="tipo_furgoneta">Furgoneta</string>
+    <string name="tipo_camion">Camión</string>
     <string name="editar">Editar</string>
     <string name="guardar">Guardar</string>
     <string name="cancelar">Cancelar</string>
@@ -164,7 +169,7 @@
     <string name="cambiar_idioma">Cambiar el idioma de la app</string>
     <string name="ajustes_privacidad">Privacidad y datos</string>
     <string name="borrar_datos">Borrar mis datos</string>
-    <string name="borrar_datos_texto">Se borran tus coches y tus preferencias de este móvil. No se puede deshacer.</string>
+    <string name="borrar_datos_texto">Se borran tus vehículos y tus preferencias de este móvil. No se puede deshacer.</string>
     <string name="calc_titulo">¿Cuánto cuesta el trayecto?</string>
     <string name="calc_por_ruta">De un sitio a otro</string>
     <string name="calc_por_km">Por kilómetros</string>
@@ -177,7 +182,7 @@
     <string name="calc_personas">Personas</string>
     <string name="calc_ida_vuelta">Ida y vuelta</string>
     <string name="calc_boton">Calcular</string>
-    <string name="calc_nota">Calculamos la distancia por carretera y el gasto con el consumo de tu coche y el precio medio del combustible en la ruta, o con el precio que pongas.</string>
+    <string name="calc_nota">Calculamos la distancia por carretera y el gasto con el consumo de tu vehículo y el precio medio del combustible en la ruta, o con el precio que pongas.</string>
     <string name="calc_tu_trayecto">Tu trayecto</string>
     <string name="calc_ida_vuelta_km">ida y vuelta: %1$s</string>
     <string name="calc_litros">Unos %1$s litros de %2$s a %3$s %4$s</string>
@@ -209,7 +214,7 @@
     <string name="evitar_fallo">No hemos podido calcular la ruta %1$s: te enseñamos la normal.</string>
     <string name="acerca">Acerca de</string>
     <string name="acerca_texto">Las gasolineras más baratas cerca de ti y dónde repostar en un viaje, con los precios oficiales del Ministerio para la Transición Ecológica, que se actualizan cada media hora. Mapas del IGN, buscador de CartoCiudad y rutas de OSRM (OpenStreetMap). Gratis y sin anuncios. Hecha por Dashcams España.</string>
-    <string name="acerca_privacidad">Sin cuentas ni servidor propio. Para saber la provincia, CartoCiudad (IGN) recibe el punto de búsqueda y algunos puntos alrededor; el Ministerio solo recibe la provincia y el combustible; OSRM recibe la salida y el destino al planificar un viaje. Solo se guardan en el móvil los datos de tu coche.</string>
+    <string name="acerca_privacidad">Sin cuentas ni servidor propio. Para saber la provincia, CartoCiudad (IGN) recibe el punto de búsqueda y algunos puntos alrededor; el Ministerio solo recibe la provincia y el combustible; OSRM recibe la salida y el destino al planificar un viaje. Solo se guardan en el móvil tus vehículos y tus preferencias.</string>
     <string name="version">Versión %1$s</string>
     <string name="politica_privacidad">Privacidad</string>
     <string name="error_abrir">No hay ninguna app para abrir esto.</string>

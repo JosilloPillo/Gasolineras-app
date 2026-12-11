@@ -5,8 +5,11 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
 
-/** Un coche guardado por el usuario */
+enum class TipoVehiculo { COCHE, MOTO, FURGONETA, CAMION }
+
+/** Un vehículo guardado por el usuario (coche, moto, furgoneta o camión) */
 data class CocheGuardado(
+    val tipo: TipoVehiculo = TipoVehiculo.COCHE,
     val id: String = UUID.randomUUID().toString(),
     /** Nombre propio opcional («El de diario», «La furgo») */
     val nombre: String = "",
@@ -23,7 +26,7 @@ data class CocheGuardado(
     val titulo: String get() = nombre.ifBlank { listOf(marca, modelo).filter { it.isNotBlank() }.joinToString(" ") }
 }
 
-/** Mis coches: se guardan solo en el móvil */
+/** Mis vehículos: se guardan solo en el móvil */
 class Garaje(ctx: Context) {
     private val p = ctx.getSharedPreferences("garaje", Context.MODE_PRIVATE)
 
@@ -34,6 +37,7 @@ class Garaje(ctx: Context) {
             (0 until a.length()).mapNotNull { i ->
                 val o = a.optJSONObject(i) ?: return@mapNotNull null
                 CocheGuardado(
+                    tipo = TipoVehiculo.entries.firstOrNull { it.name == o.optString("tipo") } ?: TipoVehiculo.COCHE,
                     id = o.optString("id").ifBlank { UUID.randomUUID().toString() },
                     nombre = o.optString("nombre"),
                     marca = o.optString("marca"),
@@ -54,7 +58,7 @@ class Garaje(ctx: Context) {
         coches.forEach { c ->
             a.put(
                 JSONObject()
-                    .put("id", c.id).put("nombre", c.nombre).put("marca", c.marca).put("modelo", c.modelo)
+                    .put("id", c.id).put("tipo", c.tipo.name).put("nombre", c.nombre).put("marca", c.marca).put("modelo", c.modelo)
                     .put("anio", c.anio).put("c", c.combustible.clave).put("consumo", c.consumo).put("deposito", c.deposito)
             )
         }

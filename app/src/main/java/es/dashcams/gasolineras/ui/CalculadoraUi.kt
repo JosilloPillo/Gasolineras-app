@@ -37,7 +37,7 @@ import es.dashcams.gasolineras.datos.CocheGuardado
 import es.dashcams.gasolineras.datos.Combustible
 import es.dashcams.gasolineras.logica.Formato
 
-/** El coche con el que se calcula: rellena combustible, consumo y depósito */
+/** El vehículo con el que se calcula: rellena combustible, consumo y depósito */
 @Composable
 fun SelectorCoche(vm: GasViewModel) {
     if (vm.coches.isEmpty()) {

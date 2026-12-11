@@ -25,7 +25,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.AirportShuttle
 import androidx.compose.material.icons.filled.DirectionsCar
+import androidx.compose.material.icons.filled.LocalShipping
+import androidx.compose.material.icons.filled.TwoWheeler
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -238,6 +241,8 @@ private fun TarjetaCoche(c: CocheGuardado, activo: Boolean, onElegir: () -> Unit
     ) {
         Row(Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             RadioButton(selected = activo, onClick = onElegir, colors = RadioButtonDefaults.colors(selectedColor = Marca.Marino))
+            Icon(iconoVehiculo(c.tipo), contentDescription = null, tint = Marca.Marino, modifier = Modifier.size(22.dp))
+            Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(c.titulo, style = MaterialTheme.typography.titleMedium)
                 val sub = listOfNotNull(
@@ -259,6 +264,7 @@ private fun TarjetaCoche(c: CocheGuardado, activo: Boolean, onElegir: () -> Unit
 @Composable
 fun EditorCoche(inicial: CocheGuardado, onGuardar: (CocheGuardado) -> Unit, onCancelar: () -> Unit) {
     val sup = LocalSuperficies.current
+    var tipo by remember(inicial.id) { mutableStateOf(inicial.tipo) }
     var nombre by remember(inicial.id) { mutableStateOf(inicial.nombre) }
     var marca by remember(inicial.id) { mutableStateOf(inicial.marca) }
     var modelo by remember(inicial.id) { mutableStateOf(inicial.modelo) }
@@ -270,10 +276,21 @@ fun EditorCoche(inicial: CocheGuardado, onGuardar: (CocheGuardado) -> Unit, onCa
 
     AlertDialog(
         onDismissRequest = onCancelar,
-        icon = { Icon(Icons.Filled.DirectionsCar, contentDescription = null) },
+        icon = { Icon(iconoVehiculo(tipo), contentDescription = null) },
         title = { Text(stringResource(if (inicial.marca.isBlank() && inicial.modelo.isBlank() && inicial.nombre.isBlank()) R.string.coche_nuevo else R.string.coche_editar)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
+                Etiquetado(stringResource(R.string.coche_tipo)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        es.dashcams.gasolineras.datos.TipoVehiculo.entries.forEach { t ->
+                            Pildora(
+                                stringResource(nombreTipoVehiculo(t)), onClick = { tipo = t }, activa = tipo == t,
+                                icono = { Icon(iconoVehiculo(t), contentDescription = null, modifier = Modifier.size(16.dp)) },
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     CampoTexto(stringResource(R.string.coche_marca), marca, { marca = it }, Modifier.weight(1f), placeholder = "Seat")
                     CampoTexto(stringResource(R.string.coche_modelo), modelo, { modelo = it }, Modifier.weight(1f), placeholder = "León")
@@ -319,6 +336,7 @@ fun EditorCoche(inicial: CocheGuardado, onGuardar: (CocheGuardado) -> Unit, onCa
                 }
                 if (error == null) onGuardar(
                     inicial.copy(
+                        tipo = tipo,
                         nombre = nombre.trim(), marca = marca.trim(), modelo = modelo.trim(), anio = anio.trim(),
                         combustible = combustible, consumo = cons!!, deposito = dep!!,
                     )
@@ -328,4 +346,18 @@ fun EditorCoche(inicial: CocheGuardado, onGuardar: (CocheGuardado) -> Unit, onCa
         dismissButton = { TextButton(onClick = onCancelar) { Text(stringResource(R.string.cancelar)) } },
         containerColor = sup.tarjeta,
     )
+}
+
+fun iconoVehiculo(t: es.dashcams.gasolineras.datos.TipoVehiculo) = when (t) {
+    es.dashcams.gasolineras.datos.TipoVehiculo.COCHE -> Icons.Filled.DirectionsCar
+    es.dashcams.gasolineras.datos.TipoVehiculo.MOTO -> Icons.Filled.TwoWheeler
+    es.dashcams.gasolineras.datos.TipoVehiculo.FURGONETA -> Icons.Filled.AirportShuttle
+    es.dashcams.gasolineras.datos.TipoVehiculo.CAMION -> Icons.Filled.LocalShipping
+}
+
+fun nombreTipoVehiculo(t: es.dashcams.gasolineras.datos.TipoVehiculo) = when (t) {
+    es.dashcams.gasolineras.datos.TipoVehiculo.COCHE -> R.string.tipo_coche
+    es.dashcams.gasolineras.datos.TipoVehiculo.MOTO -> R.string.tipo_moto
+    es.dashcams.gasolineras.datos.TipoVehiculo.FURGONETA -> R.string.tipo_furgoneta
+    es.dashcams.gasolineras.datos.TipoVehiculo.CAMION -> R.string.tipo_camion
 }
