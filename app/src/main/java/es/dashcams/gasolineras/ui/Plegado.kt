@@ -79,7 +79,8 @@ private fun trayecto(vm: GasViewModel): String =
     stringResource(R.string.flecha, vm.salida.nombre.ifBlank { vm.salida.texto }, vm.destino.nombre.ifBlank { vm.destino.texto })
 
 @Composable
-private fun textoEvitar(e: Evitar): String? = if (e == Evitar.NADA) null else stringResource(e.enFrase)
+private fun textoEvitar(e: Set<Evitar>): String? =
+    if (e.isEmpty()) null else Evitar.entries.filter { it in e }.map { stringResource(it.enFrase) }.joinToString(" · ")
 
 @Composable
 fun PlegadoViaje(vm: GasViewModel, expandir: () -> Unit) {

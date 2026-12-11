@@ -21,15 +21,6 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Comprobar el servidor de rutas que evita peajes, autopistas y ferris
-        continue-on-error: true
-        run: |
-          for op in '{}' '{"use_tolls":0}' '{"use_highways":0}' '{"use_ferry":0}' '{"use_tolls":0,"use_highways":0}' '{"exclude_tolls":true}'; do
-            q='{"locations":[{"lat":40.4168,"lon":-3.7038},{"lat":39.4699,"lon":-0.3763}],"costing":"auto","costing_options":{"auto":'"$op"'},"units":"kilometers","directions_type":"none"}'
-            r=$(curl -s --max-time 40 -G --data-urlencode "json=$q" https://valhalla1.openstreetmap.de/route)
-            echo "valhalla $op: $(echo "$r" | python3 -c 'import json,sys;j=json.load(sys.stdin);t=j.get("trip");print(t["summary"]["length"],round(t["summary"]["time"]/60),"min",t["summary"].get("has_toll"),t["summary"].get("has_highway"),len(t["legs"][0]["shape"])) if t else print(j)')"
-          done
-
       - name: Probar la lógica (precios, distancias y planificador)
         run: |
           set -o pipefail

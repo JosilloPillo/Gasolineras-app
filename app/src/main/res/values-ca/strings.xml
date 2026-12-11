@@ -183,8 +183,7 @@
     <string name="plegado_cerca_lugar">A prop de %1$s · toca el mapa per cercar en un altre lloc</string>
     <string name="plegado_cerca_mapa">Toca el mapa per cercar en un altre lloc</string>
     <string name="plegado_llevas">portes %1$s</string>
-    <string name="evitar">Evitar</string>
-    <string name="evitar_nada">Res</string>
+    <string name="evitar">Evitar a la ruta</string>
     <string name="evitar_peajes">Peatges</string>
     <string name="evitar_autopistas">Autopistes i autovies</string>
     <string name="evitar_ferris">Ferris</string>

@@ -198,8 +198,7 @@
     <string name="plegado_cerca_lugar">Cerca de %1$s · toca el mapa para buscar en otro sitio</string>
     <string name="plegado_cerca_mapa">Toca el mapa para buscar en otro sitio</string>
     <string name="plegado_llevas">llevas %1$s</string>
-    <string name="evitar">Evitar</string>
-    <string name="evitar_nada">Nada</string>
+    <string name="evitar">Evitar en la ruta</string>
     <string name="evitar_peajes">Peajes</string>
     <string name="evitar_autopistas">Autopistas y autovías</string>
     <string name="evitar_ferris">Ferris</string>

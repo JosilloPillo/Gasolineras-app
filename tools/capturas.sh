@@ -46,7 +46,7 @@ adb shell input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*20/100)) 400; foto 07
 bajar; sleep 2
 
 # 3b. Calculadora (con un coche de ejemplo guardado): Madrid → Valencia, ida y vuelta, 2 personas
-abrir 'https://dashcams.es/gasolineras-baratas?demo_coche=1&modo=calculadora&iv=1&personas=2&o=40.4168,-3.7038&d=39.4699,-0.3763&on=Madrid&dn=Valencia'
+abrir 'https://dashcams.es/gasolineras-baratas?demo_coche=1&modo=calculadora&iv=1&personas=2&evitar=autopistas&o=40.4168,-3.7038&d=39.4699,-0.3763&on=Madrid&dn=Valencia'
 foto 10-calculadora 40
 subir; foto 11-calculadora-resultado 4
 bajar; sleep 2

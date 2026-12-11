@@ -73,7 +73,7 @@ data class Viaje(
     val fecha: String,
     val desvioKm: Int,
     val consumo: Double,
-    val evitar: Evitar = Evitar.NADA,
+    val evitar: Set<Evitar> = emptySet(),
     /** true si no se pudo calcular la ruta evitando lo pedido y se usó la normal */
     val evitarFallo: Boolean = false,
 ) {
@@ -101,7 +101,7 @@ data class CalculoViaje(
     val gastoMin: es.dashcams.gasolineras.logica.Gasto? = null,
     val nGasolineras: Int = 0,
     val fecha: String = "",
-    val evitar: Evitar = Evitar.NADA,
+    val evitar: Set<Evitar> = emptySet(),
     val evitarFallo: Boolean = false,
 )
 
@@ -133,7 +133,7 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     /** Qué evitar en las rutas del viaje y la calculadora */
-    var evitar by mutableStateOf(ajustes.evitar)
+    var evitar by mutableStateOf<Set<Evitar>>(ajustes.evitar)
         private set
 
     /** Formularios plegados tras un resultado, para dejar ver el mapa */
@@ -246,15 +246,17 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
         if (cocheActivo?.id == c.id) elegirCoche(coches.firstOrNull())
     }
 
-    fun elegirEvitar(e: Evitar) {
-        evitar = e; ajustes.evitar = e
+    /** Activa o quita una cosa a evitar */
+    fun cambiarEvitar(e: Evitar) {
+        evitar = if (e in evitar) evitar - e else evitar + e
+        ajustes.evitar = evitar
     }
 
-    /** Ruta evitando lo pedido; si el servidor no puede, la normal (y lo dice) */
-    private suspend fun rutaEvitando(o: Punto, d: Punto, ev: Evitar): Pair<Ruta, Boolean> {
-        if (ev.osrm == null) return Osrm.ruta(o, d) to false
+    /** Ruta evitando lo pedido (Valhalla); si no se puede, la normal de OSRM (y lo dice) */
+    private suspend fun rutaEvitando(o: Punto, d: Punto, ev: Set<Evitar>): Pair<Ruta, Boolean> {
+        if (ev.isEmpty()) return Osrm.ruta(o, d) to false
         return try {
-            Osrm.ruta(o, d, ev.osrm) to false
+            es.dashcams.gasolineras.datos.Valhalla.ruta(o, d, ev).also { require(it.puntos.size > 1) } to false
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             Osrm.ruta(o, d) to true
@@ -284,7 +286,7 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
         tema = Ajustes.Tema.SISTEMA
         satelite = false
         combustible = Combustible.G95; combustibleViaje = Combustible.G95
-        radioKm = 10; reserva = 0.25; desvio = 2; evitar = Evitar.NADA
+        radioKm = 10; reserva = 0.25; desvio = 2; evitar = emptySet()
         consumo = "6,5"; deposito = "50"
     }
 

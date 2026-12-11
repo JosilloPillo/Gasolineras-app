@@ -228,21 +228,35 @@ private fun Dato(etiqueta: String, valor: String, modifier: Modifier = Modifier)
     }
 }
 
-/** Qué evitar en la ruta */
+/** Qué evitar en la ruta: se pueden marcar varias */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun SelectorEvitar(vm: GasViewModel) {
-    Selector(
-        stringResource(R.string.evitar), vm.evitar, es.dashcams.gasolineras.datos.Evitar.entries,
-        texto = { stringResource(it.nombre) }, onElegir = vm::elegirEvitar, modifier = Modifier.fillMaxWidth(),
-    )
+    Etiquetado(stringResource(R.string.evitar)) {
+        androidx.compose.foundation.layout.FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            es.dashcams.gasolineras.datos.Evitar.entries.forEach { e ->
+                val on = e in vm.evitar
+                Pildora(
+                    stringResource(e.nombre), onClick = { vm.cambiarEvitar(e) }, activa = on,
+                    icono = if (on) {
+                        { Icon(androidx.compose.material.icons.Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                    } else null,
+                )
+            }
+        }
+    }
 }
 
 /** «Ruta sin peajes» o aviso si no se pudo */
 @Composable
-fun NotaEvitar(e: es.dashcams.gasolineras.datos.Evitar, fallo: Boolean) {
-    if (e == es.dashcams.gasolineras.datos.Evitar.NADA) return
+fun NotaEvitar(e: Set<es.dashcams.gasolineras.datos.Evitar>, fallo: Boolean) {
+    if (e.isEmpty()) return
+    val txt = es.dashcams.gasolineras.datos.Evitar.entries.filter { it in e }.map { stringResource(it.enFrase) }.joinToString(", ")
     Text(
-        if (fallo) stringResource(R.string.evitar_fallo, stringResource(e.enFrase)) else stringResource(R.string.ruta_evitando, stringResource(e.enFrase)),
+        if (fallo) stringResource(R.string.evitar_fallo, txt) else stringResource(R.string.ruta_evitando, txt),
         style = MaterialTheme.typography.bodySmall,
         color = if (fallo) Marca.Medio else LocalSuperficies.current.suave,
     )

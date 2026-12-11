@@ -183,8 +183,7 @@
     <string name="plegado_cerca_lugar">%1$s inguruan · ukitu mapa beste leku batean bilatzeko</string>
     <string name="plegado_cerca_mapa">Ukitu mapa beste leku batean bilatzeko</string>
     <string name="plegado_llevas">orain: %1$s</string>
-    <string name="evitar">Saihestu</string>
-    <string name="evitar_nada">Ezer ez</string>
+    <string name="evitar">Ibilbidean saihestu</string>
     <string name="evitar_peajes">Bidesariak</string>
     <string name="evitar_autopistas">Autobideak eta autobiak</string>
     <string name="evitar_ferris">Ferryak</string>

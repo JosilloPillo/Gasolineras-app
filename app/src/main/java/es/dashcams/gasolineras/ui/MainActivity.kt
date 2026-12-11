@@ -55,6 +55,18 @@ class MainActivity : ComponentActivity(), Acciones {
                 )
             )
         }
+        // ?evitar=peajes,autopistas,ferris
+        u.getQueryParameter("evitar")?.let { t ->
+            val pedido = t.split(',').mapNotNull { n ->
+                when (n.trim().lowercase()) {
+                    "peajes" -> es.dashcams.gasolineras.datos.Evitar.PEAJES
+                    "autopistas" -> es.dashcams.gasolineras.datos.Evitar.AUTOPISTAS
+                    "ferris" -> es.dashcams.gasolineras.datos.Evitar.FERRIS
+                    else -> null
+                }
+            }.toSet()
+            es.dashcams.gasolineras.datos.Evitar.entries.forEach { e -> if ((e in pedido) != (e in vm.evitar)) vm.cambiarEvitar(e) }
+        }
         when (u.getQueryParameter("modo")) {
             "ajustes" -> { vm.ajustesAbiertos = true; return }
             "calculadora" -> {

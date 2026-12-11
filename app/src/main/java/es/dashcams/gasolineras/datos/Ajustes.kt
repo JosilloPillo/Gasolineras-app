@@ -39,9 +39,9 @@ class Ajustes(ctx: Context) {
         get() = p.getInt("desv", 2).takeIf { it in DESVIOS } ?: 2
         set(v) = p.edit().putInt("desv", v).apply()
 
-    var evitar: Evitar
-        get() = Evitar.entries.firstOrNull { it.name == p.getString("evitar", null) } ?: Evitar.NADA
-        set(v) = p.edit().putString("evitar", v.name).apply()
+    var evitar: Set<Evitar>
+        get() = p.getString("evitar", null).orEmpty().split(',').mapNotNull { n -> Evitar.entries.firstOrNull { it.name == n } }.toSet()
+        set(v) = p.edit().putString("evitar", v.joinToString(",") { it.name }).apply()
 
     var tema: Tema
         get() = Tema.entries.firstOrNull { it.name == p.getString("tema", null) } ?: Tema.SISTEMA
