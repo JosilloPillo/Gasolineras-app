@@ -43,7 +43,8 @@ abrir 'https://dashcams.es/gasolineras-baratas?modo=viaje&c=gA&o=40.4168,-3.7038
 foto 05-viaje 45
 subir; foto 06-plan 4
 adb shell input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*20/100)) 400; foto 07-plan-paradas 3
-bajar; sleep 2
+for i in 1 2 3 4; do adb shell input swipe $((W/2)) $((H*80/100)) $((W/2)) $((H*15/100)) 300; sleep 1; done; foto 07b-plan-final 3
+bajar; bajar; bajar; bajar; bajar; sleep 2
 
 # 3b. Calculadora (con un coche de ejemplo guardado): Madrid → Valencia, ida y vuelta, 2 personas
 abrir 'https://dashcams.es/gasolineras-baratas?demo_coche=1&modo=calculadora&iv=1&personas=2&evitar=autopistas&o=40.4168,-3.7038&d=39.4699,-0.3763&on=Madrid&dn=Valencia'

@@ -26,6 +26,11 @@ class Ajustes(ctx: Context) {
         get() = p.getInt("km", 10).takeIf { it in RADIOS } ?: 10
         set(v) = p.edit().putInt("km", v).apply()
 
+    /** Hasta cuándo (milisegundos) no se enseñan las tarjetas de Dashcams España */
+    var promoOcultaHasta: Long
+        get() = p.getLong("promo_oculta", 0L)
+        set(v) = p.edit().putLong("promo_oculta", v).apply()
+
     var satelite: Boolean
         get() = p.getBoolean("sat", false)
         set(v) = p.edit().putBoolean("sat", v).apply()

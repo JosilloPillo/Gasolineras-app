@@ -206,11 +206,13 @@ fun PantallaAjustes(vm: GasViewModel, acc: Acciones) {
                 Text(stringResource(R.string.hecha_por), style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(6.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Pildora("YouTube", onClick = { acc.abrir("https://www.youtube.com/@DashcamsEsp") })
-                    Pildora("Instagram", onClick = { acc.abrir("https://www.instagram.com/dashcams.esp/") })
-                    Pildora("TikTok", onClick = { acc.abrir("https://www.tiktok.com/@dashcams.esp") })
-                    Pildora("dashcams.es", onClick = { acc.abrir("https://dashcams.es") })
-                    Pildora(stringResource(R.string.app_dashcam), onClick = { acc.abrir("https://play.google.com/store/apps/details?id=es.dashcams.app") })
+                    Pildora("YouTube", onClick = { acc.abrir(Enlaces.CANAL) })
+                    Pildora("Instagram", onClick = { acc.abrir(Enlaces.INSTAGRAM) })
+                    Pildora("TikTok", onClick = { acc.abrir(Enlaces.TIKTOK) })
+                    Pildora("dashcams.es", onClick = { acc.abrir(Enlaces.web("/", "ajustes")) })
+                    Pildora(stringResource(R.string.promo_rec_boton), onClick = { acc.abrir(Enlaces.web("/recomendador", "ajustes")) })
+                    Pildora(stringResource(R.string.tienda), onClick = { acc.abrir(Enlaces.tienda("ajustes")) })
+                    Pildora(stringResource(R.string.app_dashcam), onClick = { acc.abrir(Enlaces.appDashcam("ajustes")) })
                 }
                 Spacer(Modifier.height(8.dp))
                 Text(

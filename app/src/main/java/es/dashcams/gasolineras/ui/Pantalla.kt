@@ -337,15 +337,20 @@ private fun Cabecera() {
         Spacer(Modifier.width(10.dp))
         val t = stringResource(R.string.titulo_1)
         val t2 = stringResource(R.string.titulo_2)
-        Text(
-            buildAnnotatedString {
-                append(t); append(" ")
-                withStyle(SpanStyle(color = Marca.Amarillo)) { append(t2) }
-            },
-            style = MaterialTheme.typography.titleLarge,
-            color = Color.White,
-            modifier = Modifier.weight(1f),
-        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                buildAnnotatedString {
+                    append(t); append(" ")
+                    withStyle(SpanStyle(color = Marca.Amarillo)) { append(t2) }
+                },
+                style = MaterialTheme.typography.titleLarge,
+                color = Color.White,
+            )
+            Text(
+                stringResource(R.string.de_dashcams), style = MaterialTheme.typography.labelSmall,
+                color = Color.White.copy(alpha = 0.7f),
+            )
+        }
     }
 }
 
@@ -459,6 +464,7 @@ private fun LazyListScope.contenidoCerca(
             TarjetaCerca(vm, r, c, v.lista.size + i, acc)
         }
     }
+    item(key = "promo-cerca") { TarjetaDashcams(vm, acc, SitioPromo.CERCA) }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -723,6 +729,7 @@ private fun LazyListScope.contenidoViaje(
         TarjetaParada(vm, v, p, i, acc)
     }
     item(key = "nota-export") { Nota(stringResource(R.string.nota_export)) }
+    item(key = "promo-viaje") { TarjetaDashcams(vm, acc, SitioPromo.VIAJE) }
 }
 
 private fun nombreNivel(x: Double): Int = when (x) {

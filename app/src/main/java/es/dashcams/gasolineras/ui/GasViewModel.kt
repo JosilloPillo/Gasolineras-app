@@ -137,6 +137,15 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------------- ajustes y coches ----------------
     var ajustesAbiertos by mutableStateOf(false)
+
+    /** Tarjetas de Dashcams España: se pueden ocultar 30 días */
+    var promoVisible by mutableStateOf(System.currentTimeMillis() >= ajustes.promoOcultaHasta)
+        private set
+
+    fun ocultarPromo() {
+        ajustes.promoOcultaHasta = System.currentTimeMillis() + 30L * 24 * 3600 * 1000
+        promoVisible = false
+    }
     /** Coche que se está editando (null = editor cerrado) */
     var editandoCoche by mutableStateOf<CocheGuardado?>(null)
     var coches by mutableStateOf(garaje.leer())
