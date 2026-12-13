@@ -24,7 +24,6 @@ import es.dashcams.gasolineras.logica.Marcas
 import es.dashcams.gasolineras.logica.Tendencia
 import kotlin.math.roundToInt
 import es.dashcams.gasolineras.datos.CartoCiudad
-import es.dashcams.gasolineras.datos.Compartido
 import es.dashcams.gasolineras.datos.CocheGuardado
 import es.dashcams.gasolineras.datos.Garaje
 import es.dashcams.gasolineras.datos.Combustible
