@@ -7,7 +7,7 @@ sin cuentas y sin servidor propio: todo se calcula en el móvil.
 ## Qué hace (versión 0.6)
 
 - **Gasolineras**: las más baratas cerca (8 combustibles, 3 a 50 km), filtros (abiertas ahora, low cost, marcas,
-  sin las de clientes), media de la provincia y de España, tendencia semanal guardada en el móvil, favoritas con su
+  sin las de clientes), media de la provincia y de España, tendencia semanal común (histórico en dashcams.es/gasolineras-api.php) con gráfica, favoritas con su
   precio de hoy y ficha de cada gasolinera con todos sus combustibles, horario e histórico.
 - **Viaje**: planificador de paradas con evitar peajes, autopistas o ferris (Valhalla) y exportación a Google Maps,
   Apple Maps, Waze y GPX.
