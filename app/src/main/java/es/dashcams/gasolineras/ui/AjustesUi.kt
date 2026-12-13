@@ -196,7 +196,7 @@ fun PantallaAjustes(vm: GasViewModel, acc: Acciones) {
                 Text(stringResource(R.string.acerca_privacidad), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Pildora(stringResource(R.string.politica_privacidad), onClick = { acc.abrir("https://dashcams.es/privacidad") })
+                    Pildora(stringResource(R.string.politica_privacidad), onClick = { acc.abrir("https://dashcams.es/privacidad#privacidad-gasolineras-app") })
                     Pildora(stringResource(R.string.borrar_datos), onClick = { borrarTodo = true })
                 }
                 Seccion(stringResource(R.string.acerca))

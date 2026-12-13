@@ -24,6 +24,7 @@ import es.dashcams.gasolineras.logica.Marcas
 import es.dashcams.gasolineras.logica.Tendencia
 import kotlin.math.roundToInt
 import es.dashcams.gasolineras.datos.CartoCiudad
+import es.dashcams.gasolineras.datos.Compartido
 import es.dashcams.gasolineras.datos.CocheGuardado
 import es.dashcams.gasolineras.datos.Garaje
 import es.dashcams.gasolineras.datos.Combustible
@@ -31,6 +32,7 @@ import es.dashcams.gasolineras.datos.Evitar
 import es.dashcams.gasolineras.datos.Geo
 import es.dashcams.gasolineras.datos.ListaPrecios
 import es.dashcams.gasolineras.datos.Lugar
+import es.dashcams.gasolineras.datos.Compartido
 import es.dashcams.gasolineras.datos.Ministerio
 import es.dashcams.gasolineras.datos.Osrm
 import es.dashcams.gasolineras.datos.Punto
@@ -239,6 +241,12 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
     var tendenciaSemana by mutableStateOf<Double?>(null)
         private set
     var diaBarato by mutableStateOf<Int?>(null)
+        private set
+    /** true si [diaBarato] sale del histórico común del servidor (y no solo de lo que ha visto este móvil) */
+    var diaBaratoComun by mutableStateOf(false)
+        private set
+    /** Precio medio de la provincia en los últimos días, del histórico común */
+    var serieProvincia by mutableStateOf<List<Pair<Int, Double>>>(emptyList())
         private set
     var sinConexion by mutableStateOf(false)
         private set
@@ -643,6 +651,7 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
             val hoy = Tendencia.dia()
             sinConexion = listas.any { it.sinConexion }
             mediaProvincia = listas.firstOrNull()?.estaciones?.filter { it.publica }?.map { it.precio }?.takeIf { it.isNotEmpty() }?.average()
+            tendenciaSemana = null; diaBarato = null; diaBaratoComun = false; serieProvincia = emptyList()
             mediaProvincia?.let { m ->
                 val clave = Almacen.claveProvincia(provs.first(), c)
                 if (!sinConexion) almacen.anotar(clave, hoy, m)
@@ -653,7 +662,18 @@ class GasViewModel(app: Application) : AndroidViewModel(app) {
             val favIds = favoritas.map { it.id }.toSet()
             res.todas.filter { it.e.id in favIds }.forEach { almacen.anotar(Almacen.claveEstacion(it.e.id, c), hoy, it.e.precio) }
             mediaEspana = null
-            viewModelScope.launch { mediaEspana = Ministerio.mediaEspana(c) }
+            // Histórico común del servidor (misma tendencia para todos); si no responde, se queda lo de este móvil.
+            // Va dentro de la búsqueda: si se hace otra, se cancela.
+            launch {
+                val s = Compartido.series(c, provs.first())
+                if (s != null && s.provincia.size >= 2) {
+                    Tendencia.semanaDesdeUltimo(s.provincia, hoy)?.let { tendenciaSemana = it }
+                    Tendencia.diaMasBarato(s.provincia)?.let { diaBarato = it; diaBaratoComun = true }
+                    serieProvincia = s.provincia.takeLast(90)
+                }
+                val esp = s?.espana?.lastOrNull()?.takeIf { Tendencia.diasEntre(it.first, hoy) in 0..1 }?.second
+                mediaEspana = esp ?: Ministerio.mediaEspana(c)
+            }
             es.dashcams.gasolineras.fondo.WidgetDatos.guardarZona(getApplication(), p, lugar, km, c)
             estadoCerca = if (res.todas.isEmpty()) {
                 Estado.Aviso(

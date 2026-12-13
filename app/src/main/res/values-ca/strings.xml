@@ -221,6 +221,8 @@
     <string name="tendencia_sube">▲ %1$s cts més que fa una setmana a la província</string>
     <string name="tendencia_igual">Igual que fa una setmana a la província</string>
     <string name="dia_barato">Pel que has vist, sol estar més barat els %1$s.</string>
+    <string name="dia_barato_comun">En aquesta província sol estar més barat els %1$s.</string>
+    <string name="grafica_provincia">Mitjana de la província, últims %1$d dies: de %2$s a %3$s %4$s</string>
     <string name="sin_conexion">Sense connexió: són els preus desats de les %1$s.</string>
     <string name="precios_antiguos">Compte: els preus del Ministeri són de fa %1$d hores.</string>
     <string name="precio_accesible">%1$s: %2$s %3$s</string>
@@ -304,7 +306,7 @@
     <string name="app_dashcam">App de dashcam</string>
     <string name="acerca">Quant a</string>
     <string name="acerca_texto">Les benzineres més barates a prop teu i on repostar en un viatge, amb els preus oficials del Ministeri per a la Transició Ecològica, que s\'actualitzen cada mitja hora. Mapes de l\'IGN, cercador de CartoCiudad i rutes d\'OSRM (OpenStreetMap). Gratis i sense anuncis. Feta per Dashcams España.</string>
-    <string name="acerca_privacidad">Sense comptes ni servidor propi. Per saber la província, CartoCiudad (IGN) rep el punt de cerca i alguns punts al voltant; el Ministeri només rep la província i el combustible; OSRM rep la sortida i la destinació quan planifiques un viatge. Només es desen al mòbil els teus vehicles i les teves preferències.</string>
+    <string name="acerca_privacidad">Sense comptes. Per saber la província, CartoCiudad (IGN) rep el punt de cerca i alguns punts al voltant; el Ministeri només rep la província i el combustible; dashcams.es rep la província i el combustible per donar-te la tendència comuna de preus (no desa res de qui pregunta); OSRM o Valhalla reben la sortida i la destinació quan planifiques un viatge, i OpenStreetMap la zona quan busques punts de recàrrega. Només es desen al mòbil els teus vehicles, repostatges i preferències.</string>
     <string name="version">Versió %1$s</string>
     <string name="politica_privacidad">Privadesa</string>
     <string name="error_abrir">No hi ha cap app per obrir això.</string>

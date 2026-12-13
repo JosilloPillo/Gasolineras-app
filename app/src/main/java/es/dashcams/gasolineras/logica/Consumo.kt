@@ -84,6 +84,16 @@ object Tendencia {
         return (h.second - antes.second) * 100
     }
 
+    /** Días entre dos fechas aaaammdd */
+    fun diasEntre(a: Int, b: Int): Long = java.time.temporal.ChronoUnit.DAYS.between(fecha(a), fecha(b))
+
+    /** Como [semana], pero desde el último día de la serie si es de hoy, ayer o anteayer (histórico del servidor) */
+    fun semanaDesdeUltimo(serie: List<Pair<Int, Double>>, hoy: Int): Double? {
+        val u = serie.lastOrNull() ?: return null
+        if (diasEntre(u.first, hoy) !in 0..2) return null
+        return semana(serie, u.first)
+    }
+
     /** Día de la semana más barato (0 = lunes) si hay 3 semanas de datos y la diferencia es de medio céntimo o más */
     fun diaMasBarato(serie: List<Pair<Int, Double>>): Int? {
         if (serie.size < 15) return null

@@ -72,6 +72,7 @@ import es.dashcams.gasolineras.logica.Exportar
 import es.dashcams.gasolineras.logica.Formato
 import es.dashcams.gasolineras.logica.Horario
 import es.dashcams.gasolineras.logica.ResultadoCerca
+import es.dashcams.gasolineras.logica.Tendencia
 import kotlin.math.abs
 
 // ---------------------------------------------------------------- favoritas
@@ -157,7 +158,21 @@ fun ExtrasResumen(vm: GasViewModel, fecha: String) {
     }
     vm.diaBarato?.let { d ->
         val dias = LocalContext.current.resources.getStringArray(R.array.dias_semana)
-        Text(stringResource(R.string.dia_barato, dias.getOrElse(d) { "" }), style = MaterialTheme.typography.bodySmall, color = sup.suave)
+        Text(stringResource(if (vm.diaBaratoComun) R.string.dia_barato_comun else R.string.dia_barato, dias.getOrElse(d) { "" }),
+            style = MaterialTheme.typography.bodySmall, color = sup.suave)
+    }
+    val serie = vm.serieProvincia
+    if (serie.size >= 7) {
+        val dias = (Tendencia.diasEntre(serie.first().first, serie.last().first) + 1).toInt()
+        val lo = serie.minOf { it.second }
+        val hi = serie.maxOf { it.second }
+        Spacer(Modifier.height(6.dp))
+        Text(stringResource(R.string.grafica_provincia, dias, Formato.precio(lo), Formato.precio(hi), u),
+            style = MaterialTheme.typography.labelSmall, color = sup.suave)
+        Grafica(serie.map { it.second }, Modifier
+            .fillMaxWidth()
+            .height(44.dp)
+            .padding(top = 4.dp))
     }
 }
 

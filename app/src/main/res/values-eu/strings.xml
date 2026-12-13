@@ -221,6 +221,8 @@
     <string name="tendencia_sube">▲ duela astebete baino %1$s zt gehiago probintzian</string>
     <string name="tendencia_igual">Duela astebete bezala probintzian</string>
     <string name="dia_barato">Ikusi duzunagatik, %1$s merkeago egon ohi da.</string>
+    <string name="dia_barato_comun">Probintzia honetan %1$s merkeago egon ohi da.</string>
+    <string name="grafica_provincia">Probintziako batez bestekoa, azken %1$d egunak: %2$s-tik %3$s-ra %4$s</string>
     <string name="sin_conexion">Konexiorik gabe: %1$s-etako prezio gordeak dira.</string>
     <string name="precios_antiguos">Kontuz: Ministerioaren prezioak duela %1$d ordukoak dira.</string>
     <string name="precio_accesible">%1$s: %2$s %3$s</string>
@@ -304,7 +306,7 @@
     <string name="app_dashcam">Dashcam aplikazioa</string>
     <string name="acerca">Honi buruz</string>
     <string name="acerca_texto">Zure inguruko gasolindegi merkeenak eta bidaia batean non erregaia hartu, Trantsizio Ekologikorako Ministerioaren prezio ofizialekin, ordu erdiro eguneratzen direnak. IGNren mapak, CartoCiudad bilatzailea eta OSRMren ibilbideak (OpenStreetMap). Doan eta iragarkirik gabe. Dashcams Españak egina.</string>
-    <string name="acerca_privacidad">Konturik eta zerbitzari propiorik gabe. Probintzia jakiteko, CartoCiudad-ek (IGN) bilaketa-puntua eta inguruko puntu batzuk jasotzen ditu; Ministerioak probintzia eta erregaia bakarrik jasotzen ditu; OSRMk irteera eta helmuga jasotzen ditu bidaia bat planifikatzean. Zure ibilgailuak eta hobespenak bakarrik gordetzen dira mugikorrean.</string>
+    <string name="acerca_privacidad">Konturik gabe. Probintzia jakiteko, CartoCiudad-ek (IGN) bilaketa-puntua eta inguruko puntu batzuk jasotzen ditu; Ministerioak probintzia eta erregaia baino ez ditu jasotzen; dashcams.es-ek probintzia eta erregaia jasotzen ditu prezioen joera komuna emateko (ez du galdetzen duenaren ezer gordetzen); OSRM-k edo Valhalla-k irteera eta helmuga jasotzen dituzte bidaia bat planifikatzean, eta OpenStreetMap-ek eremua karga-puntuak bilatzean. Zure ibilgailuak, hornikuntzak eta hobespenak bakarrik gordetzen dira mugikorrean.</string>
     <string name="version">%1$s bertsioa</string>
     <string name="politica_privacidad">Pribatutasuna</string>
     <string name="error_abrir">Ez dago hau irekitzeko aplikaziorik.</string>

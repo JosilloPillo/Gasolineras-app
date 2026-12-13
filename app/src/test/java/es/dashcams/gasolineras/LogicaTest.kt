@@ -262,6 +262,10 @@ class LogicaTest {
             (d.year * 10000 + d.monthValue * 100 + d.dayOfMonth) to (if (d.dayOfWeek.value == 1) 1.48 else 1.50)
         }
         assertEquals(0, T.diaMasBarato(serie))
+        // Histórico del servidor: vale si el último día es de hace dos días como mucho
+        assertEquals(-3.0, T.semanaDesdeUltimo(listOf(20261203 to 1.50, 20261210 to 1.47), 20261211)!!, 1e-9)
+        assertNull(T.semanaDesdeUltimo(listOf(20261201 to 1.50, 20261208 to 1.47), 20261211))
+        assertEquals(31L, T.diasEntre(20261130, 20261231))
     }
 
     // ---------- exportar ----------
