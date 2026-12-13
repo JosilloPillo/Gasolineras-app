@@ -27,7 +27,20 @@ for url in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.sy
     if datos:
         break
 if not datos:
-    sys.exit("Sin datos de OpenStreetMap")
+    # Overpass caído: gasolineras inventadas alrededor de Madrid, Barcelona y a lo largo de la A-3
+    print("Sin datos de OpenStreetMap: se inventan las posiciones")
+    r0 = random.Random(7)
+    marcas = ["REPSOL", "CEPSA", "BP", "GALP", "SHELL", "BALLENOIL", "PLENOIL", "PETROPRIX", "ALCAMPO", "CARREFOUR"]
+    puntos = [(40.33, -3.80, 40.50, -3.60, 60), (41.34, 2.10, 41.43, 2.22, 40)]
+    a3 = [tuple(map(float, x)) for x in zip(*[iter(A3.split(","))] * 2)]
+    for (la1, lo1), (la2, lo2) in zip(a3, a3[1:]):
+        puntos.append((min(la1, la2) - 0.03, min(lo1, lo2) - 0.03, max(la1, la2) + 0.03, max(lo1, lo2) + 0.03, 4))
+    elems = []
+    for la1, lo1, la2, lo2, n in puntos:
+        for _ in range(n):
+            elems.append({"id": len(elems) + 1000, "lat": r0.uniform(la1, la2), "lon": r0.uniform(lo1, lo2),
+                          "tags": {"brand": r0.choice(marcas), "addr:street": "CALLE DE EJEMPLO", "addr:housenumber": str(r0.randint(1, 200))}})
+    datos = {"elements": elems}
 BARATAS = ("BALLENOIL", "PLENOIL", "PETROPRIX", "LOW COST", "BONAREA", "ALCAMPO", "CARREFOUR")
 lista = []
 for n in datos["elements"]:
