@@ -3,7 +3,7 @@
 set -x
 P=es.dashcams.gasolineras
 mkdir -p capturas
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/comprobacion/app-comprobacion.apk
 # Precios de ejemplo (el Ministerio no responde fuera de España)
 if [ -f demo-ministerio.json ]; then
   adb push demo-ministerio.json /data/local/tmp/demo-ministerio.json

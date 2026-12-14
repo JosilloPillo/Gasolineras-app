@@ -31,11 +31,16 @@ jobs:
           set -o pipefail
           ./gradlew assembleDebug --stacktrace 2>&1 | tee compilar.log
 
+      - name: Revisión de Android (lint) de la versión de Google Play
+        run: |
+          set -o pipefail
+          ./gradlew lintRelease --stacktrace 2>&1 | tee lint.log
+
       # Si algo falla, los errores salen como aviso en la ejecución (más fácil de leer que el registro entero)
       - name: Resumen de errores
         if: failure()
         run: |
-          for f in pruebas.log compilar.log; do
+          for f in pruebas.log compilar.log lint.log; do
             [ -f "$f" ] || continue
             msg=$(grep -E '^e: |error:|FAILED|What went wrong|Exception|expected:|Test.*>' "$f" | grep -v 'at org.gradle' | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
             [ -n "$msg" ] && echo "::error title=$f::$msg"

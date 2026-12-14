@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Avisos de precio (Android 13 o superior lo pide al crear el primero) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android Auto: necesario para la plantilla de lista con mapa (PlaceListMapTemplate) -->
+    <uses-permission android:name="androidx.car.app.MAP_TEMPLATES" />
 
     <application
         android:name=".GasApp"

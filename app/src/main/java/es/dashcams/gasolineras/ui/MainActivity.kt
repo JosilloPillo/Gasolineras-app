@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity(), Acciones {
     private fun abrirEnlace(i: Intent?) {
         val u = i?.data ?: return
         // Solo en la versión de pruebas: coche de ejemplo para las capturas del emulador
-        if (es.dashcams.gasolineras.BuildConfig.DEBUG && u.getQueryParameter("demo_coche") == "1" && vm.coches.isEmpty()) {
+        if ((es.dashcams.gasolineras.BuildConfig.DEBUG || es.dashcams.gasolineras.BuildConfig.BUILD_TYPE == "comprobacion") && u.getQueryParameter("demo_coche") == "1" && vm.coches.isEmpty()) {
             vm.guardarCoche(
                 es.dashcams.gasolineras.datos.CocheGuardado(
                     marca = "Seat", modelo = "León", anio = "2019", combustible = Combustible.GASOLEO, consumo = 5.8, deposito = 50.0,
@@ -53,7 +53,7 @@ class MainActivity : ComponentActivity(), Acciones {
             )
         }
         // Solo en la versión de pruebas: repostajes de ejemplo para las capturas
-        if (es.dashcams.gasolineras.BuildConfig.DEBUG && u.getQueryParameter("demo_rep") == "1" && vm.repostajes.isEmpty()) {
+        if ((es.dashcams.gasolineras.BuildConfig.DEBUG || es.dashcams.gasolineras.BuildConfig.BUILD_TYPE == "comprobacion") && u.getQueryParameter("demo_rep") == "1" && vm.repostajes.isEmpty()) {
             vm.cocheActivo?.let { v ->
                 val dia = 24 * 3600 * 1000L
                 val hoy = System.currentTimeMillis()

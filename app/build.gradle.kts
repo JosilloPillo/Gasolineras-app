@@ -12,8 +12,8 @@ android {
         applicationId = "es.dashcams.gasolineras"
         minSdk = 26
         targetSdk = 36 // Android 16: lo exige Google Play
-        versionCode = 8
-        versionName = "0.8"
+        versionCode = 9
+        versionName = "1.0"
     }
 
     signingConfigs {
@@ -50,6 +50,17 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+    }
+
+    buildTypes {
+        // Igual que la de Google Play (R8 y recursos reducidos) pero firmada con la clave de pruebas,
+        // para probar en el emulador exactamente lo que se publica (también con los datos de ejemplo).
+        create("comprobacion") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = true
+            matchingFallbacks += listOf("release")
         }
     }
 
