@@ -10,7 +10,7 @@ class GasApp : Application() {
         super.onCreate()
         // Copia de los precios para cuando no hay red
         Ministerio.carpeta = File(filesDir, "precios")
-        if (BuildConfig.DEBUG || BuildConfig.BUILD_TYPE == "comprobacion") Ministerio.demo = File(filesDir, "demo-ministerio.json")
+        if (BuildConfig.DEBUG) Ministerio.demo = File(filesDir, "demo-ministerio.json")
         Vigilante.crearCanal(this)
         Vigilante.programar(this)
     }

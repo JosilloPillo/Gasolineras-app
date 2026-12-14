@@ -55,11 +55,10 @@ android {
 
     buildTypes {
         // Igual que la de Google Play (R8 y recursos reducidos) pero firmada con la clave de pruebas,
-        // para probar en el emulador exactamente lo que se publica (también con los datos de ejemplo).
+        // para comprobar en el emulador que lo que se publica no falla (tools/humo.sh).
         create("comprobacion") {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("debug")
-            isDebuggable = true
             matchingFallbacks += listOf("release")
         }
     }

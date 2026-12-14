@@ -324,7 +324,7 @@
     <string name="hecha_por">Feta per Dashcams España</string>
     <string name="app_dashcam">App de dashcam</string>
     <string name="acerca">Quant a</string>
-    <string name="acerca_texto">Les benzineres més barates a prop teu i on repostar en un viatge, amb els preus oficials del Ministeri per a la Transició Ecològica, que s\'actualitzen cada mitja hora. Mapes de l\'IGN, cercador de CartoCiudad i rutes d\'OSRM (OpenStreetMap). Gratis i sense anuncis. Feta per Dashcams España.</string>
+    <string name="acerca_texto">Les benzineres més barates a prop teu i on repostar en un viatge, amb els preus oficials del Ministeri per a la Transició Ecològica, que s\'actualitzen cada mitja hora. Mapes de l\'IGN, cercador de CartoCiudad i rutes d\'OSRM i Valhalla (OpenStreetMap). Gratis. Feta per Dashcams España.</string>
     <string name="acerca_privacidad">Sense comptes. Per saber la província, CartoCiudad (IGN) rep el punt de cerca i alguns punts al voltant; el Ministeri només rep la província i el combustible; dashcams.es rep la província i el combustible per donar-te la tendència comuna de preus (no desa res de qui pregunta); OSRM o Valhalla reben la sortida i la destinació quan planifiques un viatge, i OpenStreetMap la zona quan busques punts de recàrrega. Només es desen al mòbil els teus vehicles, repostatges i preferències.</string>
     <string name="version">Versió %1$s</string>
     <string name="politica_privacidad">Privadesa</string>

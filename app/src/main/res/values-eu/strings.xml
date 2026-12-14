@@ -324,7 +324,7 @@
     <string name="hecha_por">Dashcams Españak egina</string>
     <string name="app_dashcam">Dashcam aplikazioa</string>
     <string name="acerca">Honi buruz</string>
-    <string name="acerca_texto">Zure inguruko gasolindegi merkeenak eta bidaia batean non erregaia hartu, Trantsizio Ekologikorako Ministerioaren prezio ofizialekin, ordu erdiro eguneratzen direnak. IGNren mapak, CartoCiudad bilatzailea eta OSRMren ibilbideak (OpenStreetMap). Doan eta iragarkirik gabe. Dashcams Españak egina.</string>
+    <string name="acerca_texto">Zure inguruko gasolindegi merkeenak eta bidaia batean non erregaia hartu, Trantsizio Ekologikorako Ministerioaren prezio ofizialekin, ordu erdiro eguneratzen direnak. IGNren mapak, CartoCiudad bilatzailea eta OSRM eta Valhallaren ibilbideak (OpenStreetMap). Doan. Dashcams Españak egina.</string>
     <string name="acerca_privacidad">Konturik gabe. Probintzia jakiteko, CartoCiudad-ek (IGN) bilaketa-puntua eta inguruko puntu batzuk jasotzen ditu; Ministerioak probintzia eta erregaia baino ez ditu jasotzen; dashcams.es-ek probintzia eta erregaia jasotzen ditu prezioen joera komuna emateko (ez du galdetzen duenaren ezer gordetzen); OSRM-k edo Valhalla-k irteera eta helmuga jasotzen dituzte bidaia bat planifikatzean, eta OpenStreetMap-ek eremua karga-puntuak bilatzean. Zure ibilgailuak, hornikuntzak eta hobespenak bakarrik gordetzen dira mugikorrean.</string>
     <string name="version">%1$s bertsioa</string>
     <string name="politica_privacidad">Pribatutasuna</string>

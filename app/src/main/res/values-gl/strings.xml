@@ -324,7 +324,7 @@
     <string name="hecha_por">Feita por Dashcams España</string>
     <string name="app_dashcam">App de dashcam</string>
     <string name="acerca">Acerca de</string>
-    <string name="acerca_texto">As gasolineiras máis baratas preto de ti e onde repostar nunha viaxe, cos prezos oficiais do Ministerio para a Transición Ecolóxica, que se actualizan cada media hora. Mapas do IGN, buscador de CartoCiudad e rutas de OSRM (OpenStreetMap). Gratis e sen anuncios. Feita por Dashcams España.</string>
+    <string name="acerca_texto">As gasolineiras máis baratas preto de ti e onde repostar nunha viaxe, cos prezos oficiais do Ministerio para a Transición Ecolóxica, que se actualizan cada media hora. Mapas do IGN, buscador de CartoCiudad e rutas de OSRM e Valhalla (OpenStreetMap). Gratis. Feita por Dashcams España.</string>
     <string name="acerca_privacidad">Sen contas. Para saber a provincia, CartoCiudad (IGN) recibe o punto de busca e algúns puntos arredor; o Ministerio só recibe a provincia e o combustible; dashcams.es recibe a provincia e o combustible para darche a tendencia común de prezos (non garda nada de quen pregunta); OSRM ou Valhalla reciben a saída e o destino ao planificar unha viaxe, e OpenStreetMap a zona ao buscar puntos de recarga. Só se gardan no móbil os teus vehículos, repostaxes e preferencias.</string>
     <string name="version">Versión %1$s</string>
     <string name="politica_privacidad">Privacidade</string>
