@@ -101,6 +101,9 @@ fun TemaGasolineras(oscuro: Boolean = isSystemInDarkTheme(), contenido: @Composa
         error = Marca.Caro,
     )
     androidx.compose.runtime.CompositionLocalProvider(LocalSuperficies provides sup) {
-        MaterialTheme(colorScheme = colores, typography = tipos, content = contenido)
+        MaterialTheme(colorScheme = colores, typography = tipos) {
+            // Texto del color del modo también fuera de los paneles (Ajustes, Repostajes…)
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides sup.texto, content = contenido)
+        }
     }
 }
