@@ -63,7 +63,7 @@ fun SeccionAvisos(vm: GasViewModel) {
                     Icon(
                         if (a.activo) Icons.Filled.NotificationsActive else Icons.Filled.NotificationsOff,
                         contentDescription = stringResource(if (a.activo) R.string.aviso_pausar else R.string.aviso_activar),
-                        tint = if (a.activo) Marca.Marino else sup.suave,
+                        tint = if (a.activo) sup.detalle else sup.suave,
                     )
                 }
                 Column(Modifier.weight(1f)) {

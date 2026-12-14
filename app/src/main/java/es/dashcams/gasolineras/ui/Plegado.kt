@@ -42,7 +42,7 @@ fun FormularioPlegado(titulo: String, detalle: String, onCambiar: () -> Unit) {
             .padding(top = 2.dp),
     ) {
         Row(Modifier.padding(start = 14.dp, end = 8.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.Tune, contentDescription = null, tint = Marca.Marino, modifier = Modifier.size(22.dp))
+            Icon(Icons.Filled.Tune, contentDescription = null, tint = LocalSuperficies.current.detalle, modifier = Modifier.size(22.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(titulo, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)

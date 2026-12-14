@@ -30,12 +30,31 @@ object Marca {
     val Salida = Color(0xFF22A447)
 }
 
+/**
+ * Colores de cada modo. El oscuro es el de la web dashcams.es (tema «escudo» en modo oscuro):
+ * azul marino profundo con el amarillo como acento.
+ */
 @Immutable
-data class Superficies(val fondo: Color, val tarjeta: Color, val texto: Color, val suave: Color, val borde: Color)
+data class Superficies(
+    val fondo: Color, val tarjeta: Color, val texto: Color, val suave: Color, val borde: Color,
+    /** Cabecera, botonera y barras de arriba */
+    val cabecera: Color = Marca.MarinoOscuro,
+    /** Botón o pestaña elegida, y su texto */
+    val activo: Color = Marca.Marino, val sobreActivo: Color = Color.White,
+    /** Iconos, bordes de lo seleccionado, gráficas y cargando */
+    val detalle: Color = Marca.Marino,
+)
 
-val LocalSuperficies = staticCompositionLocalOf {
-    Superficies(Color(0xFFE8ECEF), Color(0xFFF7F9FA), Color(0xFF1D2730), Color(0xFF5B6670), Color(0xFFD5DBE0))
-}
+private val CLARO = Superficies(Color(0xFFE8ECEF), Color(0xFFF7F9FA), Color(0xFF1D2730), Color(0xFF5B6670), Color(0xFFD5DBE0))
+
+private val OSCURO = Superficies(
+    fondo = Color(0xFF12132A), tarjeta = Color(0xFF1C1E3D), texto = Color(0xFFECEBF5), suave = Color(0xFFA9ABC8), borde = Color(0xFF33365E),
+    cabecera = Color(0xFF0C0D22),
+    activo = Color(0xFFFFD34D), sobreActivo = Marca.TextoSobreAmarillo,
+    detalle = Color(0xFFB9BCF0),
+)
+
+val LocalSuperficies = staticCompositionLocalOf { CLARO }
 
 val Barlow = FontFamily(
     Font(R.font.barlow_condensed_semibold, FontWeight.SemiBold),
@@ -63,14 +82,13 @@ private val tipos = Typography().let { t ->
 
 @Composable
 fun TemaGasolineras(oscuro: Boolean = isSystemInDarkTheme(), contenido: @Composable () -> Unit) {
-    val sup = if (oscuro) Superficies(Color(0xFF161D24), Color(0xFF1F2932), Color(0xFFE6EBEF), Color(0xFF9AA6B0), Color(0xFF33404B))
-    else Superficies(Color(0xFFE8ECEF), Color(0xFFF7F9FA), Color(0xFF1D2730), Color(0xFF5B6670), Color(0xFFD5DBE0))
+    val sup = if (oscuro) OSCURO else CLARO
     val colores = if (oscuro) darkColorScheme(
-        primary = Marca.Amarillo, onPrimary = Marca.TextoSobreAmarillo,
+        primary = Color(0xFFFFD34D), onPrimary = Marca.TextoSobreAmarillo,
         secondary = Color(0xFFB9BCF0), onSecondary = Marca.MarinoNoche,
         background = sup.fondo, onBackground = sup.texto,
         surface = sup.tarjeta, onSurface = sup.texto, onSurfaceVariant = sup.suave,
-        surfaceVariant = Color(0xFF2A3540), outline = sup.borde,
+        surfaceVariant = Color(0xFF262850), outline = sup.borde,
         surfaceContainerLow = sup.fondo, surfaceContainer = sup.fondo, surfaceContainerHigh = sup.tarjeta,
         error = Color(0xFFFF8A80),
     ) else lightColorScheme(

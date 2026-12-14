@@ -73,14 +73,14 @@ fun PantallaRepostajes(vm: GasViewModel) {
         Modifier
             .fillMaxSize()
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
-            .background(Marca.MarinoOscuro)
+            .background(LocalSuperficies.current.cabecera)
             .statusBarsPadding()
             .background(sup.fondo)
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .background(Marca.MarinoOscuro)
+                .background(LocalSuperficies.current.cabecera)
                 .padding(horizontal = 4.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -151,7 +151,7 @@ fun PantallaRepostajes(vm: GasViewModel) {
                         .padding(vertical = 4.dp),
                 ) {
                     Row(Modifier.padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Filled.LocalGasStation, contentDescription = null, tint = Marca.Marino, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Filled.LocalGasStation, contentDescription = null, tint = LocalSuperficies.current.detalle, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
@@ -218,7 +218,7 @@ private fun Barras(meses: List<Pair<Int, Double>>) {
                 ) {
                     val h = (size.height * (e / max)).toFloat().coerceAtLeast(4f)
                     drawRoundRect(
-                        if (m == mesActual()) Marca.Amarillo else Marca.Marino,
+                        if (m == mesActual()) Marca.Amarillo else LocalSuperficies.current.detalle,
                         Offset(size.width * 0.15f, size.height - h), Size(size.width * 0.7f, h), CornerRadius(8f, 8f),
                     )
                 }
@@ -280,7 +280,7 @@ fun EditorRepostaje(inicial: Repostaje, precioSugerido: Double?, unidad: String,
                     Switch(
                         checked = lleno, onCheckedChange = { lleno = it },
                         colors = SwitchDefaults.colors(
-                            checkedTrackColor = Marca.Marino, checkedThumbColor = Marca.Amarillo, checkedBorderColor = Marca.Marino,
+                            checkedTrackColor = LocalSuperficies.current.cabecera, checkedThumbColor = Marca.Amarillo, checkedBorderColor = LocalSuperficies.current.cabecera,
                             uncheckedTrackColor = sup.borde, uncheckedThumbColor = sup.suave, uncheckedBorderColor = sup.suave,
                         ),
                     )

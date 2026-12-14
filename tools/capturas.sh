@@ -77,6 +77,13 @@ bajar; sleep 2
 adb shell cmd uimode night yes
 abrir 'https://dashcams.es/gasolineras-baratas?lat=41.3874&lng=2.1686&c=gA&km=3'
 foto 08-oscuro 30
+subir; foto 08b-oscuro-lista 3
+abrir 'https://dashcams.es/gasolineras-baratas?modo=viaje&c=gA&o=40.4168,-3.7038&d=39.4699,-0.3763&on=Madrid&dn=Valencia'
+foto 08c-oscuro-viaje 45
+subir; foto 08d-oscuro-plan 4
+abrir 'https://dashcams.es/gasolineras-baratas?modo=ajustes'
+foto 08e-oscuro-ajustes 5
+adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell cmd uimode night no
 
 # 5. En catalán

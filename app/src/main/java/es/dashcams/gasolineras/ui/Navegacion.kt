@@ -37,7 +37,7 @@ import es.dashcams.gasolineras.R
 fun BarraHerramientas(vm: GasViewModel, modifier: Modifier = Modifier) {
     Surface(
         shape = RoundedCornerShape(50),
-        color = Marca.MarinoOscuro,
+        color = LocalSuperficies.current.cabecera,
         contentColor = Color.White,
         shadowElevation = 10.dp,
         modifier = modifier.padding(horizontal = 12.dp),

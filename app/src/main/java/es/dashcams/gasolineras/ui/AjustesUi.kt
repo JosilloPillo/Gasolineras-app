@@ -73,14 +73,14 @@ fun PantallaAjustes(vm: GasViewModel, acc: Acciones) {
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
             ) {}
-            .background(Marca.MarinoOscuro)
+            .background(LocalSuperficies.current.cabecera)
             .statusBarsPadding()
             .background(sup.fondo)
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .background(Marca.MarinoOscuro)
+                .background(LocalSuperficies.current.cabecera)
                 .padding(horizontal = 16.dp, vertical = 14.dp)
         ) {
             Text(stringResource(R.string.nav_ajustes), style = MaterialTheme.typography.titleLarge, color = Color.White)
@@ -266,8 +266,8 @@ private fun TarjetaCoche(c: CocheGuardado, activo: Boolean, onElegir: () -> Unit
             .padding(vertical = 4.dp),
     ) {
         Row(Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            RadioButton(selected = activo, onClick = onElegir, colors = RadioButtonDefaults.colors(selectedColor = Marca.Marino))
-            Icon(iconoVehiculo(c.tipo), contentDescription = null, tint = Marca.Marino, modifier = Modifier.size(22.dp))
+            RadioButton(selected = activo, onClick = onElegir, colors = RadioButtonDefaults.colors(selectedColor = LocalSuperficies.current.detalle))
+            Icon(iconoVehiculo(c.tipo), contentDescription = null, tint = LocalSuperficies.current.detalle, modifier = Modifier.size(22.dp))
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(c.titulo, style = MaterialTheme.typography.titleMedium)

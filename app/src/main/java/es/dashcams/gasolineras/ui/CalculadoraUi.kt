@@ -147,7 +147,7 @@ internal fun LazyListScope.contenidoCalculadora(
                 Switch(
                     checked = vm.idaYVuelta, onCheckedChange = { vm.idaYVuelta = it },
                     colors = SwitchDefaults.colors(
-                        checkedTrackColor = Marca.Marino, checkedThumbColor = Marca.Amarillo, checkedBorderColor = Marca.Marino,
+                        checkedTrackColor = LocalSuperficies.current.cabecera, checkedThumbColor = Marca.Amarillo, checkedBorderColor = LocalSuperficies.current.cabecera,
                         // Apagado también se tiene que ver bien
                         uncheckedTrackColor = LocalSuperficies.current.borde,
                         uncheckedThumbColor = LocalSuperficies.current.suave,

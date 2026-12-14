@@ -92,9 +92,9 @@ fun Pildora(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier, a
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(50),
-        color = if (activa) Marca.Marino else sup.tarjeta,
-        contentColor = if (activa) Color.White else sup.texto,
-        border = BorderStroke(1.dp, if (activa) Marca.Marino else sup.borde),
+        color = if (activa) sup.activo else sup.tarjeta,
+        contentColor = if (activa) sup.sobreActivo else sup.texto,
+        border = BorderStroke(1.dp, if (activa) sup.activo else sup.borde),
         modifier = modifier.heightIn(min = 36.dp),
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -195,11 +195,11 @@ fun CampoTexto(
 
 @Composable
 private fun colores() = OutlinedTextFieldDefaults.colors(
-    focusedBorderColor = Marca.Marino,
+    focusedBorderColor = LocalSuperficies.current.detalle,
     unfocusedBorderColor = LocalSuperficies.current.borde,
     focusedContainerColor = LocalSuperficies.current.tarjeta,
     unfocusedContainerColor = LocalSuperficies.current.tarjeta,
-    cursorColor = Marca.Marino,
+    cursorColor = LocalSuperficies.current.detalle,
 )
 
 /** Campo de lugar con la lista de sugerencias de CartoCiudad debajo */
@@ -311,7 +311,7 @@ fun Cargando(texto: String, modifier: Modifier = Modifier) {
             .padding(vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp, color = Marca.Marino)
+        CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp, color = LocalSuperficies.current.detalle)
         Spacer(Modifier.width(12.dp))
         Text(texto, style = MaterialTheme.typography.bodyMedium)
     }
@@ -324,7 +324,7 @@ fun Posicion(n: Int, destacada: Boolean) {
         Modifier
             .size(26.dp)
             .clip(CircleShape)
-            .background(if (destacada) Marca.Amarillo else Marca.Marino),
+            .background(if (destacada) Marca.Amarillo else LocalSuperficies.current.cabecera),
         contentAlignment = Alignment.Center,
     ) {
         Text(

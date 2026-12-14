@@ -214,7 +214,7 @@ fun FiltrosCerca(vm: GasViewModel, r: ResultadoCerca) {
                         ) {
                             Checkbox(
                                 checked = m in elegidas, onCheckedChange = { elegidas = if (it) elegidas + m else elegidas - m },
-                                colors = CheckboxDefaults.colors(checkedColor = Marca.Marino),
+                                colors = CheckboxDefaults.colors(checkedColor = LocalSuperficies.current.detalle),
                             )
                             Text(Formato.titulo(m), style = MaterialTheme.typography.bodyLarge)
                         }
@@ -253,14 +253,14 @@ fun TarjetaRecarga(p: PuntoRecarga, i: Int, acc: Acciones, vm: GasViewModel) {
         onClick = { vm.tocarTarjeta(i, p.punto) },
         shape = RoundedCornerShape(14.dp),
         color = sup.tarjeta,
-        border = BorderStroke(if (vm.seleccion == i) 2.dp else 1.dp, if (vm.seleccion == i) Marca.Marino else sup.borde),
+        border = BorderStroke(if (vm.seleccion == i) 2.dp else 1.dp, if (vm.seleccion == i) LocalSuperficies.current.detalle else sup.borde),
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 5.dp),
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.ElectricCar, contentDescription = null, tint = Marca.Marino)
+                Icon(Icons.Filled.ElectricCar, contentDescription = null, tint = LocalSuperficies.current.detalle)
                 Spacer(Modifier.width(10.dp))
                 Text(
                     p.nombre.ifBlank { p.operador.ifBlank { stringResource(R.string.recarga_punto) } },
@@ -301,14 +301,14 @@ fun FichaGasolinera(vm: GasViewModel, acc: Acciones) {
         Modifier
             .fillMaxSize()
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
-            .background(Marca.MarinoOscuro)
+            .background(LocalSuperficies.current.cabecera)
             .statusBarsPadding()
             .background(sup.fondo)
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .background(Marca.MarinoOscuro)
+                .background(LocalSuperficies.current.cabecera)
                 .padding(horizontal = 4.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -425,18 +425,19 @@ private fun FilaPrecio(nombre: String, precio: Double, unidad: String) {
 
 /** Línea sencilla con la evolución de un precio */
 @Composable
-fun Grafica(valores: List<Double>, modifier: Modifier = Modifier, color: Color = Marca.Marino) {
+fun Grafica(valores: List<Double>, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
     if (valores.size < 2) return
     val lo = valores.min()
     val hi = valores.max().let { if (it - lo < 0.005) lo + 0.005 else it }
     val rejilla = LocalSuperficies.current.borde
+    val linea = if (color == Color.Unspecified) LocalSuperficies.current.detalle else color
     Box(modifier) {
         Canvas(Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
             for (k in 0..2) drawLine(rejilla, Offset(0f, h * k / 2f), Offset(w, h * k / 2f), 1f)
             val pts = valores.mapIndexed { i, v -> Offset(w * i / (valores.size - 1), (h - (v - lo) / (hi - lo) * h).toFloat()) }
-            for (i in 1 until pts.size) drawLine(color, pts[i - 1], pts[i], 5f, StrokeCap.Round)
+            for (i in 1 until pts.size) drawLine(linea, pts[i - 1], pts[i], 5f, StrokeCap.Round)
             drawCircle(Marca.Amarillo, 9f, pts.last())
         }
     }

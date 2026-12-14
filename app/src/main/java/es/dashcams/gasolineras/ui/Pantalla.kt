@@ -210,7 +210,7 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .background(Marca.MarinoOscuro)
+            .background(LocalSuperficies.current.cabecera)
             .statusBarsPadding()
     ) {
         val alto = maxHeight
@@ -280,10 +280,10 @@ fun Pantalla(vm: GasViewModel, acc: Acciones) {
                             Text(
                                 stringResource(id),
                                 style = MaterialTheme.typography.labelMedium,
-                                color = if (on) Color.White else sup.texto,
+                                color = if (on) sup.sobreActivo else sup.texto,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(50))
-                                    .background(if (on) Marca.Marino else Color.Transparent)
+                                    .background(if (on) sup.activo else Color.Transparent)
                                     .clickable { if (!on) vm.cambiarSatelite() }
                                     .padding(horizontal = 12.dp, vertical = 7.dp),
                             )
@@ -329,7 +329,7 @@ private fun Cabecera() {
     Row(
         Modifier
             .fillMaxWidth()
-            .background(Marca.MarinoOscuro)
+            .background(LocalSuperficies.current.cabecera)
             .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -539,7 +539,7 @@ private fun Tarjeta(seleccionada: Boolean, destacada: Boolean, onClick: () -> Un
         border = BorderStroke(
             if (seleccionada) 2.dp else 1.dp,
             when {
-                seleccionada -> Marca.Marino
+                seleccionada -> LocalSuperficies.current.detalle
                 destacada -> Marca.Amarillo
                 else -> sup.borde
             },
