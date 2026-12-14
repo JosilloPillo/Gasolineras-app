@@ -1,0 +1,300 @@
+12-14 22:17:15.528  5318  5372 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-14 22:17:15.528  5318  5372 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-14 22:17:15.559  5318  5527 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-14 22:17:15.766  5318  5527 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-14 22:17:16.599   523   537 E RecoverySnapshotStorage: java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10128.xml: open failed: ENOENT (No such file or directory)
+12-14 22:17:16.599   523   537 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-14 22:17:16.605  5368  5456 W RecoverableKeyStoreGms: [WrappingKeyManager] InternalRecoveryServiceException during wrapping key generation [CONTEXT service_id=172 ]
+12-14 22:17:16.605  5368  5456 W RecoverableKeyStoreGms: android.security.keystore.recovery.InternalRecoveryServiceException: Failed to import secret key.
+12-14 22:17:16.605  5368  5456 W RecoverableKeyStoreGms: 	at android.security.keystore.recovery.RecoveryController.wrapUnexpectedServiceSpecificException(RecoveryController.java:783)
+12-14 22:17:16.605  5368  5456 W RecoverableKeyStoreGms: Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+12-14 22:17:16.605  5368  5456 W RecoverableKeyStoreGms: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-14 22:17:16.605  5368  5456 W RecoverableKeyStoreGms: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:16.605  5368  5456 W RecoverableKeyStoreGms: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:16.605  5368  5456 W RecoverableKeyStoreGms: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:16.628  5318  5537 E dlpn    : RuntimeException while executing runnable dlqc{qze@7ec70e7} with executor MoreExecutors.directExecutor()
+12-14 22:17:16.628  5318  5537 E dlpn    : java.lang.NullPointerException: Attempt to get length of null array
+12-14 22:17:17.104  5368  5456 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-14 22:17:17.104  5368  5456 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:17.104  5368  5456 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:17.104  5368  5456 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:17.104  5368  5456 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:17.113  5368  5452 W PeoplePU: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+12-14 22:17:17.340  5318  5534 I SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-14 22:17:17.340  5318  5534 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-14 22:17:17.343  5318  5534 I SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-14 22:17:17.343  5318  5534 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-14 22:17:17.413  5368  5456 E Vision  : Couldn't read checkbot setting: android.provider.Settings$SettingNotFoundException: multi_cb
+12-14 22:17:17.674  5368  5439 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-14 22:17:17.823  5368  5439 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-14 22:17:18.335  1636  4154 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt
+12-14 22:17:18.338  1636  4154 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt
+12-14 22:17:18.363  1636  4154 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/08202014-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/08202014-metadata.txt
+12-14 22:17:18.366  1636  4154 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/08202014-pins.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/08202014-pins.txt
+12-14 22:17:18.711  5368  5455 E PhenotypeFlagCommitter: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-14 22:17:20.402  5318  5372 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-14 22:17:20.884  5318  5372 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-14 22:17:21.217   523   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.fondo.GasWidgetReceiver} won't be persisted.
+12-14 22:17:21.221  1059  4322 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-14 22:17:21.225   523   955 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{e9d0ff2 com.google.android.settings.intelligence/10119} BLOCKED
+12-14 22:17:21.354  1059  1093 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-14 22:17:21.403  1059  1093 E JavaBinder: *** Uncaught remote exception! Exceptions are not yet supported across processes. Client PID 4239 UID 10119.
+12-14 22:17:21.403  1059  1093 E JavaBinder: android.database.StaleDataException: Attempted to access a cursor after it has been closed.
+12-14 22:17:21.430   523   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.fondo.GasWidgetReceiver} won't be persisted.
+12-14 22:17:21.479  1787  2265 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:21.795  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:21.808  1629  2072 E AmbientMusicServiceMana: oxe: java.lang.reflect.InvocationTargetException
+12-14 22:17:21.808  1629  2072 E AmbientMusicServiceMana: Caused by: java.lang.reflect.InvocationTargetException
+12-14 22:17:21.808  1629  2072 E AmbientMusicServiceMana: Caused by: java.lang.IllegalStateException: No underlying SoundTriggerModule available
+12-14 22:17:22.126  1787  2270 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:22.272  1053  1053 E PhoneInterfaceManager: isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-14 22:17:22.277  1053  1053 E PhoneInterfaceManager: isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-14 22:17:22.287  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:22.324  1059  4322 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-14 22:17:22.588   523   824 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10119, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10119 has no location permission
+12-14 22:17:22.612  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:22.802  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:22.990  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:23.087  1787  2265 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:23.321  1787  2265 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:23.492  1787  2265 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:23.719  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:23.829  5368  5903 W PeoplePU: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+12-14 22:17:23.830  5368  5903 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:17:23.830  5368  5903 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:23.830  5368  5903 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:23.830  5368  5903 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:23.830  5368  5903 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:23.830  5368  5903 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-14 22:17:23.842  5368  5903 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:17:23.842  5368  5903 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:23.842  5368  5903 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:23.842  5368  5903 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:23.842  5368  5903 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:23.842  5368  5903 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-14 22:17:23.842  5368  5903 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:23.842  5368  5903 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:23.842  5368  5903 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:23.842  5368  5903 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:24.029  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:24.693   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{6171c55 com.google.android.apps.messaging/10131} BLOCKED
+12-14 22:17:24.693   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{137266a com.google.android.as/10124} BLOCKED
+12-14 22:17:24.693   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{22bd75b com.google.android.gm/10140} BLOCKED
+12-14 22:17:24.693   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{3aa9bf8 com.google.android.contacts/10154} BLOCKED
+12-14 22:17:24.880  1636  4154 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/model.smfb.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/model.smfb.metadata
+12-14 22:17:24.967  1636  4154 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/model.smfb: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/model.smfb
+12-14 22:17:26.188   523   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.fondo.GasWidgetReceiver} won't be persisted.
+12-14 22:17:26.319  1636  4154 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/en.model.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.model.metadata
+12-14 22:17:26.334  1636  4154 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/en.model: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.model
+12-14 22:17:26.472  1636  4154 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/en.fb.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.fb.metadata
+12-14 22:17:26.476  1636  4154 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/en.fb: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.fb
+12-14 22:17:26.921   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{a3c37b2 com.google.android.contacts/10154} BLOCKED
+12-14 22:17:26.980   523   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.fondo.GasWidgetReceiver} won't be persisted.
+12-14 22:17:30.827  5318  5485 W NetworkScheduler: java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-14 22:17:30.976  5318  5527 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-14 22:17:31.457  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:31.486   523   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.fondo.GasWidgetReceiver} won't be persisted.
+12-14 22:17:31.499  1059  1091 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-14 22:17:31.597  1059  1078 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-14 22:17:31.869  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:32.095  1787  2270 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:32.208  1053  1053 E PhoneInterfaceManager: isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-14 22:17:32.208  1053  1053 E PhoneInterfaceManager: isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-14 22:17:32.248  1059  1091 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-14 22:17:32.702  5368  6144 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:17:32.702  5368  6144 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:32.702  5368  6144 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:32.702  5368  6144 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:32.702  5368  6144 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:32.702  5368  6144 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-14 22:17:32.703  5368  6144 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:17:32.703  5368  6144 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:32.703  5368  6144 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:32.703  5368  6144 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:32.703  5368  6144 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:32.703  5368  6144 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-14 22:17:32.703  5368  6144 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:32.703  5368  6144 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:32.703  5368  6144 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:32.703  5368  6144 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:32.816  5318  5346 W AsyncOperation: OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.dtdi#com.google.android.gms(change count changed - expected 1  but was 0), resolution=null}]
+12-14 22:17:32.851  5318  5353 W AsyncOperation: OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.personalsafety(change count changed - expected 1  but was 0), resolution=null}]
+12-14 22:17:35.740   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{a9d409c com.google.android.contacts/10154} BLOCKED
+12-14 22:17:37.616  1787  2271 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:37.780  1787  2270 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:37.814  5368  5450 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:17:37.814  5368  5450 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:37.814  5368  5450 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:37.814  5368  5450 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:37.814  5368  5450 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:37.814  5368  5450 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-14 22:17:37.820  5368  5450 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:17:37.820  5368  5450 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:37.820  5368  5450 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:37.820  5368  5450 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:37.820  5368  5450 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:37.825  5368  5450 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-14 22:17:37.825  5368  5450 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:37.825  5368  5450 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:37.825  5368  5450 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:37.825  5368  5450 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:37.890  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:40.155  1787  2280 E cr_CronetUrlRequestContext: Exception in upload method
+12-14 22:17:40.285  1059  4375 D SettingsSliceProvider: java.lang.IllegalStateException: Invalid Slices key from path: wifi_calling
+12-14 22:17:40.859   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{507f1e6 com.google.android.contacts/10154} BLOCKED
+12-14 22:17:41.267  1787  2265 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:41.377  1787  2265 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:41.502  1787  2270 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:17:41.653  5368  6318 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:17:41.653  5368  6318 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:41.653  5368  6318 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:41.653  5368  6318 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:41.653  5368  6318 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:41.653  5368  6318 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-14 22:17:41.654  5368  6318 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:17:41.654  5368  6318 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:41.654  5368  6318 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:41.654  5368  6318 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:41.654  5368  6318 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:41.654  5368  6318 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-14 22:17:41.654  5368  6318 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:17:41.654  5368  6318 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:17:41.654  5368  6318 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:17:41.654  5368  6318 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:17:41.734  5318  5485 W NetworkScheduler: java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-14 22:17:49.991  1787  2571 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@fdba096} with executor MoreExecutors.directExecutor()
+12-14 22:17:49.991  1787  2571 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-14 22:17:49.994  1787  6382 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@78d9ed} with executor MoreExecutors.directExecutor()
+12-14 22:17:49.994  1787  6382 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-14 22:17:49.996  1787  2236 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@72059a5} with executor MoreExecutors.directExecutor()
+12-14 22:17:49.996  1787  2236 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-14 22:17:50.796   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{3f8d839 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-14 22:17:50.893   523   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.fondo.GasWidgetReceiver} won't be persisted.
+12-14 22:17:54.682   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{4ede5ea com.google.android.contacts/10154} BLOCKED
+12-14 22:18:01.151   523  2260 I ImeTracker: es.dashcams.gasolineras:c2102e9: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-14 22:18:01.151   523  2260 I ImeTracker: es.dashcams.gasolineras:c2102e9: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 22:18:01.221  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=es.dashcams.gasolineras fieldId=0 fieldName=null extras=null}, false)
+12-14 22:18:02.743  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:18:02.743   523  2260 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:18:02.920  3606  3624 I ams.gasolineras: Background young concurrent copying GC freed 56890(4631KB) AllocSpace objects, 247(5044KB) LOS objects, 38% free, 12MB/19MB, paused 1.691ms,47us total 149.731ms
+12-14 22:18:03.031   523  2260 I ImeTracker: es.dashcams.gasolineras:e8cf3da0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-14 22:18:03.031   523  2260 I ImeTracker: es.dashcams.gasolineras:e8cf3da0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 22:18:03.032  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=es.dashcams.gasolineras fieldId=0 fieldName=null extras=null}, false)
+12-14 22:18:09.595  5318  5372 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-14 22:18:14.859  5318  6474 W NetworkScheduler: java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-14 22:18:14.860  5368  6458 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:18:14.860  5368  6458 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:18:14.860  5368  6458 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:18:14.860  5368  6458 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:18:14.860  5368  6458 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:18:14.860  5368  6458 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-14 22:18:14.862  5368  6458 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:18:14.862  5368  6458 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:18:14.862  5368  6458 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:18:14.862  5368  6458 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:18:14.862  5368  6458 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:18:14.862  5368  6458 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-14 22:18:14.862  5368  6458 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 22:18:14.862  5368  6458 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 22:18:14.862  5368  6458 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 22:18:14.862  5368  6458 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 22:18:15.232  5318  6482 I SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-14 22:18:15.232  5318  6482 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-14 22:18:15.240  5318  6482 I SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-14 22:18:15.240  5318  6482 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-14 22:18:17.903   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{dd24c49 com.google.android.contacts/10154} BLOCKED
+12-14 22:18:22.238  1059  6343 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-14 22:18:22.338  1059  1091 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-14 22:18:22.475  1787  2265 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:18:22.622  1787  2265 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:18:22.905  1053  1053 E PhoneInterfaceManager: isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-14 22:18:22.910  1053  1053 E PhoneInterfaceManager: isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-14 22:18:22.933  1059  6343 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-14 22:18:27.920   523   576 I AppsFilter: interaction: PackageSetting{63c096b es.dashcams.gasolineras/10192} -> PackageSetting{d6dd763 com.google.android.contacts/10154} BLOCKED
+12-14 22:18:31.054  1787  6382 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@268f123} with executor MoreExecutors.directExecutor()
+12-14 22:18:31.054  1787  6382 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-14 22:18:31.296  1787  6382 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@ff6ccba} with executor MoreExecutors.directExecutor()
+12-14 22:18:31.296  1787  6382 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-14 22:18:49.941  1787  1787 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:49.946  1787  6382 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:49.950  1787  1787 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:49.955  1787  6365 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:50.011  1787  2282 E cr_CronetUrlRequestContext: Exception in upload method
+12-14 22:19:10.418   523  2225 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:19:10.419  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:19:15.231  5318  6473 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-14 22:19:15.351  5318  5346 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-14 22:19:15.351  5318  5346 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-14 22:19:15.351  5318  5346 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-14 22:19:58.610  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:19:58.611   523  1189 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:20:08.539  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:20:08.540   523  1910 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:20:40.817   523  2612 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:20:40.818  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:20:52.772   523  1189 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:20:52.775  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:20:53.331  3606  6928 W Gasolineras: GET https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnwr%5B%22amenity%22%3D%22charging_station%22%5D%28around%3A5000%2C40.41680%2C-3.70380%29%3Bout%20center%20tags%20200%3B → java.io.IOException: HTTP 502
+12-14 22:20:53.334  3606  6927 W Gasolineras: GET https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnwr%5B%22amenity%22%3D%22charging_station%22%5D%28around%3A3000%2C40.41680%2C-3.70380%29%3Bout%20center%20tags%20200%3B → java.io.IOException: HTTP 502
+12-14 22:20:53.336  3606  7065 W Gasolineras: GET https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnwr%5B%22amenity%22%3D%22charging_station%22%5D%28around%3A3000%2C40.41680%2C-3.70380%29%3Bout%20center%20tags%20200%3B → java.io.IOException: HTTP 502
+12-14 22:21:35.433   523  1910 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:21:35.434  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:22:07.289  1007  1028 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-14 22:22:07.356  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=es.dashcams.gasolineras fieldId=0 fieldName=null extras=null}, true)
+12-14 22:22:07.417   523  1103 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:22:07.418  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:22:07.419   523  1103 W InputManager-JNI: Input channel object '7b0f363 es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity (client)' was disposed without first being removed with the input manager!
+12-14 22:22:07.463  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=es.dashcams.gasolineras fieldId=0 fieldName=null extras=null}, true)
+12-14 22:22:07.471  1007  1028 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-14 22:22:07.472   523   537 I WindowManager: setOnBackInvokedCallback(): No window state for package:es.dashcams.gasolineras
+12-14 22:22:07.546  1007  1028 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-14 22:22:07.556  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=es.dashcams.gasolineras fieldId=0 fieldName=null extras=null}, true)
+12-14 22:22:07.589   523  2612 D CoreBackPreview: Window{55742e2 u0 es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fdfe8b6, mPriority=0, mIsAnimationCallback=false}
+12-14 22:22:07.591  3606  3606 I OsmDroid: Using tile source: Mapnik
+12-14 22:22:07.591  3606  3606 I OsmDroid: Tile cache increased from 0 to 9
+12-14 22:22:07.834   523   537 I WindowManager: finishDrawing of relaunch: Window{55742e2 u0 es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity} 526ms
+12-14 22:22:08.022   523   537 I ImeTracker: es.dashcams.gasolineras:c5c5d83: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-14 22:22:08.022   523   537 I ImeTracker: es.dashcams.gasolineras:c5c5d83: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 22:22:08.030  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=es.dashcams.gasolineras fieldId=0 fieldName=null extras=null}, false)
+12-14 22:22:08.270  3606  3624 I ams.gasolineras: Background concurrent copying GC freed 226597(9782KB) AllocSpace objects, 233(5680KB) LOS objects, 49% free, 10MB/21MB, paused 28us,16us total 135.077ms
+12-14 22:22:16.353  5318  5535 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-14 22:22:16.446  1787  2265 E ApplicationPropertiesBu: java.lang.NumberFormatException: For input string: "messages"
+12-14 22:22:16.454  1787  2265 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+12-14 22:22:16.454  1787  2265 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-14 22:22:16.454  1787  2265 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+12-14 22:22:16.454  1787  2265 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+12-14 22:22:16.576  5318  6022 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-14 22:22:16.576  5318  6022 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-14 22:22:16.576  5318  6022 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-14 22:22:17.110  1787  2265 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:22:17.122  1787  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-14 22:22:41.574   523  1912 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:22:41.576  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:22:41.945  3606  3624 I ams.gasolineras: Background young concurrent copying GC freed 64878(4083KB) AllocSpace objects, 147(3948KB) LOS objects, 20% free, 17MB/21MB, paused 30us,21us total 240.788ms
+12-14 22:22:43.018  3606  3624 I ams.gasolineras: Background concurrent copying GC freed 175830(7632KB) AllocSpace objects, 196(5780KB) LOS objects, 49% free, 11MB/22MB, paused 18us,24us total 195.896ms
+12-14 22:23:32.047  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:23:32.047   523  2254 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:23:38.314  1007  1028 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-14 22:23:38.371  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=es.dashcams.gasolineras fieldId=0 fieldName=null extras=null}, true)
+12-14 22:23:38.398   523  1189 W PackageConfigPersister: App-specific configuration not found for packageName: es.dashcams.gasolineras and userId: 0
+12-14 22:23:38.405   523  1700 D CoreBackPreview: Window{55742e2 u0 es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}: Setting back callback null
+12-14 22:23:38.410   523  1912 W InputManager-JNI: Input channel object '55742e2 es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity (client)' was disposed without first being removed with the input manager!
+12-14 22:23:38.414  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=es.dashcams.gasolineras fieldId=0 fieldName=null extras=null}, true)
+12-14 22:23:38.434  1007  1028 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-14 22:23:38.498  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=es.dashcams.gasolineras fieldId=0 fieldName=null extras=null}, true)
+12-14 22:23:38.506  1007  1028 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-14 22:23:38.547   523  1912 D CoreBackPreview: Window{dee5256 u0 es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eca4619, mPriority=0, mIsAnimationCallback=false}
+12-14 22:23:38.550  3606  3606 I OsmDroid: Using tile source: Mapnik
+12-14 22:23:38.551  3606  3606 I OsmDroid: Tile cache increased from 0 to 9
+12-14 22:23:39.079   523  1189 I WindowManager: finishDrawing of relaunch: Window{dee5256 u0 es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity} 758ms
+12-14 22:23:39.103   523  1912 D CoreBackPreview: Window{dee5256 u0 es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}: Setting back callback null
+12-14 22:23:39.107   523  1912 W InputManager-JNI: Input channel object 'dee5256 es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity (client)' was disposed without first being removed with the input manager!
+12-14 22:23:39.154   523  1189 D CoreBackPreview: Window{4320254 u0 es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2ed92f2, mPriority=0, mIsAnimationCallback=false}
+12-14 22:23:39.159  3606  3606 I OsmDroid: Using tile source: Mapnik
+12-14 22:23:39.159  3606  3606 I OsmDroid: Tile cache increased from 0 to 9
+12-14 22:23:39.809   523  1189 I ImeTracker: es.dashcams.gasolineras:af00358d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-14 22:23:39.809   523  1189 I ImeTracker: es.dashcams.gasolineras:af00358d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 22:23:39.844  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=es.dashcams.gasolineras fieldId=0 fieldName=null extras=null}, false)
+12-14 22:23:41.463   523  1189 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://dashcams.es/... flg=0x10000000 pkg=es.dashcams.gasolineras cmp=es.dashcams.gasolineras/.ui.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-14 22:23:41.463  4177  4208 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{es.dashcams.gasolineras/es.dashcams.gasolineras.ui.MainActivity}
+12-14 22:23:41.691  3606  3624 I ams.gasolineras: Background concurrent copying GC freed 222753(8834KB) AllocSpace objects, 110(6308KB) LOS objects, 49% free, 11MB/22MB, paused 69us,17us total 101.819ms
