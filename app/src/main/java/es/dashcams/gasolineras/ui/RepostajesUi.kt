@@ -218,7 +218,7 @@ private fun Barras(meses: List<Pair<Int, Double>>) {
                 ) {
                     val h = (size.height * (e / max)).toFloat().coerceAtLeast(4f)
                     drawRoundRect(
-                        if (m == mesActual()) Marca.Amarillo else LocalSuperficies.current.detalle,
+                        if (m == mesActual()) Marca.Amarillo else sup.detalle,
                         Offset(size.width * 0.15f, size.height - h), Size(size.width * 0.7f, h), CornerRadius(8f, 8f),
                     )
                 }
