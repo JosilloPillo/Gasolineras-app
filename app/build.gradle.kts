@@ -12,8 +12,8 @@ android {
         applicationId = "es.dashcams.gasolineras"
         minSdk = 26
         targetSdk = 36 // Android 16: lo exige Google Play
-        versionCode = 9
-        versionName = "1.0"
+        versionCode = 10
+        versionName = "1.0.1"
     }
 
     signingConfigs {

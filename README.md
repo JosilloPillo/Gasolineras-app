@@ -15,8 +15,8 @@ sin cuentas y sin servidor propio: todo se calcula en el móvil.
 - **Mis vehículos** (coche, moto, furgoneta, camión o eléctrico) y **repostajes**: consumo real, gasto por mes y €/km.
 - **Avisos de precio** en segundo plano (WorkManager, sin servidor) y **widget** de la pantalla de inicio.
 - **Eléctricos**: puntos de recarga de OpenStreetMap; consumo en kWh en la calculadora.
-- **Android Auto**: lista de las 6 más baratas cerca (categoría POI). Para publicarlo, Google revisa la parte de
-  Android Auto; se puede probar antes con el Desktop Head Unit.
+- **Android Auto**: desactivado desde la 1.0.1 (Google lo rechazó: la lista salía vacía fuera de España y pedía abrir la app
+  en el móvil). El código sigue en `auto/` para una versión futura.
 - **Sin conexión**: si no hay red, usa la última copia de los precios (hasta 3 días) y lo avisa.
 - Castellano, catalán, euskera y gallego; tema claro, oscuro o el del móvil.
 

@@ -7,8 +7,6 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Avisos de precio (Android 13 o superior lo pide al crear el primero) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Android Auto: necesario para la plantilla de lista con mapa (PlaceListMapTemplate) -->
-    <uses-permission android:name="androidx.car.app.MAP_TEMPLATES" />
 
     <application
         android:name=".GasApp"
@@ -29,8 +27,8 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Enlaces de la web: dashcams.es/gasolineras-baratas?lat=&lng=&c=&km= -->
-            <intent-filter>
+            <!-- Enlaces de la web: dashcams.es/gasolineras-baratas?lat=&lng=&c=&km= (verificados con dashcams.es/.well-known/assetlinks.json) -->
+            <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
@@ -57,21 +55,8 @@
                 android:resource="@xml/widget_info" />
         </receiver>
 
-        <!-- Android Auto: gasolineras cerca (categoría de puntos de interés) -->
-        <service
-            android:name=".auto.AutoServicio"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="androidx.car.app.CarAppService" />
-                <category android:name="androidx.car.app.category.POI" />
-            </intent-filter>
-        </service>
-        <meta-data
-            android:name="com.google.android.gms.car.application"
-            android:resource="@xml/automotive_app_desc" />
-        <meta-data
-            android:name="androidx.car.app.minCarApiLevel"
-            android:value="1" />
+        <!-- Android Auto desactivado en la 1.0.1: Google lo rechazó (lista vacía fuera de España y aviso de «abre la app en el móvil»).
+             El código sigue en auto/AutoServicio.kt para volver a activarlo cuando funcione sin tocar el móvil. -->
 
         <provider
             android:name="androidx.core.content.FileProvider"
