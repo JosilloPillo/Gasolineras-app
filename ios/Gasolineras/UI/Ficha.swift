@@ -41,7 +41,7 @@ struct FichaGasolinera: View {
 
     @ViewBuilder private func contenido(_ e: Estacion) -> some View {
         let f = vm.estadoFicha.datos
-        Text([Formato.titulo(e.direccion), [e.cp, e.municipio].filter { !$0.isEmpty }.joined(separator: " "), f.map { Formato.titulo($0.provinciaNombre) } ?? ""]
+        Text([calle(e), [e.cp, e.municipio].filter { !$0.isEmpty }.joined(separator: " "), f.map { Formato.titulo($0.provinciaNombre) } ?? ""]
             .filter { !$0.isEmpty }.joined(separator: ", ")).font(.subheadline)
         Fluir(h: 6, v: 6) {
             ChipAbierta(horario: e.horario)

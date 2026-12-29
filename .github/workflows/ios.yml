@@ -96,7 +96,7 @@ jobs:
           xcrun simctl launch $UDID $ID -captura cerca -oscuro; shot 7-cerca-oscuro 16
           xcrun simctl launch $UDID $ID -captura viaje -oscuro; shot 8-viaje-oscuro 40
           xcrun simctl spawn $UDID log show --last 10m --predicate 'process == "Gasolineras"' --style compact 2>/dev/null \
-            | grep -iE "fault|crash|fatal|error" | grep -v "nw_" | tail -60 > capturas/registro.txt || true
+            | grep -E " (E|F) |[Cc]rash|Fatal error|fatal" | grep -v "nw_" | tail -60 > capturas/registro.txt || true
           ls capturas
 
       - name: Subir las capturas a la rama «capturas-ios»

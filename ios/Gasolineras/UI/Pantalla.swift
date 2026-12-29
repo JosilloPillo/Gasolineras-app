@@ -163,6 +163,7 @@ struct Hoja: View {
             }
             .onChange(of: vm.bajarHoja) { _, _ in lector.scrollTo("arriba", anchor: .top) }
             .onChange(of: vm.ajustesAbiertos) { _, a in if a { detente = .large } }
+            .onAppear { if vm.ajustesAbiertos { detente = .large } }
         }
         .safeAreaInset(edge: .bottom) { BarraHerramientas(vm: vm).padding(.bottom, 4) }
         .background(sup.fondo)

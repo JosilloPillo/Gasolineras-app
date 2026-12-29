@@ -25,9 +25,9 @@ struct ContenidoCerca: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top, spacing: 10) {
                 Selector(etiqueta: L("combustible"), valor: vm.combustible, opciones: Combustible.allCases, texto: { $0.nombre }, elegir: vm.elegirCombustible)
-                    .frame(maxWidth: .infinity).layoutPriority(1.4)
-                Selector(etiqueta: L("distancia"), valor: vm.radioKm, opciones: Almacen.radios, texto: { L("hasta_km", $0) }, elegir: vm.elegirRadio)
                     .frame(maxWidth: .infinity)
+                Selector(etiqueta: L("distancia"), valor: vm.radioKm, opciones: Almacen.radios, texto: { L("hasta_km", $0) }, elegir: vm.elegirRadio)
+                    .frame(width: 140)
             }
             BotonPrincipal(texto: L("buscar_cerca"), icono: "location.fill") { pedirUbicacion() }
             CampoLugarUI(etiqueta: L("busca_lugar"), campo: vm.buscador, placeholder: L("ejemplo_lugar"),
@@ -288,8 +288,14 @@ struct BotonFavorita: View {
     }
 }
 
+/// Dirección del Ministerio sin comas sobrantes («Calle Jose Paulete,,» → «Calle Jose Paulete»)
+func calle(_ e: Estacion) -> String {
+    Formato.titulo(e.direccion).replacingOccurrences(of: "\\s*,(\\s*,)+", with: ",", options: .regularExpression)
+        .trimmingCharacters(in: CharacterSet(charactersIn: ", "))
+}
+
 func direccion(_ e: Estacion) -> String {
-    [Formato.titulo(e.direccion), e.municipio].filter { !$0.isEmpty }.joined(separator: ", ")
+    [calle(e), e.municipio].filter { !$0.isEmpty }.joined(separator: ", ")
 }
 
 /// Cabecera de tarjeta: posición, nombre y precio
