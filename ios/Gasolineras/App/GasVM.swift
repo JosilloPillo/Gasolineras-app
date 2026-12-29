@@ -672,7 +672,7 @@ final class GasVM {
             let total = (acc.last ?? 0) > 0 ? acc.last! : ruta.km
             rutaCalculo = RutaMapa(puntos: pts, o: o, d: d, paradas: []); encuadre += 1
             let (nO, nD) = nombres()
-            func listo(_ precio: Double, _ fuente: FuentePrecio, _ min: Double? = nil, _ nGas: Int = 0, _ fecha: String = "") {
+            @MainActor func listo(_ precio: Double, _ fuente: FuentePrecio, _ min: Double? = nil, _ nGas: Int = 0, _ fecha: String = "") {
                 estadoCalculo = .listo(CalculoViaje(
                     nombreO: nO, nombreD: nD, kmIda: total, segundos: ruta.segundos, idaYVuelta: ida, personas: n, combustible: c,
                     consumo: cons, precio: precio, fuente: fuente, gasto: Calculadora.calcular(total, cons, precio, idaYVuelta: ida, personas: n),
