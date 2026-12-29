@@ -1,0 +1,83 @@
+name: iPhone a TestFlight
+
+# Solo a mano. Firma la app de iPhone en la nube de Apple y la sube a App Store Connect (TestFlight).
+# Necesita estos secretos del repositorio (Settings > Secrets and variables > Actions), los mismos que Dashcams-ios:
+#   ASC_KEY_P8 (contenido del .p8, tal cual) · ASC_KEY_ID · ASC_ISSUER_ID
+# La clave tiene que tener rol de administrador: si no, Apple no deja firmar en la nube.
+on:
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: Tipo de Mac (si GitHub no tiene libres de uno, prueba otro)
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-15, macos-26-intel, macos-15-intel]
+
+permissions:
+  contents: read
+
+concurrency: ios-testflight
+
+jobs:
+  subir:
+    runs-on: ${{ inputs.mac || 'macos-26' }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Comprobar los secretos
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          source tools/clave_apple.sh
+          rm -f "$KEY"
+          echo "Los tres secretos tienen buena pinta"
+
+      - name: Elegir Xcode
+        run: |
+          version=$(xcodebuild -version)
+          if [[ "$version" == "Xcode 16"* ]]; then
+            sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          fi
+          xcodebuild -version
+
+      - name: Textos y proyecto de Xcode
+        run: |
+          python3 tools/textos_ios.py
+          brew install xcodegen
+          xcodegen generate
+
+      # Sin firmar: la firma de verdad se hace al exportar, con el certificado que Apple guarda en la nube
+      - name: Archivar
+        run: |
+          set -o pipefail
+          xcodebuild archive -project Gasolineras.xcodeproj -scheme Gasolineras \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/app.xcarchive" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|ARCHIVE"
+
+      - name: Firmar y subir
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: XCALLSSFR4
+        run: |
+          source tools/clave_apple.sh
+          trap 'rm -f "$KEY"' EXIT
+          OPT="$RUNNER_TEMP/ExportOptions.plist"
+          plutil -create xml1 "$OPT"
+          plutil -insert method -string app-store-connect "$OPT"
+          plutil -insert destination -string upload "$OPT"
+          plutil -insert signingStyle -string automatic "$OPT"
+          plutil -insert teamID -string "$APPLE_TEAM_ID" "$OPT"
+          plutil -insert manageAppVersionAndBuildNumber -bool NO "$OPT"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" -exportOptionsPlist "$OPT" \
+            -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"

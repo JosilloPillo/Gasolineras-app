@@ -16,7 +16,7 @@ on:
         description: Tipo de Mac (si GitHub no tiene libres de uno, prueba otro)
         type: choice
         default: macos-26
-        options: [macos-26, macos-15]
+        options: [macos-26, macos-15, macos-26-intel, macos-15-intel]
 
 permissions:
   contents: write
