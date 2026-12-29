@@ -1,0 +1,24 @@
+2026-12-29 18:06:41.075 E  Gasolineras[31622:168d7] [com.apple.GeoServices:ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 18:06:41.212 E  Gasolineras[31622:168d7] [com.apple.coreanimation:API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 18:06:42.260 E  Gasolineras[31622:168f0] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-29 18:06:46.611 E  Gasolineras[31622:168f0] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-29 18:07:09.666 E  Gasolineras[32274:16f7a] [com.apple.GeoServices:ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 18:07:09.918 E  Gasolineras[32274:16f7a] [com.apple.coreanimation:API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 18:07:16.605 F  Gasolineras[32274:16f7a] [com.apple.renderbox:error] building pipeline primitive_color-fmca5ca8feba4 took 0.692701 seconds
+2026-12-29 18:07:59.237 E  Gasolineras[33426:17b46] [com.apple.GeoServices:ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 18:07:59.332 E  Gasolineras[33426:17b46] [com.apple.coreanimation:API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 18:08:12.154 E  Gasolineras[33426:17b5c] [com.apple.network:quic] quic_conn_process_retry [C7.1.1.1:2] [-9019aeac886138060b95c51d8081f827a168e8f9] received second RETRY
+2026-12-29 18:08:30.002 E  Gasolineras[33971:181d7] [com.apple.GeoServices:ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 18:08:30.312 E  Gasolineras[33971:181d7] [com.apple.coreanimation:API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 18:08:30.928 E  Gasolineras[33971:181ea] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-29 18:08:36.746 E  Gasolineras[33971:182ba] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-29 18:08:37.399 E  Gasolineras[33971:18321] [com.apple.network:quic] quic_conn_process_retry [C8.1.1.1:2] [-b042d5ac8caef3b80a5cfb6e69d600b9f39263e7] received second RETRY
+2026-12-29 18:09:52.986 E  Gasolineras[35509:19299] [com.apple.GeoServices:ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 18:09:53.098 E  Gasolineras[35509:19299] [com.apple.coreanimation:API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 18:09:53.993 E  Gasolineras[35509:192d9] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-29 18:09:58.452 E  Gasolineras[35509:19427] [com.apple.network:quic] quic_conn_process_retry [C8.1.1.1:2] [-0057d0273ecf91810c592f724f4ef00cda4c54fa] received second RETRY
+2026-12-29 18:10:01.198 E  Gasolineras[35509:19412] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-29 18:11:05.800 E  Gasolineras[36576:19f84] [com.apple.GeoServices:ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 18:11:05.911 E  Gasolineras[36576:19f84] [com.apple.coreanimation:API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 18:11:52.879 E  Gasolineras[37431:1a877] [com.apple.GeoServices:ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 18:11:53.095 E  Gasolineras[37431:1a877] [com.apple.coreanimation:API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
