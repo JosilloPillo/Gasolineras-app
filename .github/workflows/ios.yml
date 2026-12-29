@@ -1,0 +1,116 @@
+name: iPhone
+
+# Compila la app de iPhone (carpeta ios/) en un Mac de GitHub, pasa las pruebas y, si el mensaje del
+# commit lleva [capturas] o se lanza a mano con capturas, hace capturas en el simulador y las sube a la rama «capturas-ios».
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'tools/textos.py', '.github/workflows/ios.yml']
+  workflow_dispatch:
+    inputs:
+      capturas:
+        description: Hacer capturas en el simulador
+        type: boolean
+        default: true
+      mac:
+        description: Tipo de Mac (si GitHub no tiene libres de uno, prueba otro)
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-15]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    runs-on: ${{ inputs.mac || 'macos-26' }}   # Apple solo acepta apps hechas con Xcode 26 o posterior
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Elegir Xcode
+        run: |
+          version=$(xcodebuild -version)
+          if [[ "$version" == "Xcode 16"* ]]; then
+            sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          fi
+          xcodebuild -version
+
+      - name: Textos y proyecto de Xcode
+        run: |
+          python3 tools/textos_ios.py
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Simulador
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'] in ('iPhone 17 Pro Max', 'iPhone 16 Pro Max', 'iPhone 17', 'iPhone 16')))")
+          echo "UDID=$UDID" >> $GITHUB_ENV
+
+      - name: Compilar (simulador, sin firmar)
+        run: |
+          set -o pipefail
+          xcodebuild -project Gasolineras.xcodeproj -scheme Gasolineras -sdk iphonesimulator \
+            -destination "id=$UDID" -derivedDataPath dd -configuration Debug CODE_SIGNING_ALLOWED=NO build 2>&1 \
+            | tee build.log | grep -E "error:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Errores de compilación
+        if: failure()
+        run: grep -E "error:" build.log | sort -u | head -120
+
+      - name: Pruebas
+        run: |
+          set -o pipefail
+          xcodebuild test -project Gasolineras.xcodeproj -scheme Gasolineras -sdk iphonesimulator \
+            -destination "id=$UDID" -derivedDataPath dd CODE_SIGN_IDENTITY=- 2>&1 \
+            | tee test.log | grep -E "error:|Test Case.*(failed|passed)|Executed|TEST (SUCCEEDED|FAILED)" | tail -60
+
+      - name: Capturas en el simulador
+        if: inputs.capturas || contains(github.event.head_commit.message, '[capturas]')
+        run: |
+          mkdir -p capturas
+          xcrun simctl boot $UDID || true
+          xcrun simctl bootstatus $UDID -b
+          xcrun simctl status_bar $UDID override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 || true
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/Gasolineras.app)
+          xcrun simctl install $UDID "$APP"
+          xcrun simctl privacy $UDID grant location es.dashcams.gasolineras || true
+          xcrun simctl location $UDID set 40.4169,-3.7035 || true
+          ID=es.dashcams.gasolineras
+          shot() { sleep $2; xcrun simctl io $UDID screenshot "capturas/$1.png"; xcrun simctl terminate $UDID $ID || true; }
+          xcrun simctl launch $UDID $ID; shot 0-inicio 6
+          xcrun simctl launch $UDID $ID -captura cerca; shot 1-cerca 16
+          xcrun simctl launch $UDID $ID -captura ficha; shot 2-ficha 20
+          xcrun simctl launch $UDID $ID -captura viaje; shot 3-viaje 40
+          xcrun simctl launch $UDID $ID -captura calculadora; shot 4-calculadora 30
+          xcrun simctl launch $UDID $ID -captura repostajes; shot 5-repostajes 6
+          xcrun simctl launch $UDID $ID -captura ajustes; shot 6-ajustes 6
+          xcrun simctl launch $UDID $ID -captura cerca -oscuro; shot 7-cerca-oscuro 16
+          xcrun simctl launch $UDID $ID -captura viaje -oscuro; shot 8-viaje-oscuro 40
+          xcrun simctl spawn $UDID log show --last 10m --predicate 'process == "Gasolineras"' --style compact 2>/dev/null \
+            | grep -iE "fault|crash|fatal|error" | grep -v "nw_" | tail -60 > capturas/registro.txt || true
+          ls capturas
+
+      - name: Subir las capturas a la rama «capturas-ios»
+        if: inputs.capturas || contains(github.event.head_commit.message, '[capturas]')
+        run: |
+          cd capturas
+          git init -q -b capturas-ios
+          git add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Capturas del simulador (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" capturas-ios
+
+      - name: Compilar para iPhone (sin firmar, comprueba que todo enlaza)
+        run: |
+          set -o pipefail
+          xcodebuild -project Gasolineras.xcodeproj -scheme Gasolineras -sdk iphoneos -destination 'generic/platform=iOS' \
+            -configuration Release -derivedDataPath ddr CODE_SIGNING_ALLOWED=NO build 2>&1 | tail -3
+          test -f ddr/Build/Products/Release-iphoneos/Gasolineras.app/PrivacyInfo.xcprivacy
