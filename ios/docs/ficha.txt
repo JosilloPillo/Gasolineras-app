@@ -17,26 +17,26 @@ DESCRIPCIÓN
 
 Encuentra la gasolinera más barata cerca de ti y planifica dónde repostar en un viaje, con los precios oficiales del Ministerio para la Transición Ecológica.
 
-⛽ CERCA DE TI
+CERCA DE TI
 • Las gasolineras más baratas a tu alrededor, en mapa y en lista, ordenadas por precio o por distancia.
 • Gasolina 95, 95 premium y 98, diésel, diésel premium, GLP, GNC y AdBlue. También puntos de recarga para eléctricos.
 • Si está abierta ahora, horario, gasolineras 24 horas y low cost, y filtro por marcas.
 • Ficha de cada gasolinera con todos sus precios, cómo llegar (Apple Maps, Google Maps o Waze) y compartir.
 • Tus gasolineras favoritas con su precio de hoy.
 
-🛣️ VIAJE
+VIAJE
 • Pon salida y destino y te dice en qué gasolineras parar para gastar lo mínimo, según tu consumo, tu depósito y con cuánto quieres llegar.
 • Evita peajes, autopistas o ferris.
 • Abre el plan en Google Maps, Apple Maps o Waze, o expórtalo en GPX.
 
-🧮 CALCULADORA
+CALCULADORA
 • Cuánto cuesta un trayecto en combustible, ida y vuelta, y cuánto toca a cada uno si vais varios.
 
-🚗 TUS VEHÍCULOS
+TUS VEHÍCULOS
 • Guarda tus coches, motos o furgonetas con su consumo y su depósito.
 • Apunta tus repostajes y mira tu consumo real y lo que gastas al mes.
 
-📈 TENDENCIA
+TENDENCIA
 • Media de tu provincia y de España, si el precio sube o baja respecto a la semana pasada y qué día suele estar más barato.
 
 Y además: modo oscuro, funciona con la última copia si te quedas sin cobertura, y está en castellano, catalán, euskera y gallego.
