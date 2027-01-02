@@ -1,0 +1,24 @@
+The app shows official fuel prices published by the Spanish Government. No account or login is needed.
+
+PURPOSE AND AUDIENCE
+Gasolineras baratas helps drivers in Spain find the cheapest fuel station near them and plan where to refuel on a trip, using the official prices published by the Spanish Ministry for the Ecological Transition. It also calculates the fuel cost of a trip (and how much each passenger pays), and lets users keep a log of their refuels to see their real consumption. Target audience: anyone who drives in Spain. It is free, has no ads and needs no account.
+
+HOW TO USE IT
+Tap «Buscar cerca de mí» to see the cheapest stations around you. If you are outside Spain, tap «Ver Madrid» for an example, search a Spanish town such as «Valencia», or tap anywhere in Spain on the map. Tap a station to see all its prices and get directions. In «Viaje» enter a start and a destination (for example Madrid → Valencia) to see the best places to refuel. «Calculadora» calculates the cost of a trip. In «Ajustes» you can add your vehicles and log refuels. Location is only requested when the user taps «Buscar cerca de mí» or «Salir desde mi ubicación».
+
+EXTERNAL SERVICES
+- Official fuel prices: open data from the Spanish Ministry for the Ecological Transition (Geoportal de Gasolineras). The app downloads it through our own server (dashcams.es), which only relays and caches the public data so it loads faster and also works outside Spain.
+- Place search: CartoCiudad (Spanish National Geographic Institute, IGN).
+- Routes: OSRM and Valhalla (OpenStreetMap).
+- EV charging points: Overpass API (OpenStreetMap).
+- Maps: Apple MapKit. Location: Core Location, only when the user asks.
+No authentication, payments, analytics, advertising or AI services are used. No personal data is collected.
+
+REGIONAL DIFFERENCES
+The app is available only on the Spanish App Store because the price data covers Spain only. All features work the same for every user.
+
+REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+The app does not operate in a regulated industry. The fuel prices are public open data from the Spanish Government, free to reuse with attribution (Spanish Law 37/2007 on the reuse of public sector information). The app shows the source and states that it is not affiliated with the Ministry. OpenStreetMap data is used under its ODbL license with attribution.
+
+IN-APP PURCHASE
+There are no In-App Purchases and nothing to buy. The Dashcams España cards at the end of the lists are our own content (our YouTube channel, website and other app), not third-party ads.
